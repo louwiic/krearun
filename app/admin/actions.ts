@@ -369,11 +369,18 @@ export async function saveInventoryColorAction(formData: FormData) {
   const hex = String(formData.get("hex") ?? "").trim();
   const stockGrams = Number(formData.get("stockGrams"));
   const sortOrder = Number(formData.get("sortOrder"));
-  const swatchImage = String(formData.get("swatchImage") ?? "").trim();
+  let swatchImage = String(formData.get("swatchImage") ?? "").trim();
+  const swatchFile = formData.get("swatchFile");
   let error = "";
   try {
     if (!name || name.length > 100 || !/^#[a-f0-9]{6}$/i.test(hex) || !Number.isSafeInteger(stockGrams) || stockGrams < 0 || !Number.isSafeInteger(sortOrder)) throw new Error("Validation");
-    if (swatchImage && (swatchImage.length > 1000 || !/^https:\/\//i.test(swatchImage))) throw new Error("Image invalide");
+    if (swatchImage && (swatchImage.length > 1000 || !/^(?:https:\/\/|\/api\/r2\/(?:site|products)\/)/i.test(swatchImage))) throw new Error("Image invalide");
+    if (swatchFile instanceof File && swatchFile.size > 0) {
+      if (swatchFile.size > 5 * 1024 * 1024 || !["image/jpeg", "image/png", "image/webp"].includes(swatchFile.type)) throw new Error("Image invalide");
+      const sharp = (await import("sharp")).default;
+      const bytes = await sharp(Buffer.from(await swatchFile.arrayBuffer())).rotate().resize({ width: 1200, height: 1200, fit: "inside", withoutEnlargement: true }).webp({ quality: 82 }).toBuffer();
+      swatchImage = await uploadSiteImageToR2("inventory", new File([new Uint8Array(bytes)], "pastille.webp", {type:"image/webp"}));
+    }
     const data = { name, hex, ...(formData.has("swatchImage") ? {swatchImage} : {}), stockGrams, active: formData.get("active") === "on", note: String(formData.get("note") ?? "").trim(), sortOrder };
     const saved = id ? await updateInventoryColor(id, data) : await createInventoryColor(data);
     if (!saved) throw new Error("Persistence");

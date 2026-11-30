@@ -2,7 +2,7 @@
 import { publicProductReferences } from "@/lib/public-copy";
 import { colorSwatchStyle } from "@/lib/color-swatches";
 import { createContext, useContext } from "react";
-import { inventoryColorAvailable, availableInventoryPalette, usesInventoryPalette, type ColorAvailability } from "@/lib/color-availability";
+import { colorKey, inventoryColorAvailable, availableInventoryPalette, usesInventoryPalette, type ColorAvailability } from "@/lib/color-availability";
 import type { Product, ProductColor } from "@/lib/types";
 const InventoryContext = createContext<ColorAvailability[]>([]);
 export function ColorAvailabilityProvider({ colors, children }: { colors: ColorAvailability[]; children: React.ReactNode }) {
@@ -15,7 +15,10 @@ export function useColorAvailability(ignoreInventory = false) {
 export function useProductColors(product: Pick<Product, "category" | "slug" | "colors">) {
   const inventory = useContext(InventoryContext);
   const required = usesInventoryPalette(product);
-  const colors = required ? availableInventoryPalette(inventory) : product.colors.map(color=>({...color,swatchImage:color.swatchImage || inventory.find(item=>item.name.replace(/^PLA\s+/i, "").toLowerCase()===color.name.replace(/^PLA\s+/i, "").toLowerCase())?.swatchImage}));
+  const colors = required ? availableInventoryPalette(inventory) : product.colors.map(color=>{
+    const match = inventory.find(item=>colorKey(item.name)===colorKey(color.name));
+    return {...color,swatchImage:match ? match.swatchImage : color.swatchImage};
+  });
   return { colors, required };
 }
 export function ProductColorDots({ colors, ignoreInventory, fromInventory }: { colors: ProductColor[]; ignoreInventory?: boolean; fromInventory?: boolean }) {

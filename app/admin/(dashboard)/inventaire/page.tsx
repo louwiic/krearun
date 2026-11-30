@@ -1,5 +1,6 @@
 import { colorSwatchStyle } from "@/lib/color-swatches";
 import PendingSubmitButton from "@/components/admin/PendingSubmitButton";
+import InventorySwatchInput from "@/components/admin/InventorySwatchInput";
 import { saveInventoryColorAction } from "@/app/admin/actions";
 import { getInventoryColors } from "@/lib/store";
 
@@ -55,7 +56,7 @@ export default async function InventairePage() {
             <input type="checkbox" name="active" defaultChecked className="h-4 w-4 accent-terra" />
             Disponible
           </label>
-          <label className="md:col-span-4"><span className={label}>Photo de la pastille (URL, facultatif)</span><input name="swatchImage" type="url" className={field} placeholder="https://…/reference-matiere.png" /></label>
+          <div className="md:col-span-4"><InventorySwatchInput hex="#ff3f7f" /></div>
           <div className="md:col-span-4">
             <PendingSubmitButton className="rounded-full bg-terra px-8 py-3 text-sm font-bold text-cream transition-colors hover:bg-terra-deep">
               Ajouter à l&apos;inventaire
@@ -106,7 +107,7 @@ export default async function InventairePage() {
                     Enregistrer
                   </PendingSubmitButton>
                 </div>
-                <label className="md:col-span-5"><span className={label}>Photo de la pastille (URL, facultatif)</span><input name="swatchImage" type="url" defaultValue={item.swatchImage ?? ""} className={field} /></label>
+                <div className="md:col-span-5"><InventorySwatchInput hex={item.hex} initialUrl={item.swatchImage ?? ""} /></div>
                 <label className="md:col-span-3">
                   <span className={label}>Note</span>
                   <input name="note" defaultValue={item.note} className={field} />
