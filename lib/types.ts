@@ -2,7 +2,7 @@ import type { KeychainConfiguration } from "./name-keychain";
 import type { LetterConfiguration } from "./custom-letter-settings";
 
 export type Category =
-  "veilleuses" | "vases" | "bureau" | "rangement" | "salle-de-bain" | "deco" | "porte-boisson" | "lunette" | "noel" | "personnalisation" | "gta-6";
+  "veilleuses" | "vases" | "bureau" | "rangement" | "salle-de-bain" | "deco" | "porte-boisson" | "porte-cles" | "lunette" | "noel" | "personnalisation" | "gta-6";
 
 export const CATEGORIES: { value: Category; label: string }[] = [
   { value: "veilleuses", label: "Veilleuses & Lampes" },
@@ -12,6 +12,7 @@ export const CATEGORIES: { value: Category; label: string }[] = [
   { value: "salle-de-bain", label: "Salle de bain" },
   { value: "deco", label: "Décoration" },
   { value: "porte-boisson", label: "Porte-boisson" },
+  { value: "porte-cles", label: "Porte-clés" },
   { value: "lunette", label: "Lunette" },
   { value: "noel", label: "Noël" },
   { value: "personnalisation", label: "Personnalisation" },

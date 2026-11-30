@@ -28,9 +28,9 @@ function ColorPicker({ label, colors, value, onChange }: { label: string; colors
   return (
     <fieldset>
       <legend className="mb-3 text-sm font-bold uppercase tracking-[0.08em] text-ink-soft">{label}</legend>
-      <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
+      <div className="flex flex-wrap gap-2">
         {colors.map((color) => (
-          <button key={color.id} type="button" title={publicColorName(color.name)} onClick={() => onChange(color)} aria-label={`${label} : ${publicColorName(color.name)}`} aria-pressed={value.id === color.id} style={colorSwatchStyle(color)} className={`group flex min-h-14 min-w-0 items-center justify-center overflow-hidden rounded-lg border p-2 text-center transition ${value.id === color.id ? "border-ink shadow-hard" : "border-black/10 hover:-translate-y-0.5 hover:border-ink"}`}>
+          <button key={color.id} type="button" title={publicColorName(color.name)} onClick={() => onChange(color)} aria-label={`${label} : ${publicColorName(color.name)}`} aria-pressed={value.id === color.id} style={colorSwatchStyle(color)} className={`h-11 w-11 shrink-0 rounded-full border transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${value.id === color.id ? "border-ink ring-2 ring-ink ring-offset-2" : "border-black/15 hover:-translate-y-0.5 hover:border-ink"}`}>
           </button>
         ))}
       </div>
@@ -133,7 +133,7 @@ export default function ClickerConfigurator({ colors: inventoryColors }: { color
             <p className="mt-5 max-w-xl text-base leading-7 text-ink-soft sm:text-lg">Compose ton clicker personnalisé : choisis le nombre de caractères, les couleurs disponibles à l’atelier et ton symbole préféré.</p>
           </div>
           <div className="mx-auto aspect-square w-full max-w-[330px] overflow-hidden border-2 border-ink bg-white shadow-hard">
-            <img src="/images/clicker-studio-product.png" alt="Clickers personnalisés KreaRun" className="h-full w-full object-cover" />
+            <img src="/images/clicker-lyam-etoile.webp" alt="Clicker personnalisé Lyam avec porte-clés étoile" className="h-full w-full object-cover" />
           </div>
         </div>
       </section>
