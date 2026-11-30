@@ -12,7 +12,7 @@ import PrivacyPreferences from "@/components/site/PrivacyPreferences";
 import Navbar from "@/components/site/Navbar";
 import Footer from "@/components/site/Footer";
 import CartDrawer from "@/components/cart/CartDrawer";
-import GtaGiftPopup from "@/components/site/GtaGiftPopup";
+import NewPhoneStandPopup from "@/components/site/NewPhoneStandPopup";
 import { getSettings, getInventoryColors } from "@/lib/store";
 import { getVisibleCategories } from "@/lib/categories";
 
@@ -69,7 +69,7 @@ export default async function SiteLayout({
         shippingFlatCents={settings.shipping_flat_cents}
         shippingRatesJson={settings.shipping_rates_json}
       />
-      <GtaGiftPopup />
+      <NewPhoneStandPopup />
     <RewardsLauncher />
     <PrivacyPreferences />
     <ProductTracking /><PurchaseTracking /><PresenceTracking />
