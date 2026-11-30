@@ -205,7 +205,7 @@ export default function AddToCart({ product }: { product: Product }) {
           {availableColors.some(c => !isColorAvailable(c)) && <p className="text-xs font-semibold text-ink-soft">Coloris barrés : rupture de stock.</p>}
         </div>
       )}
-      {inventoryPalette && !birthLetter && <p className="text-xs leading-relaxed text-ink-soft">Choisissez la couleur principale de votre décoration parmi les coloris disponibles à l’atelier. Les détails du motif gardent leurs couleurs ; les moules du kit sont fournis dans un coloris d’atelier.</p>}
+      {inventoryPalette && !birthLetter && <p className="text-xs leading-relaxed text-ink-soft">{product.slug.startsWith("support-telephone-") ? "Choisissez votre couleur parmi les coloris disponibles à l’atelier." : "Choisissez la couleur principale de votre décoration parmi les coloris disponibles à l’atelier. Les détails du motif gardent leurs couleurs ; les moules du kit sont fournis dans un coloris d’atelier."}</p>}
 
       {product.slug === NOS_SLUG && <p className="text-xs text-ink-soft">L’aperçu 3D suit votre choix de couleur. La photo réelle présente le modèle bleu.</p>}
 
@@ -217,7 +217,7 @@ export default function AddToCart({ product }: { product: Product }) {
       {!personalizedLamp && product.slug !== NOS_SLUG && product.namePersonalizationEnabled && (
         <div className="space-y-3">
           <p className="text-sm font-bold">
-            Ajouter un prénom ?
+            {product.slug.startsWith("support-telephone-") ? "Ajouter un texte ?" : "Ajouter un prénom ?"}
             {product.namePersonalizationPriceCents > 0 && (
               <span className="ml-2 font-semibold text-ink-soft">
                 + {formatPrice(product.namePersonalizationPriceCents)}
@@ -253,7 +253,7 @@ export default function AddToCart({ product }: { product: Product }) {
           </div>
           {addPersonalization && (
             <label className="block">
-              <span className="mb-2 block text-sm font-bold">Prénom à personnaliser *</span>
+              <span className="mb-2 block text-sm font-bold">{product.slug.startsWith("support-telephone-") ? "Texte à personnaliser *" : "Prénom à personnaliser *"}</span>
               <input
                 value={customName}
                 onChange={(event) => setCustomName(event.target.value)}

@@ -116,6 +116,7 @@ export default async function ProductPage({
           ].filter((image, index, images) => images.indexOf(image) === index)}
           videoUrl={product.videoUrl}
           name={product.name}
+          imageFit={product.slug === "support-telephone-porte-cles-personnalisable" || product.slug === "support-telephone-reglable" ? "cover" : "contain"}
         />}
 
         <div>
