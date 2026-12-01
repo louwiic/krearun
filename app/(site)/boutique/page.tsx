@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import ProductCard from "@/components/product/ProductCard";
 import { getProducts, getSettings } from "@/lib/store";
+import { withSolidProductPhotos } from "@/lib/solid-product-photos";
 import { getVisibleCategories } from "@/lib/categories";
 import { CATEGORY_DESCRIPTIONS, SHOP_DESCRIPTION } from "@/lib/seo";
 import type { Category } from "@/lib/types";
@@ -30,7 +31,7 @@ export default async function BoutiquePage({
   const [allProducts, settings] = await Promise.all([getProducts(), getSettings()]);
   const categories = getVisibleCategories(settings.categories_json);
   const visibleValues = new Set(categories.map((category) => category.value));
-  const products = allProducts.filter((product) => visibleValues.has(product.category));
+  const products = allProducts.filter((product) => visibleValues.has(product.category)).map(withSolidProductPhotos);
   const valid = categories.some((c) => c.value === categorie);
   const filtered = (valid ? products.filter(p => p.category === (categorie as Category)) : products).filter(p => nouveautes !== "1" || p.isNew);
   const currentLabel = valid

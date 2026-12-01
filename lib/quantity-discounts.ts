@@ -1,4 +1,13 @@
-import type { QuantityDiscount } from "@/lib/types";
+import type { CartItem, QuantityDiscount } from "@/lib/types";
+
+export const FLEXI_KEYCHAIN_SLUG = "porte-cles-animaux-flexibles";
+
+type DiscountLine = Pick<CartItem, "slug" | "quantity">;
+
+export function cartDiscountQuantity(item: DiscountLine, items: readonly DiscountLine[]): number {
+  if (item.slug !== FLEXI_KEYCHAIN_SLUG) return item.quantity;
+  return items.reduce((total, line) => total + (line.slug === item.slug ? line.quantity : 0), 0);
+}
 
 export function normalizeQuantityDiscounts(value: unknown): QuantityDiscount[] {
   if (!Array.isArray(value)) return [];
@@ -42,8 +51,8 @@ export function cartUnitPriceCents(item: {
   personalizationPriceCents?: number;
   quantityDiscounts?: QuantityDiscount[];
   quantity: number;
-}): number {
+}, discountQuantity = item.quantity): number {
   const personalization = Math.max(0, item.personalizationPriceCents ?? 0);
   const productPrice = Math.max(0, item.priceCents - personalization);
-  return discountedUnitPriceCents(productPrice, item.quantityDiscounts, item.quantity) + personalization;
+  return discountedUnitPriceCents(productPrice, item.quantityDiscounts, discountQuantity) + personalization;
 }

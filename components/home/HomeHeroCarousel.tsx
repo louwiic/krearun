@@ -14,8 +14,8 @@ export default function HomeHeroCarousel({ campaignActive }: { campaignActive: b
   const promotion = active === 0;
 
   if (!campaignActive) return (
-    <section className="border-b-2 border-ink bg-linen">
-      <img src="/brand/krearun-hero.webp" alt="Kréarun — La personnalisation à fond ! Tes idées. Tes couleurs. Ton style." width={2017} height={780} fetchPriority="high" className="block h-auto w-full" />
+    <section className="border-b-2 border-ink bg-[#f5f3eb]">
+      <img src="/brand/krearun-hero.webp" alt="Kréarun — La personnalisation à fond ! Tes idées. Tes couleurs. Ton style." width={2017} height={780} fetchPriority="high" className="mx-auto block h-auto max-h-[min(42svh,420px)] w-full object-contain" />
     </section>
   );
 

@@ -25,8 +25,8 @@ import { publicColorName } from "@/lib/colors";
 import { billableProductWeight, hasMissingProductWeight } from "@/lib/free-shipping";
 import { calculateShippingCents, parseShippingRates } from "@/lib/shipping";
 import { getPickupPoint } from "@/lib/pickup";
-import type { CheckoutCustomer, FulfillmentMethod } from "@/lib/types";
-import { discountedUnitPriceCents } from "@/lib/quantity-discounts";
+import type { CheckoutCustomer, FulfillmentMethod, QuantityDiscount } from "@/lib/types";
+import { discountedUnitPriceCents, FLEXI_KEYCHAIN_SLUG } from "@/lib/quantity-discounts";
 import { CLICKER_PRODUCT, CLICKER_PRODUCT_ID } from "@/lib/clicker";
 import type { ClickerConfiguration } from "@/lib/types";
 import { HOLDER_SLUG } from "@/lib/custom-holder";
@@ -226,6 +226,7 @@ async function prepareCheckout(req: Request) {
   let missingBillableWeight = false;
 
   let inventory: ColorAvailability[] | undefined;
+  const flexiLines: { index: number; basePrice: number; discounts: QuantityDiscount[]; quantity: number }[] = [];
   for (const item of items) {
     if (item.productId === "custom-holder") {
       const { holderCartItem } = await import("@/lib/holder-cart");
@@ -338,8 +339,12 @@ async function prepareCheckout(req: Request) {
       customName ? `Personnalisation : ${customName}` : "",
       keychainChoice ? `Porte-clés offert : ${monsterGiftLabel(keychainChoice, monsterParts?.claws || publicColorName(item.color))}` : "",
     ].filter(Boolean);
+    const discounts = variantQuantityDiscounts(product, variant?.id);
+    if (product.slug === FLEXI_KEYCHAIN_SLUG) {
+      flexiLines.push({ index: lineItems.length, basePrice: selectedPrice, discounts, quantity });
+    }
     const unitAmount =
-      discountedUnitPriceCents(selectedPrice, variantQuantityDiscounts(product, variant?.id), quantity) +
+      discountedUnitPriceCents(selectedPrice, discounts, quantity) +
       (customName && !personalizedLamp ? product.namePersonalizationPriceCents : 0) +
       (monsterParts ? MONSTER_MULTICOLOR_CENTS : 0);
     gtaGiftEligible ||= qualifiesForGtaGift({slug: product.slug, priceCents: unitAmount});
@@ -375,6 +380,15 @@ async function prepareCheckout(req: Request) {
       ...(clicker ? { d: JSON.stringify(clicker) } : {}),
       ...(keychainConfiguration ? { h: keychainConfiguration } : {}),
     });
+  }
+
+  const flexiQuantity = flexiLines.reduce((total, line) => total + line.quantity, 0);
+  for (const { index, basePrice, discounts, quantity } of flexiLines) {
+    const adjustment = discountedUnitPriceCents(basePrice, discounts, flexiQuantity)
+      - discountedUnitPriceCents(basePrice, discounts, quantity);
+    lineItems[index].price_data.unit_amount += adjustment;
+    metadataItems[index].u += adjustment;
+    subtotalCents += adjustment * quantity;
   }
 
   const blackFridayGiftEligible = hasMonster && isBlackFridayCode(promoCode);

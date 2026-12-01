@@ -14,7 +14,7 @@ import Gallery from "@/components/product/Gallery";
 import AddToCart from "@/components/product/AddToCart";
 import ProductCard from "@/components/product/ProductCard";
 import ProductQuestion from "@/components/product/ProductQuestion";
-import ReviewForm from "@/components/product/ReviewForm";
+import { withSolidProductPhotos } from "@/lib/solid-product-photos";
 import { getInventoryColors, getApprovedReviews, getProductBySlug, getProducts, getSettings } from "@/lib/store";
 import { formatPrice } from "@/lib/format";
 import { hasFreeShipping } from "@/lib/free-shipping";
@@ -59,7 +59,7 @@ export default async function ProductPage({
 }) {
   const { slug } = await params;
   const [record, settings] = await Promise.all([getProductBySlug(slug), getSettings()]);
-  const product = record && withPublicProductName(record);
+  const product = record && withSolidProductPhotos(withPublicProductName(record));
   const categories = getVisibleCategories(settings.categories_json);
   if (
     !product ||
@@ -77,7 +77,7 @@ export default async function ProductPage({
   ]);
   const related = all
     .filter((p) => p.category === product.category && p.id !== product.id)
-    .slice(0, 3);
+    .slice(0, 3).map(withSolidProductPhotos);
   const categoryLabel =
     categories.find((c) => c.value === product.category)?.label ?? product.category;
   const activeVariants = product.variants.filter((variant) => variant.active);
@@ -216,16 +216,15 @@ export default async function ProductPage({
         </section>
       )}
 
-      {!product.privateSale && <section className="mt-16 grid gap-8 sm:mt-24 lg:grid-cols-[1fr_0.9fr]">
-        <div className="min-w-0">
+      {!product.privateSale && <section className="mt-16 sm:mt-24">
           <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.14em] text-terra sm:text-xs sm:tracking-[0.18em]">
             Avis clients
           </p>
           <h2 className="font-display text-2xl font-semibold sm:text-3xl">
-            Votre retour nous aide à progresser
+            Les avis sur ce produit
           </h2>
           {reviews.length > 0 ? (
-            <div className="mt-6 grid gap-4">
+            <div className="mt-6 grid gap-4 md:grid-cols-2">
               {reviews.map((review) => (
                 <figure key={review.id} className="rounded-blob bg-cream p-6 shadow-soft">
                   <div className="mb-3 text-terra" aria-label={`${review.rating} sur 5`}>
@@ -251,8 +250,6 @@ export default async function ProductPage({
               Aucun avis publié pour ce produit pour le moment.
             </p>
           )}
-        </div>
-        <ReviewForm productId={product.id} productName={product.name} />
       </section>}
     </div>
   );

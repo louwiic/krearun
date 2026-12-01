@@ -18,7 +18,7 @@ import { publicColorName } from "@/lib/colors";
 import { formatPrice } from "@/lib/format";
 import { billableWeight, hasMissingBillableWeight } from "@/lib/free-shipping";
 import { calculateShippingCents, parseShippingRates } from "@/lib/shipping";
-import { cartUnitPriceCents, quantityDiscountPercent } from "@/lib/quantity-discounts";
+import { cartDiscountQuantity, cartUnitPriceCents, quantityDiscountPercent } from "@/lib/quantity-discounts";
 
 const CoffretLivePreview = dynamic(() => import("@/components/coffrets/CoffretLivePreview"));
 
@@ -118,8 +118,8 @@ export default function CartDrawer({
             {items.some(qualifiesForGtaGift) && <div className="mb-4 rounded-xl border border-terra bg-terra/5 p-4 text-sm"><p className="font-bold">Ton porte-clés GTA 6 est offert !</p><p className="mt-2 leading-6">Le modèle rose et bleu sera ajouté au colis. Renseigne aussi ton prénom à l’étape suivante pour ton second porte-clés offert, en police GTA.</p></div>}
             <ul className="divide-y divide-sand/50">
               {items.map((item) => {
-                const unitPriceCents = cartUnitPriceCents(item);
-                const discountPercent = quantityDiscountPercent(item.quantityDiscounts, item.quantity);
+                const unitPriceCents = cartUnitPriceCents(item, cartDiscountQuantity(item, items));
+                const discountPercent = quantityDiscountPercent(item.quantityDiscounts, cartDiscountQuantity(item, items));
                 return (
                 <li
                   key={`${item.productId}-${item.variantId ?? ""}-${item.color}-${item.customName ?? ""}-${item.keychainChoice ?? ""}`}

@@ -17,7 +17,6 @@ export default function Navbar({ categories }: { categories: StoreCategory[] }) 
   const links = [
     { href: "/boutique?nouveautes=1", label: "Nouveautés" },
     { href: "/personnaliser", label: "Personnaliser" },
-    { href: "/#atelier", label: "L’atelier" },
     { href: "/contact", label: "Contact" },
   ];
   const close = () => { setMobileOpen(false); setShopOpen(false); };

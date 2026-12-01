@@ -69,7 +69,7 @@ export default async function SiteLayout({
         shippingFlatCents={settings.shipping_flat_cents}
         shippingRatesJson={settings.shipping_rates_json}
       />
-      <NewPhoneStandPopup />
+      <NewPhoneStandPopup image={process.env.LOCAL_PREVIEW === "1" ? "/products/fonds-unis/porte-cles-bleu.webp" : undefined} />
     <RewardsLauncher />
     <PrivacyPreferences />
     <ProductTracking /><PurchaseTracking /><PresenceTracking />

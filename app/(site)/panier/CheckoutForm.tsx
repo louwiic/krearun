@@ -30,7 +30,7 @@ import { billableWeight, hasMissingBillableWeight } from "@/lib/free-shipping";
 import { calculateShippingCents, parseShippingRates } from "@/lib/shipping";
 import { parsePickupPoints } from "@/lib/pickup";
 import type { CheckoutCustomer, FulfillmentMethod } from "@/lib/types";
-import { cartUnitPriceCents, quantityDiscountPercent } from "@/lib/quantity-discounts";
+import { cartDiscountQuantity, cartUnitPriceCents, quantityDiscountPercent } from "@/lib/quantity-discounts";
 
 const inputClass =
   "w-full rounded-2xl border border-sand bg-cream px-4 py-3 text-sm outline-none transition-colors placeholder:text-ink-faint focus:border-terra";
@@ -445,8 +445,8 @@ export default function CheckoutForm({
         <h2 className="font-display text-2xl font-semibold">Récapitulatif</h2>
         <ul className="mt-5 divide-y divide-sand/60">
           {items.map((item) => {
-            const unitPriceCents = cartUnitPriceCents(item);
-            const discountPercent = quantityDiscountPercent(item.quantityDiscounts, item.quantity);
+            const unitPriceCents = cartUnitPriceCents(item, cartDiscountQuantity(item, items));
+            const discountPercent = quantityDiscountPercent(item.quantityDiscounts, cartDiscountQuantity(item, items));
             return (
             <li
               key={`${item.productId}-${item.variantId ?? ""}-${item.color}-${item.customName ?? ""}-${item.keychainChoice ?? ""}`}

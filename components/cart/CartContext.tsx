@@ -13,7 +13,7 @@ import {
 import { findReward, rewardDiscount } from "@/lib/rewards";
 import { MONSTER_GIFT } from "@/lib/monster-gift";
 import type { CartItem } from "@/lib/types";
-import { cartUnitPriceCents } from "@/lib/quantity-discounts";
+import { cartDiscountQuantity, cartUnitPriceCents } from "@/lib/quantity-discounts";
 
 interface CartContextValue {
   manualPromoCode: string;
@@ -178,9 +178,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
       manualPromoCode,
       setManualPromoCode,
       selectReward,
-      rewardDiscountCents: rewardDiscount(rewardCode, items.reduce((n, i) => n + cartUnitPriceCents(i) * i.quantity, 0)),
+      rewardDiscountCents: rewardDiscount(rewardCode, items.reduce((n, i) => n + cartUnitPriceCents(i, cartDiscountQuantity(i, items)) * i.quantity, 0)),
       count: items.reduce((n, i) => n + i.quantity, 0),
-      subtotalCents: items.reduce((n, i) => n + cartUnitPriceCents(i) * i.quantity, 0),
+      subtotalCents: items.reduce((n, i) => n + cartUnitPriceCents(i, cartDiscountQuantity(i, items)) * i.quantity, 0),
       totalWeightGrams: items.reduce((n, i) => n + (i.weightGrams ?? 0) * i.quantity, 0),
       isOpen,
       hydrated,
