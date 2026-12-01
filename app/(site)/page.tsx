@@ -45,6 +45,8 @@ export default async function HomePage() {
     const prices = product.variants.filter(variant => variant.active).map(variant => variant.priceCents || product.priceCents);
     return { id: product.id, slug: product.slug, name: product.name, image: product.images[0], priceCents: prices.length ? Math.min(...prices) : product.priceCents, fromPrice: prices.length > 1, freeShipping: hasFreeShipping(product.slug) };
   });
+  const whatsappNumber = "262692237412";
+  const whatsappMessage = encodeURIComponent("Bonjour Kréarun, j’aimerais vous poser une question.");
 
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString({
@@ -95,5 +97,18 @@ export default async function HomePage() {
     <section id="atelier" className="editorial-workshop"><img src="/brand/krearun-nozzle.webp" alt="" width={310} height={410} loading="lazy"/><div><p className="editorial-eyebrow">L’atelier Kréarun</p><h2>Une idée ?<br/>On lui donne forme.</h2><p>Dans notre atelier de fabrication artisanale, nous préparons vos créations avec soin. Une couleur, un prénom, un logo ou une idée à imaginer ensemble : parlons-en.</p><Link href="/contact" className="editorial-pill">Rencontrer l’atelier ↗</Link></div></section>
 
     <HomeReviews reviews={reviews} />
+    <a
+      href={`https://wa.me/${whatsappNumber}?text=${whatsappMessage}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="fixed right-4 bottom-18 z-30 flex min-h-11 max-w-[calc(100%-2rem)] items-center gap-2 rounded-full bg-[#176349] px-4 py-2.5 text-sm font-bold text-white shadow-lifted transition-colors hover:bg-[#104b37] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink sm:right-6 sm:bottom-19"
+    >
+      <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[#25d366] text-[#103c27]" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor" className="size-5">
+          <path d="M12.04 2a9.84 9.84 0 0 0-8.52 14.76L2.1 22l5.36-1.4A9.87 9.87 0 1 0 12.04 2Zm0 18.04a8.14 8.14 0 0 1-4.16-1.14l-.3-.18-3.18.83.85-3.1-.2-.32a8.2 8.2 0 1 1 6.99 3.91Zm4.5-6.12c-.24-.12-1.44-.71-1.66-.79-.22-.08-.39-.12-.55.12-.16.25-.63.79-.77.96-.14.16-.28.18-.53.06-.24-.13-1.03-.38-1.97-1.22-.73-.65-1.22-1.45-1.36-1.7-.14-.24-.01-.37.11-.49.11-.11.25-.29.37-.43.12-.14.16-.24.24-.4.08-.17.04-.31-.02-.44-.06-.12-.55-1.32-.75-1.8-.2-.47-.4-.4-.55-.41H8.63c-.16 0-.43.06-.65.3-.22.25-.85.84-.85 2.04s.88 2.36 1 2.52c.12.17 1.72 2.63 4.16 3.69.58.25 1.04.4 1.39.51.58.19 1.11.16 1.53.1.47-.07 1.44-.59 1.64-1.16.21-.57.21-1.06.14-1.16-.06-.1-.22-.16-.46-.29Z" />
+        </svg>
+      </span>
+      Posez-nous une question sur WhatsApp
+    </a>
   </>;
 }
