@@ -18,6 +18,8 @@ import { holderCartShipping, HOLDER_CART_PRODUCT_ID } from "@/lib/holder-cart";
 
 import Link from "next/link";
 import CartRewards from "@/components/cart/CartRewards";
+import { CartFlashBanner, flashProductSavings, useCartFlashOffer } from "@/components/cart/CartFlashOffer";
+import { flashPrice } from "@/lib/cart-flash-offer";
 import { rewardDiscount } from "@/lib/rewards";
 import CartNameGift from "@/components/cart/CartNameGift";
 import TermsAcceptance from "@/components/legal/TermsAcceptance";
@@ -102,10 +104,6 @@ export default function CheckoutForm({
   const [simulationTotal, setSimulationTotal] = useState<number | null>(null);
   const holderItems = items.filter(item => item.productId === HOLDER_CART_PRODUCT_ID);
   const demoCart = holderItems.some(item => item.holderDemo);
-  const promoCode = manualPromoCode || (rewardDiscount(rewardCode, subtotalCents) ? rewardCode : "");
-  const blackFridayGiftEligible = isBlackFridayCode(promoCode) && items.some((item) => item.slug === MONSTER_SLUG);
-  const giftEligible = nameGiftEnabled || gtaGiftEligible || blackFridayGiftEligible;
-  const rewardDiscountCents = rewardDiscount(promoCode, subtotalCents);
   const [orderNote, setOrderNote] = useState("");
   const [giftName, setGiftName] = useState("");
   const pickupPoints = useMemo(() => parsePickupPoints(pickupPointsJson), [pickupPointsJson]);
@@ -146,7 +144,17 @@ export default function CheckoutForm({
           ? 0
           : shippingEstimate.priceCents;
   const shippingCents = holderCartShipping(standardShippingCents, holderItems.map(item => item.holderShippingCents ?? 0), holderItems.length < items.length, Boolean(isPickup));
-  const totalCents = subtotalCents + shippingCents - rewardDiscountCents;
+  const flashEligible = items.length > 0 && !holderItems.length;
+  const { claim, secondsLeft, dismiss: dismissFlash } = useCartFlashOffer(flashEligible && !shippingError && shippingCents > 0, flashEligible && subtotalCents > 0);
+  const shippingSavings = claim?.target === "shipping" && secondsLeft ? shippingCents - flashPrice(shippingCents, claim.percent) : 0;
+  const productSavings = claim?.target === "products" && secondsLeft ? flashProductSavings(items, claim.percent) : 0;
+  const flashSavings = shippingSavings + productSavings;
+  const promoSubtotalCents = subtotalCents - productSavings;
+  const promoCode = manualPromoCode || (rewardDiscount(rewardCode, promoSubtotalCents) ? rewardCode : "");
+  const blackFridayGiftEligible = isBlackFridayCode(promoCode) && items.some((item) => item.slug === MONSTER_SLUG);
+  const giftEligible = nameGiftEnabled || gtaGiftEligible || blackFridayGiftEligible;
+  const rewardDiscountCents = rewardDiscount(promoCode, promoSubtotalCents);
+  const totalCents = promoSubtotalCents + shippingCents - shippingSavings - rewardDiscountCents;
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -165,6 +173,7 @@ export default function CheckoutForm({
           journeySessionId: journeySessionId(),
           termsAccepted, termsVersion: LEGAL_VERSION,
           promoCode,
+          ...(claim && flashSavings > 0 ? { flashOfferId: claim.id } : {}),
           note: orderNote,
           giftName: giftEligible ? giftName : "",
           fulfillmentMethod,
@@ -186,6 +195,7 @@ export default function CheckoutForm({
       const text = await res.text();
       const data = text ? JSON.parse(text) : {};
       if (!res.ok) {
+        if (data.code === "FLASH_OFFER_EXPIRED") dismissFlash();
         diagnostic = checkoutDiagnostic({ ...diagnostic, errorCode: data.code });
         throw new Error(data.error || "Impossible de préparer le paiement.");
       }
@@ -225,6 +235,7 @@ export default function CheckoutForm({
 
   return (
     <form onSubmit={submit} className="mt-10 grid gap-8 lg:grid-cols-[minmax(0,1fr)_400px]">
+      {claim && <div className="lg:col-span-2"><CartFlashBanner claim={claim} secondsLeft={secondsLeft} savings={flashSavings} /></div>}
       {giftEligible && <CartNameGift value={giftName} onChange={setGiftName} {...(gtaGiftEligible ? {
         title: "Ton porte-clés GTA 6 + ton prénom offerts !",
         description: "Le porte-clés GTA VI rose et bleu est ajouté gratuitement. Choisis aussi le prénom de ton second porte-clés offert, en police GTA. Une paire par commande.",
@@ -424,7 +435,7 @@ export default function CheckoutForm({
           </span>
         </label>
 
-        <CartRewards onSelect={() => setPromoCode("")} />
+        <CartRewards onSelect={() => setPromoCode("")} offerSavings={productSavings} />
         <label className="block">
           <span className="mb-1.5 block text-xs font-bold text-ink-soft">
             Code promo
@@ -566,6 +577,7 @@ export default function CheckoutForm({
               {shippingError ? "À déterminer" : shippingCents === 0 ? "Offerte" : formatPrice(shippingCents)}
             </span>
           </div>
+          {flashSavings > 0 && <div className="flex justify-between font-semibold"><span>Offre flash {shippingSavings ? "livraison" : "articles"}</span><span>−{formatPrice(flashSavings)}</span></div>}
           {rewardDiscountCents > 0 && <div className="flex justify-between font-semibold"><span>Récompense</span><span>−{formatPrice(rewardDiscountCents)}</span></div>}
           <div className="flex items-center justify-between border-t border-sand/70 pt-4">
             <span className="font-bold">Total estimé</span>

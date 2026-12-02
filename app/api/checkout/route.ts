@@ -16,7 +16,9 @@ import { parseMetropolitanShipping, shippingZone, metropolitanQuote, shippingQuo
 import { MONSTER_GIFT, monsterGiftLabel } from "@/lib/monster-gift";
 import { isBlackFridayCode } from "@/lib/black-friday";
 import { LEGAL_VERSION } from "@/lib/legal";
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
+import { CART_FLASH_COOKIE, cartFlashDeadline } from "@/lib/cart-flash-cookie";
+import { activeCartFlashOffer, flashPrice } from "@/lib/cart-flash-offer";
 import type Stripe from "stripe";
 import { getProductById, getSettings, getNosLogo, getInventoryColors } from "@/lib/store";
 import { getStripe, stripeConfigured } from "@/lib/stripe";
@@ -54,6 +56,7 @@ interface CheckoutBody {
   customer?: Partial<CheckoutCustomer>;
   giftName?: string;
   promoCode?: string;
+  flashOfferId?: string;
   note?: string;
   fulfillmentMethod?: FulfillmentMethod;
   pickupPointId?: string;
@@ -98,7 +101,7 @@ function validateCustomer(
   return customer;
 }
 
-export async function POST(req: Request) {
+export async function POST(req: NextRequest) {
   const reference = crypto.randomUUID();
   let response: NextResponse;
   try { response = await prepareCheckout(req); }
@@ -114,7 +117,8 @@ export async function POST(req: Request) {
   return response;
 }
 
-async function prepareCheckout(req: Request) {
+async function prepareCheckout(req: NextRequest) {
+  const requestedAt = Date.now();
   if (!stripeConfigured()) {
     return NextResponse.json(
       {
@@ -130,6 +134,7 @@ async function prepareCheckout(req: Request) {
   let items: CheckoutItem[];
   let customer: CheckoutCustomer;
   let promoCode = "";
+  let flashOfferId = "";
   let journeyId: string | undefined;
   let orderNote = "";
   let giftName = "";
@@ -152,6 +157,7 @@ async function prepareCheckout(req: Request) {
     validationCode = "INVALID_CUSTOMER";
     customer = validateCustomer(body.customer, fulfillmentMethod);
     promoCode = text(body.promoCode, 80);
+    flashOfferId = text(body.flashOfferId, 60);
     orderNote = text(body.note, 500);
     giftName = text(body.giftName, 100);
     validationCode = "GIFT_NAME_INVALID";
@@ -424,6 +430,26 @@ async function prepareCheckout(req: Request) {
   }
   if (holderDemo) return NextResponse.json({ simulation: true, subtotalCents, shippingCents, totalCents: subtotalCents + shippingCents });
 
+  const flashOffer = flashOfferId ? activeCartFlashOffer(settings.cart_flash_offer_json, requestedAt) : null;
+  if (flashOfferId) {
+    const deadline = cartFlashDeadline(req.cookies.get(CART_FLASH_COOKIE)?.value, flashOfferId);
+    if (!flashOffer || flashOffer.id !== flashOfferId || !deadline || requestedAt >= deadline || holderRequests.size ||
+      (flashOffer.target === "shipping" && (pickupPoint || shippingCents === 0))) {
+      return NextResponse.json({ code: "FLASH_OFFER_EXPIRED", error: "L’offre flash n’est plus disponible. Vérifiez le nouveau total avant de relancer le paiement." }, { status: 409 });
+    }
+    if (flashOffer.target === "shipping") {
+      shippingCents = flashPrice(shippingCents, flashOffer.percent);
+      if (metropolitan) metropolitan = { ...metropolitan, priceCents: shippingCents };
+    } else {
+      for (const [index, item] of metadataItems.entries()) {
+        const unit = flashPrice(item.u, flashOffer.percent);
+        subtotalCents -= (item.u - unit) * item.q;
+        item.u = unit;
+        lineItems[index].price_data.unit_amount = unit;
+      }
+    }
+  }
+
   const stripe = getStripe();
   const discounts: NonNullable<Stripe.Checkout.SessionCreateParams["discounts"]> = [];
 
@@ -453,6 +479,7 @@ async function prepareCheckout(req: Request) {
 
     const params: Stripe.Checkout.SessionCreateParams = {
       mode: "payment",
+      ...(flashOffer ? { expires_at: Math.floor(Date.now() / 1000) + 31 * 60 } : {}),
       ...(holderRequests.size ? { payment_method_types: ["card"] } : {}),
       line_items: lineItems,
       customer_email: customer.email,
@@ -461,7 +488,7 @@ async function prepareCheckout(req: Request) {
           shipping_rate_data: {
             type: "fixed_amount",
             fixed_amount: { amount: shippingCents, currency: "eur" },
-            display_name: holderRequests.size && !pickupPoint ? (shippingCents === 0 ? "Livraison offerte" : "Livraison groupée") : metropolitan ? (metropolitan.priceCents === 0 ? "Livraison offerte · métropole" : metropolitan.label) : pickupPoint
+            display_name: flashOffer?.target === "shipping" ? `Livraison · Offre flash −${flashOffer.percent} %` : holderRequests.size && !pickupPoint ? (shippingCents === 0 ? "Livraison offerte" : "Livraison groupée") : metropolitan ? (metropolitan.priceCents === 0 ? "Livraison offerte · métropole" : metropolitan.label) : pickupPoint
               ? `Retrait · ${pickupPoint.name}`
               : freeShipping
                 ? "Envoi offert"
@@ -480,6 +507,7 @@ async function prepareCheckout(req: Request) {
       locale: "fr",
       metadata: {
         ...packCheckoutItems(metadataItems),
+        ...(flashOffer ? { flashOffer: `${flashOffer.id}:${flashOffer.target}:${flashOffer.percent}` } : {}),
         ...(holderRequests.size ? { holderCart: "1", holderCustomerId: holderAccountId } : {}),
         termsVersion: LEGAL_VERSION, termsAcceptedAt: new Date().toISOString(),
         ...(metropolitan ? shippingQuoteMetadata(metropolitan) : {}),

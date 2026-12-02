@@ -1087,6 +1087,7 @@ const DEFAULT_SETTINGS: Settings = {
   shipping_flat_cents: 590,
   free_shipping_threshold_cents: 0,
   shipping_rates_json: JSON.stringify(DEFAULT_REUNION_SHIPPING_RATES),
+  cart_flash_offer_json: "",
   metropolitan_shipping_rates_json: JSON.stringify(DEFAULT_METROPOLITAN_SHIPPING),
   pickup_points_json: JSON.stringify(DEFAULT_PICKUP_POINTS, null, 2),
   store_name: "Krearun Studio",
@@ -1126,9 +1127,11 @@ export async function getSettings(): Promise<Settings> {
 }
 
 export async function saveSettings(patch: Partial<Settings>): Promise<Settings> {
-  if ("homepage_highlight_json" in patch) {
+  const jsonFields = (["homepage_highlight_json", "cart_flash_offer_json"] as const).filter(name => name in patch);
+  if (jsonFields.length) {
     const schema = await pb<{fields:{name:string;[key:string]:unknown}[]}>("/collections/settings");
-    if (!schema.fields.some(field => field.name === "homepage_highlight_json")) await pb("/collections/settings", {method:"PATCH",body:{fields:[...schema.fields,{name:"homepage_highlight_json",type:"text",max:10000}]}});
+    const missing = jsonFields.filter(name => !schema.fields.some(field => field.name === name));
+    if (missing.length) await pb("/collections/settings", { method: "PATCH", body: { fields: [...schema.fields, ...missing.map(name => ({ name, type: "text", max: 10000 }))] } });
   }
   if (Object.keys(patch).some(key => key.startsWith("express_offer_") || key === "cart_name_gift_enabled" || key === "cart_email_reminder_enabled" || key === "cart_browser_reminder_enabled")) {
     const schema = await pb<{ fields: { name: string; [key: string]: unknown }[] }>("/collections/settings");

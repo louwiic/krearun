@@ -11,6 +11,9 @@ import { personalizationLabel } from "@/lib/nos";
 import { monsterGiftLabel } from "@/lib/monster-gift";
 
 import CartRewards from "./CartRewards";
+import { CartFlashBanner, flashProductSavings, useCartFlashOffer } from "./CartFlashOffer";
+import { flashPrice } from "@/lib/cart-flash-offer";
+import { rewardDiscount } from "@/lib/rewards";
 import { qualifiesForGtaGift } from "@/lib/gta-gift";
 import Link from "next/link";
 import { useCart } from "./CartContext";
@@ -31,7 +34,7 @@ export default function CartDrawer({
   shippingFlatCents: number;
   shippingRatesJson: string;
 }) {
-  const { items, subtotalCents, rewardDiscountCents, isOpen, closeCart, setQuantity, removeItem } =
+  const { items, subtotalCents, rewardCode, isOpen, closeCart, setQuantity, removeItem } =
     useCart();
 
   const freeShippingEnabled = freeShippingThresholdCents > 0;
@@ -50,7 +53,13 @@ export default function CartDrawer({
         : shippingEstimate.priceCents;
   const holderItems = items.filter(item => item.productId === HOLDER_CART_PRODUCT_ID);
   const shippingCents = holderCartShipping(standardShippingCents, holderItems.map(item => item.holderShippingCents ?? 0), holderItems.length < items.length);
-  const totalCents = subtotalCents + shippingCents - rewardDiscountCents;
+  const flashEligible = isOpen && items.length > 0 && !holderItems.length;
+  const { claim, secondsLeft } = useCartFlashOffer(flashEligible && shippingCents > 0, flashEligible && subtotalCents > 0);
+  const shippingSavings = claim?.target === "shipping" && secondsLeft ? shippingCents - flashPrice(shippingCents, claim.percent) : 0;
+  const productSavings = claim?.target === "products" && secondsLeft ? flashProductSavings(items, claim.percent) : 0;
+  const flashSavings = shippingSavings + productSavings;
+  const rewardDiscountCents = rewardDiscount(rewardCode, subtotalCents - productSavings);
+  const totalCents = subtotalCents + shippingCents - flashSavings - rewardDiscountCents;
 
   return (
     <>
@@ -81,6 +90,7 @@ export default function CartDrawer({
           </button>
         </div>
 
+        {claim && <div className="px-4 pt-3 sm:px-6"><CartFlashBanner claim={claim} secondsLeft={secondsLeft} savings={flashSavings} /></div>}
         {items.length === 0 ? (
           <div className="flex flex-1 flex-col items-center justify-center gap-4 px-8 text-center">
             <div className="flex h-20 w-20 items-center justify-center rounded-full bg-linen-deep text-3xl">
@@ -114,7 +124,7 @@ export default function CartDrawer({
             </div>
 
             <div className="soft-scroll min-h-0 flex-1 overflow-y-auto px-4 sm:px-6">
-            <div className="my-4"><CartRewards /></div>
+            <div className="my-4"><CartRewards offerSavings={productSavings} /></div>
             {items.some(qualifiesForGtaGift) && <div className="mb-4 rounded-xl border border-terra bg-terra/5 p-4 text-sm"><p className="font-bold">Ton porte-clés GTA 6 est offert !</p><p className="mt-2 leading-6">Le modèle rose et bleu sera ajouté au colis. Renseigne aussi ton prénom à l’étape suivante pour ton second porte-clés offert, en police GTA.</p></div>}
             <ul className="divide-y divide-sand/50">
               {items.map((item) => {
@@ -259,6 +269,7 @@ export default function CartDrawer({
                   {shippingCents === 0 ? "Offerte" : formatPrice(shippingCents)}
                 </span>
               </div>
+              {flashSavings > 0 && <div className="mb-2 flex justify-between text-sm font-semibold"><span>Offre flash {shippingSavings ? "livraison" : "articles"}</span><span>−{formatPrice(flashSavings)}</span></div>}
               {rewardDiscountCents > 0 && <div className="mb-2 flex justify-between text-sm font-semibold"><span>Récompense</span><span>−{formatPrice(rewardDiscountCents)}</span></div>}
               <p className="mb-3 text-xs text-ink-soft">Vers la métropole : tarif Colissimo calculé selon le poids et votre adresse à l’étape suivante.</p>
               <div className="mb-4 flex items-center justify-between border-t border-sand/60 pt-3">

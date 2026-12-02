@@ -33,6 +33,7 @@ export const CHECKOUT_ERROR_LABELS = {
   SHIPPING_UNAVAILABLE: "Destination ou livraison indisponible",
   PROMO_INVALID: "Code promo introuvable ou inactif",
   PROMO_INELIGIBLE: "Conditions du code promo non remplies",
+  FLASH_OFFER_EXPIRED: "Offre flash expirée ou indisponible",
   STRIPE_CONFIGURATION: "Configuration Stripe refusée",
   STRIPE_UNAVAILABLE: "Service Stripe temporairement indisponible",
   STRIPE_REQUEST_INVALID: "Demande de paiement refusée par Stripe",

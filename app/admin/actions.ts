@@ -3,6 +3,7 @@
 import { parseHomeHighlight, highlightMediaUrl } from "@/lib/home-highlight";
 import { setAdminNotice } from "@/lib/admin-notice";
 import { parseMetropolitanShipping } from "@/lib/metropolitan-shipping";
+import { parseCartFlashOffer, parseReunionOfferDate } from "@/lib/cart-flash-offer";
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
@@ -619,6 +620,32 @@ export async function deleteReviewAction(formData: FormData) {
 }
 
 // ─── Réglages ───────────────────────────────────────────────
+
+export async function saveCartFlashOfferAction(formData: FormData) {
+  await requireAdmin();
+  const raw = JSON.stringify({
+    id: crypto.randomUUID(),
+    enabled: formData.get("enabled") === "on",
+    target: formData.get("target"),
+    percent: Number(formData.get("percent")),
+    seconds: Number(formData.get("seconds")),
+    startsAt: parseReunionOfferDate(String(formData.get("startsAt") ?? "")),
+    endsAt: parseReunionOfferDate(String(formData.get("endsAt") ?? "")),
+  });
+  if (!parseCartFlashOffer(raw)) {
+    await setAdminNotice("error", "Vérifiez la remise, la durée et les dates de l’offre flash. La fin doit suivre le début.");
+    redirect("/admin/parametres#offre-flash-panier");
+  }
+  try {
+    await saveSettings({ cart_flash_offer_json: raw });
+  } catch {
+    await setAdminNotice("error", "Impossible d’enregistrer l’offre flash. Réessayez.");
+    redirect("/admin/parametres#offre-flash-panier");
+  }
+  await setAdminNotice("success", "Offre flash du panier enregistrée.");
+  revalidatePath("/admin/parametres");
+  redirect("/admin/parametres#offre-flash-panier");
+}
 
 export async function saveSettingsAction(formData: FormData) {
   await requireAdmin();

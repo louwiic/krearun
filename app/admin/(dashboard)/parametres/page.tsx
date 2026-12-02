@@ -3,7 +3,8 @@ import { parseHomeHighlight } from "@/lib/home-highlight";
 import SiteSkinSettings from "@/components/admin/SiteSkinSettings";
 import { DEFAULT_METROPOLITAN_SHIPPING } from "@/lib/metropolitan-shipping";
 import { getProducts, getSettings } from "@/lib/store";
-import { saveSettingsAction } from "@/app/admin/actions";
+import { saveCartFlashOfferAction, saveSettingsAction } from "@/app/admin/actions";
+import { activeCartFlashOffer, parseCartFlashOffer, reunionOfferDate } from "@/lib/cart-flash-offer";
 import { stripeConfigured } from "@/lib/stripe";
 import { DEFAULT_REUNION_SHIPPING_RATES } from "@/lib/shipping";
 import { DEFAULT_PICKUP_POINTS, parsePickupPoints } from "@/lib/pickup";
@@ -20,6 +21,10 @@ export default async function AdminParametresPage() {
     getProducts({ includeInactive: true }),
   ]);
   const stripeOk = stripeConfigured();
+  const now = new Date().getTime();
+  const flashOffer = parseCartFlashOffer(settings.cart_flash_offer_json);
+  const flashActive = activeCartFlashOffer(settings.cart_flash_offer_json, now);
+  const flashStatus = flashActive ? "En cours" : !flashOffer?.enabled ? "Désactivée" : now < flashOffer.startsAt ? "Programmée" : "Terminée";
   const webhookOk = Boolean(process.env.STRIPE_WEBHOOK_SECRET);
   const pickupPoints = parsePickupPoints(settings.pickup_points_json, { includeInactive: true });
   const adminPickupPoints = DEFAULT_PICKUP_POINTS.map(
@@ -33,6 +38,23 @@ export default async function AdminParametresPage() {
       <SiteSkinSettings skin={settings.site_skin} enabled={settings.site_skin_enabled} />
 
       <HomeHighlightSettings config={parseHomeHighlight(settings.homepage_highlight_json)} products={products.filter(p=>!p.privateSale).map(({slug,name,active})=>({slug,name,active}))} />
+
+      <form id="offre-flash-panier" action={saveCartFlashOfferAction} className="mb-6 scroll-mt-6 space-y-4 rounded-blob bg-cream p-7 shadow-soft">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="font-display text-lg font-semibold">Offre flash du panier</h2>
+          <span className="rounded-full bg-linen px-3 py-1 text-xs font-bold">{flashStatus}</span>
+        </div>
+        <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="enabled" defaultChecked={flashOffer?.enabled} /> Activer l’offre</label>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <label><span className={label}>Appliquer la remise sur</span><select name="target" className={field} defaultValue={flashOffer?.target ?? "shipping"}><option value="shipping">Frais de livraison</option><option value="products">Articles du panier</option></select></label>
+          <label><span className={label}>Remise (%)</span><input name="percent" type="number" min="1" max="100" required className={field} defaultValue={flashOffer?.percent ?? 50} /></label>
+          <label><span className={label}>Durée du compte à rebours (secondes)</span><input name="seconds" type="number" min="1" max="86400" required className={field} defaultValue={flashOffer?.seconds ?? 60} /></label>
+          <div className="self-end text-xs leading-relaxed text-ink-soft">Le client doit lancer le paiement avant la fin du compte à rebours. La remise est alors conservée sur sa page de paiement.</div>
+          <label><span className={label}>Début · heure de La Réunion</span><input name="startsAt" type="datetime-local" step="1" required className={field} defaultValue={reunionOfferDate(flashOffer?.startsAt ?? now)} /></label>
+          <label><span className={label}>Fin · heure de La Réunion</span><input name="endsAt" type="datetime-local" step="1" required className={field} defaultValue={reunionOfferDate(flashOffer?.endsAt ?? now + 7 * 86400000)} /></label>
+        </div>
+        <button type="submit" className="rounded-full bg-ink px-5 py-3 text-sm font-bold text-cream">Enregistrer l’offre flash</button>
+      </form>
 
       <form action={saveSettingsAction} className="space-y-6">
         <div className="rounded-blob bg-cream p-7 shadow-soft">

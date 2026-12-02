@@ -23,6 +23,8 @@ import * as legal from '../lib/legal.ts';
 import * as nos from '../lib/nos.ts';
 import * as availability from '../lib/color-availability.ts';
 import * as promotionDetails from '../lib/promotion-details.ts';
+import * as flashOffer from '../lib/cart-flash-offer.ts';
+import * as flashCookie from '../lib/cart-flash-cookie.ts';
 const require=createRequire(import.meta.url);
 function checkout(slug='porte-canette-monster',weightGrams=180, settings={}, productOverrides={}, inventory=[], promotion=null, failures={}) {
  const sessions=[];
@@ -39,6 +41,8 @@ function checkout(slug='porte-canette-monster',weightGrams=180, settings={}, pro
   "@/lib/noel-kits":noelKits,
   "@/lib/auth":{isAdmin:async()=>false},
   "@/lib/purchase-journey":journeys,
+  "@/lib/cart-flash-offer":flashOffer,
+  "@/lib/cart-flash-cookie":flashCookie,
   '@/lib/promotion-details':promotionDetails,'@/lib/color-availability':availability,'@/lib/metropolitan-shipping':metropolitan,'@/lib/nos':nos,
   '@/lib/black-friday':{isBlackFridayCode:code=>blackFriday.isBlackFridayCode(code,failures.now)},
   '@/lib/public-copy':loadTs(new URL('../lib/public-copy.ts',import.meta.url)),
@@ -384,4 +388,39 @@ test('confirmed coffret prices charge 9.90 and 14.90 euros from the server, irre
  assert.deepEqual(s.sessions[0].line_items.map(i=>i.price_data.unit_amount),[990,1490]);
  const packed=JSON.parse(metadata.readCheckoutItems(s.sessions[0].metadata));assert.deepEqual(packed.map(i=>[i.u,i.q]),[[990,2],[1490,2]]);
  for(const config of [small,large])assert.equal(coffrets.coffretQuote(config,1).weightGrams,100);
+});
+
+test('checkout prices a signed flash offer on the selected target and rejects expired or forged claims', async () => {
+  const prior = process.env.AUTH_SECRET;
+  process.env.AUTH_SECRET = 'flash-checkout-test';
+  const now = Date.now();
+  const offer = { id: 'flash-test', enabled: true, percent: 50, seconds: 60, startsAt: now - 1000, endsAt: now + 86400000 };
+  function flashRequest(deadline, tamper = false) {
+    const req = request({}, true, {}, { flashOfferId: offer.id });
+    const signed = flashCookie.createCartFlashCookie(offer.id, deadline);
+    req.cookies = { get: () => ({ value: tamper ? signed + 'x' : signed }) };
+    return req;
+  }
+  try {
+    const shipping = checkout('other', 180, { cart_flash_offer_json: JSON.stringify({ ...offer, target: 'shipping' }) });
+    assert.equal((await shipping.post(flashRequest(now + 60000))).status, 200);
+    assert.equal(shipping.sessions[0].shipping_options[0].shipping_rate_data.fixed_amount.amount, 289);
+    assert.equal(shipping.sessions[0].line_items[0].price_data.unit_amount, 1790);
+    assert.match(shipping.sessions[0].metadata.flashOffer, /:shipping:50$/);
+    for (const expiredOrForged of [flashRequest(now - 1), flashRequest(now + 60000, true)]) {
+      const result = await shipping.post(expiredOrForged);
+      assert.equal(result.status, 409);
+      assert.equal((await result.json()).code, 'FLASH_OFFER_EXPIRED');
+    }
+    assert.equal(shipping.sessions.length, 1);
+
+    const products = checkout('other', 180, { cart_flash_offer_json: JSON.stringify({ ...offer, target: 'products' }) });
+    assert.equal((await products.post(flashRequest(now + 60000))).status, 200);
+    assert.equal(products.sessions[0].shipping_options[0].shipping_rate_data.fixed_amount.amount, 577);
+    assert.equal(products.sessions[0].line_items[0].price_data.unit_amount, 895);
+    assert.equal(JSON.parse(metadata.readCheckoutItems(products.sessions[0].metadata))[0].u, 895);
+  } finally {
+    if (prior === undefined) delete process.env.AUTH_SECRET;
+    else process.env.AUTH_SECRET = prior;
+  }
 });

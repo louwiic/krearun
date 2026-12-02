@@ -5,8 +5,10 @@ import { formatPrice } from "@/lib/format";
 import CouponIllustration from "./CouponIllustration";
 import { useCart } from "./CartContext";
 
-export default function CartRewards({ onSelect }: { onSelect?: () => void }) {
-  const { subtotalCents, rewardCode, selectReward, rewardDiscountCents } = useCart();
+export default function CartRewards({ onSelect, offerSavings = 0 }: { onSelect?: () => void; offerSavings?: number }) {
+  const { subtotalCents: cartSubtotal, rewardCode, selectReward } = useCart();
+  const subtotalCents = cartSubtotal - offerSavings;
+  const rewardDiscountCents = rewardDiscount(rewardCode, subtotalCents);
   const next = REWARDS.find(reward => reward.maximumCents === null && subtotalCents < reward.minimumCents);
   const selected = findReward(rewardCode);
   return <section className="rounded-2xl border border-sand bg-cream p-4" aria-label="Mes récompenses">
