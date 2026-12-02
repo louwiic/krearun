@@ -40,6 +40,15 @@ export function orderDateKey(value: string | Date): string {
     .join("-");
 }
 
+export function recentOrderDateRange(today: string): { from: string; to: string } {
+  // Subtract two calendar months, clamping the day to the end of the target month.
+  const [year, month, day] = today.split("-").map(Number);
+  const targetMonthIndex = month - 1 - 2;
+  const lastDay = new Date(Date.UTC(year, targetMonthIndex + 1, 0)).getUTCDate();
+  const from = new Date(Date.UTC(year, targetMonthIndex, Math.min(day, lastDay)));
+  return { from: from.toISOString().slice(0, 10), to: today };
+}
+
 export function matchesOrderDate(
   value: string,
   filter: OrderDateFilter,

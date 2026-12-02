@@ -5,6 +5,7 @@ import {
   matchesSelectedStatus,
   orderDateKey,
   paginateRows,
+  recentOrderDateRange,
   togglePageSelection,
   toggleStatusFilter,
 } from "../lib/order-list.ts";
@@ -76,6 +77,20 @@ test("date range is inclusive, supports a single day and ignores an inactive mon
     true,
   );
 });
+test("the last two months include both dates in Reunion time and handle short months", () => {
+  const today = orderDateKey("2026-03-30T20:00:00Z");
+  const range = recentOrderDateRange(today);
+  assert.deepEqual(range, { from: "2026-01-31", to: "2026-03-31" });
+  const filter = { mode: "range", month: "", ...range };
+  assert.equal(matchesOrderDate("2026-01-30T19:59:59Z", filter), false);
+  assert.equal(matchesOrderDate("2026-01-30T20:00:00Z", filter), true);
+  assert.equal(matchesOrderDate("2026-03-31T19:59:59Z", filter), true);
+  assert.equal(matchesOrderDate("2026-03-31T20:00:00Z", filter), false);
+  assert.deepEqual(recentOrderDateRange("2026-04-30"), { from: "2026-02-28", to: "2026-04-30" });
+  assert.deepEqual(recentOrderDateRange("2028-04-30"), { from: "2028-02-29", to: "2028-04-30" });
+  assert.deepEqual(recentOrderDateRange("2026-01-15"), { from: "2025-11-15", to: "2026-01-15" });
+});
+
 test("pagination clamps empty/outdated pages and does not lose or repeat rows", () => {
   const rows = Array.from({ length: 183 }, (_, i) => i + 1);
   assert.equal(paginateRows(rows, 1, 25).totalPages, 8);

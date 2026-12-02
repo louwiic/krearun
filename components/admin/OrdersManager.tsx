@@ -42,6 +42,7 @@ import {
   matchesSelectedStatus,
   orderDateKey,
   paginateRows,
+  recentOrderDateRange,
   togglePageSelection,
   toggleStatusFilter,
   type OrderDateFilter,
@@ -324,11 +325,11 @@ function ImportPanel() {
 export default function OrdersManager({
   imageProducts = [],
   orders,
-  initialMonth,
+  today,
   colorCatalog,
 }: {
   orders: Order[];
-  initialMonth: string;
+  today: string;
   imageProducts?: OrderImageProduct[];
   colorCatalog?: OrderColorCatalog;
 }) {
@@ -341,10 +342,10 @@ export default function OrdersManager({
   ]);
   const [payments, setPayments] = useState<string[]>([]);
   const [source, setSource] = useState("");
-  const [month, setMonth] = useState(initialMonth);
-  const [dateMode, setDateMode] = useState<OrderDateFilter["mode"]>("month");
-  const [dateFrom, setDateFrom] = useState("");
-  const [dateTo, setDateTo] = useState("");
+  const [month, setMonth] = useState(today.slice(0, 7));
+  const [dateMode, setDateMode] = useState<OrderDateFilter["mode"]>("range");
+  const [dateFrom, setDateFrom] = useState(() => recentOrderDateRange(today).from);
+  const [dateTo, setDateTo] = useState(today);
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(25);
   const [urgent, setUrgent] = useState(false);
@@ -424,6 +425,13 @@ export default function OrdersManager({
   function resetPage() {
     setPage(1);
     setSelected([]);
+  }
+  function showRecentOrders() {
+    const { from, to } = recentOrderDateRange(orderDateKey(new Date()));
+    setDateMode("range");
+    setDateFrom(from);
+    setDateTo(to);
+    resetPage();
   }
   const active = filtered.filter((order) => order.status !== "cancelled");
   const selectedVisible = sortedOrders.filter((order) =>
@@ -803,6 +811,9 @@ export default function OrdersManager({
               </label>
             </>
           )}
+          <button type="button" className={button} onClick={showRecentOrders}>
+            Deux derniers mois
+          </button>
           <button
             type="button"
             className={button}
@@ -867,14 +878,10 @@ export default function OrdersManager({
               setStatuses([]);
               setPayments([]);
               setSource("");
-              setMonth("");
-              setDateMode("all");
-              setDateFrom("");
-              setDateTo("");
-              setPage(1);
+              setMonth(orderDateKey(new Date()).slice(0, 7));
+              showRecentOrders();
               setUrgent(false);
               setUnsettled(false);
-              setSelected([]);
             }}
             className="text-ink-soft underline"
           >
