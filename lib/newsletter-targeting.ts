@@ -10,6 +10,10 @@ export type MailingContact = {
   lastOrderAt: string | null;
 };
 
+export function newsletterCampaignContacts(contacts: MailingContact[]) {
+  return contacts.filter(contact => contact.subscribed && !contact.ignored);
+}
+
 export function mailingContacts(
   newsletterRecords: NewsletterContact[],
   orders: Pick<Order, "email" | "orderedAt" | "status">[],

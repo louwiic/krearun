@@ -37,6 +37,7 @@ import {
 import {
   sendAdminOrderStatus,
   sendCustomOrderEmail,
+  sendNewsletterBroadcast,
   sendNewsletterEmail,
   sendOrderDelivered,
   sendOrderShipped,
@@ -44,7 +45,7 @@ import {
 import { slugify } from "@/lib/format";
 import { privateSaleSlug, parsePrivateSale } from "@/lib/private-sales";
 import { newsletterPublicUrl } from "@/lib/newsletter-urls";
-import { mailingContacts, newsletterRecipients, type RecipientMode } from "@/lib/newsletter-targeting";
+import { mailingContacts, newsletterCampaignContacts, newsletterRecipients, type RecipientMode } from "@/lib/newsletter-targeting";
 import { uploadSiteImageToR2, uploadSiteMediaToR2 } from "@/lib/r2";
 import { DEFAULT_PICKUP_POINTS } from "@/lib/pickup";
 import { DEFAULT_STORE_CATEGORIES } from "@/lib/categories";
@@ -445,7 +446,7 @@ export type SendOrderEmailResult = {
 export type SendNewsletterResult = {
   success?: string;
   error?: string;
-  failedEmails?: string[];
+  broadcastId?: string;
 };
 
 export async function uploadNewsletterImageAction(formData: FormData): Promise<{
@@ -488,34 +489,25 @@ export async function sendNewsletterAction(
     return { error: "Le contenu HTML doit contenir entre 20 et 100 000 caractères." };
   }
 
-  let recipients: string[];
   if (mode === "test") {
     if (!isEmail(testEmail)) return { error: "Saisissez une adresse e-mail de test valide." };
-    recipients = [testEmail];
-  } else if (["all", "recent", "older", "custom"].includes(mode)) {
-    if (formData.get("confirmed") !== "on") {
-      return { error: "Confirmez l’envoi aux destinataires sélectionnés." };
-    }
-    const [records, orders] = await Promise.all([getNewsletterRecords(), getOrders()]);
-    recipients = newsletterRecipients(mailingContacts(records, orders), mode as Exclude<RecipientMode, "test">, formData.getAll("selectedEmails").map(String));
-    if (recipients.length === 0) return { error: "Aucun contact dans cette sélection." };
-  } else {
-    return { error: "Choix de destinataires invalide." };
+    return await sendNewsletterEmail(testEmail, subject, html)
+      ? { success: `E-mail de test envoyé à ${testEmail}.` }
+      : { error: "Le service d’envoi a refusé l’e-mail de test." };
   }
+  if (!["all", "recent", "older", "custom"].includes(mode)) return { error: "Choix de destinataires invalide." };
+  if (formData.get("confirmed") !== "on") return { error: "Confirmez l’envoi aux destinataires sélectionnés." };
 
-  let sent = 0;
-  const failedEmails: string[] = [];
-  for (const recipient of recipients) {
-    if (await sendNewsletterEmail(recipient, subject, html)) sent++;
-    else failedEmails.push(recipient);
+  const [records, orders] = await Promise.all([getNewsletterRecords(), getOrders()]);
+  const contacts = newsletterCampaignContacts(mailingContacts(records, orders));
+  const recipients = newsletterRecipients(contacts, mode as Exclude<RecipientMode, "test">, formData.getAll("selectedEmails").map(String));
+  if (!recipients.length) return { error: "Aucun abonné dans cette sélection." };
+  try {
+    const broadcast = await sendNewsletterBroadcast(recipients, subject, html);
+    return { success: `Campagne mise en file chez Resend pour ${broadcast.recipients} abonné${broadcast.recipients > 1 ? "s" : ""}.`, broadcastId: broadcast.id };
+  } catch (error) {
+    return { error: error instanceof Error ? error.message : "L’envoi de la campagne n’a pas pu être confirmé." };
   }
-
-  if (sent === 0) {
-    return { error: "Aucun e-mail n’a été accepté par le service d’envoi. Vérifiez la configuration et les quotas SMTP ou Resend.", failedEmails };
-  }
-  if (mode === "test") return { success: `E-mail de test envoyé à ${recipients[0]}.` };
-  if (failedEmails.length) return { error: `${sent} envois acceptés sur ${recipients.length}. ${failedEmails.length} refus : vous pouvez préparer une relance uniquement pour ces contacts.`, failedEmails };
-  return { success: `Newsletter prise en charge pour ${sent} contact${sent > 1 ? "s" : ""} par le service d’envoi.` };
 }
 
 export async function setSubscriberIgnoredAction(formData: FormData) {

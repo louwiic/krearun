@@ -1,7 +1,7 @@
 import NewsletterComposer from "@/components/admin/NewsletterComposer";
 import { formatDate } from "@/lib/format";
 import { getNewsletterRecords, getOrders } from "@/lib/store";
-import { mailingContacts, newsletterRecipients } from "@/lib/newsletter-targeting";
+import { mailingContacts, newsletterCampaignContacts, newsletterRecipients } from "@/lib/newsletter-targeting";
 import { deleteSubscriberAction, setSubscriberIgnoredAction } from "@/app/admin/actions";
 
 export const dynamic = "force-dynamic";
@@ -9,12 +9,12 @@ export const dynamic = "force-dynamic";
 export default async function AdminNewsletterPage() {
   const [records, orders] = await Promise.all([getNewsletterRecords(), getOrders()]);
   const contacts = mailingContacts(records, orders);
-  const active = contacts.filter((contact) => !contact.ignored);
+  const active = newsletterCampaignContacts(contacts);
   const emails = active.map((s) => s.email).join(", ");
   const segmentCounts = {
-    all: newsletterRecipients(contacts, "all").length,
-    recent: newsletterRecipients(contacts, "recent").length,
-    older: newsletterRecipients(contacts, "older").length,
+    all: newsletterRecipients(active, "all").length,
+    recent: newsletterRecipients(active, "recent").length,
+    older: newsletterRecipients(active, "older").length,
   };
 
   return (
@@ -24,16 +24,16 @@ export default async function AdminNewsletterPage() {
           <p className="text-sm font-bold uppercase tracking-[0.18em] text-terra">Communication</p>
           <h1 className="font-display text-4xl font-semibold tracking-tight">Newsletter</h1>
           <p className="mt-2 text-sm text-ink-soft">
-            Créez, prévisualisez et envoyez vos nouvelles aux abonnés et aux clients ayant commandé.
+            Créez, prévisualisez et envoyez vos campagnes aux abonnés avec Resend Broadcasts.
           </p>
         </div>
         <div className="rounded-2xl border border-sand bg-cream px-4 py-3 text-right shadow-soft">
           <p className="text-2xl font-bold text-terra">{segmentCounts.all}</p>
-          <p className="text-xs font-semibold text-ink-soft">contact{segmentCounts.all > 1 ? "s" : ""} actif{segmentCounts.all > 1 ? "s" : ""}</p>
+          <p className="text-xs font-semibold text-ink-soft">abonné{segmentCounts.all > 1 ? "s actifs" : " actif"}</p>
         </div>
       </div>
 
-      <NewsletterComposer contacts={contacts.map(({ email, ignored, subscribed, lastOrderAt }) => ({ email, ignored, subscribed, hasOrdered: Boolean(lastOrderAt) }))} segmentCounts={segmentCounts} />
+      <NewsletterComposer contacts={active.map(({ email, lastOrderAt }) => ({ email, hasOrdered: Boolean(lastOrderAt) }))} segmentCounts={segmentCounts} />
 
       <section className="mt-8">
         <h2 className="font-display text-2xl font-semibold">Liste des contacts</h2>
@@ -45,7 +45,7 @@ export default async function AdminNewsletterPage() {
         ) : (
           <>
             <div className="mt-4 rounded-blob bg-sage/15 p-5 text-sm">
-              <p className="font-bold">Copier la liste</p>
+              <p className="font-bold">Copier les adresses des abonnés actifs</p>
               <p className="mt-2 select-all break-all rounded-2xl border border-sage/20 bg-cream p-4 font-mono text-xs text-ink-soft">{emails}</p>
             </div>
             <div className="mt-4 overflow-hidden rounded-blob bg-cream shadow-soft">

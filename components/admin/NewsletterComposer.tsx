@@ -9,7 +9,7 @@ import {
 import type { RecipientMode } from "@/lib/newsletter-targeting";
 import { HALLOWEEN_OFFER, halloweenNewsletterHtml } from "@/lib/halloween-newsletter";
 
-type ContactOption = { email: string; ignored: boolean; subscribed: boolean; hasOrdered: boolean };
+type ContactOption = { email: string; hasOrdered: boolean };
 
 type TemplateOptions = {
   eyebrow: string;
@@ -145,7 +145,7 @@ export default function NewsletterComposer({ contacts, segmentCounts }: { contac
   const [html, setHtml] = useState(templates[0].html);
   const [mode, setMode] = useState<RecipientMode>("test");
   const [selected, setSelected] = useState<string[]>([]);
-  const [contactFilter, setContactFilter] = useState<"all" | "customers" | "newsletter">("all");
+  const [contactFilter, setContactFilter] = useState<"all" | "customers">("all");
   const [uploadState, setUploadState] = useState("");
   const imageInput = useRef<HTMLInputElement>(null);
 
@@ -235,12 +235,12 @@ export default function NewsletterComposer({ contacts, segmentCounts }: { contac
               <label className={`cursor-pointer rounded-2xl border p-3 text-sm transition-colors ${mode === "test" ? "border-terra bg-cream" : "border-sand bg-linen/50 hover:border-terra/50"}`}>
                 <input type="radio" name="recipientMode" value="test" checked={mode === "test"} onChange={() => setMode("test")} className="mr-2 accent-terra" />
                 <span className="font-bold">E-mail de test</span>
-                <span className="mt-1 block text-xs text-ink-soft">Pour vérifier avant envoi.</span>
+                <span className="mt-1 block text-xs text-ink-soft">Un aperçu envoyé à une seule adresse via l’envoi standard.</span>
               </label>
               <label className={`cursor-pointer rounded-2xl border p-3 text-sm transition-colors ${mode === "all" ? "border-terra bg-cream" : "border-sand bg-linen/50 hover:border-terra/50"}`}>
                 <input type="radio" name="recipientMode" value="all" checked={mode === "all"} onChange={() => setMode("all")} className="mr-2 accent-terra" />
-                <span className="font-bold">Tous les contacts</span>
-                <span className="mt-1 block text-xs text-ink-soft">{subscriberCount} abonné{subscriberCount > 1 ? "s" : ""} ou client{subscriberCount > 1 ? "s" : ""}.</span>
+                <span className="font-bold">Tous les abonnés</span>
+                <span className="mt-1 block text-xs text-ink-soft">{subscriberCount} abonné{subscriberCount > 1 ? "s" : ""}.</span>
               </label>
               {([ ["recent", "Commande depuis moins d’un mois", segmentCounts.recent], ["older", "Dernière commande il y a plus d’un mois", segmentCounts.older], ["custom", "Choisir les contacts", selected.length] ] as const).map(([value, label, count]) => (
                 <label key={value} className={`cursor-pointer rounded-2xl border p-3 text-sm transition-colors ${mode === value ? "border-terra bg-cream" : "border-sand bg-linen/50 hover:border-terra/50"}`}>
@@ -253,7 +253,7 @@ export default function NewsletterComposer({ contacts, segmentCounts }: { contac
             {mode === "custom" && (
               <div className="mt-3 rounded-2xl border border-sand bg-cream p-3">
                 <div className="mb-2 flex flex-wrap gap-2" aria-label="Filtrer les contacts">
-                  {([ ["all", "Tous"], ["customers", "Clients du site"], ["newsletter", "Newsletter"] ] as const).map(([value, label]) => (
+                  {([ ["all", "Tous les abonnés"], ["customers", "Abonnés ayant commandé"] ] as const).map(([value, label]) => (
                     <button key={value} type="button" onClick={() => setContactFilter(value)} aria-pressed={contactFilter === value} className={`rounded-full border px-3 py-1 text-xs font-bold ${contactFilter === value ? "border-ink bg-ink text-cream" : "border-sand text-ink-soft hover:border-terra"}`}>
                       {label}
                     </button>
@@ -261,10 +261,10 @@ export default function NewsletterComposer({ contacts, segmentCounts }: { contac
                 </div>
                 {selected.map((email) => <input key={email} type="hidden" name="selectedEmails" value={email} />)}
                 <div className="max-h-52 overflow-y-auto">
-                  {contacts.filter((contact) => !contact.ignored && (contactFilter === "all" || (contactFilter === "customers" ? contact.hasOrdered : contact.subscribed))).map((contact) => (
+                  {contacts.filter(contact => contactFilter === "all" || contact.hasOrdered).map((contact) => (
                     <label key={contact.email} className="flex items-center gap-2 py-1 text-xs text-ink-soft">
                       <input type="checkbox" checked={selected.includes(contact.email)} onChange={(event) => setSelected((current) => event.target.checked ? [...current, contact.email] : current.filter((email) => email !== contact.email))} className="accent-terra" />
-                      {contact.email} <span className="text-ink-faint">({[contact.subscribed && "newsletter", contact.hasOrdered && "client site"].filter(Boolean).join(", ")})</span>
+                      {contact.email} {contact.hasOrdered && <span className="text-ink-faint">(client du site)</span>}
                     </label>
                   ))}
                 </div>
@@ -277,7 +277,7 @@ export default function NewsletterComposer({ contacts, segmentCounts }: { contac
               </label>
             ) : (
               <label className="mt-3 flex items-start gap-2 text-xs leading-relaxed text-ink-soft">
-                <input key={`${mode}-${selected.join(",")}`} name="confirmed" type="checkbox" required className="mt-0.5 accent-terra" />
+                <input key={`${mode}-${selected.join(",")}-${state.broadcastId ?? ""}`} name="confirmed" type="checkbox" required className="mt-0.5 accent-terra" />
                 Je confirme l&apos;envoi de cette newsletter aux {mode === "all" ? subscriberCount : mode === "recent" ? segmentCounts.recent : mode === "older" ? segmentCounts.older : selected.length} contacts sélectionnés.
               </label>
             )}
@@ -285,13 +285,9 @@ export default function NewsletterComposer({ contacts, segmentCounts }: { contac
 
           {state.success && <p role="status" className="rounded-2xl bg-sage/15 px-4 py-3 text-sm font-bold text-sage-deep">{state.success}</p>}
           {state.error && <p role="alert" className="rounded-2xl bg-blush/30 px-4 py-3 text-sm font-bold text-terra-deep">{state.error}</p>}
-          {state.failedEmails && state.failedEmails.length > 0 && <div className="rounded-2xl border border-sand p-4 text-xs text-ink-soft">
-            <details><summary className="cursor-pointer font-bold">Voir les {state.failedEmails.length} contacts en échec</summary><ul className="mt-2 max-h-40 overflow-y-auto">{state.failedEmails.map(email => <li key={email}>{email}</li>)}</ul></details>
-            <button type="button" disabled={pending} onClick={() => { setMode("custom"); setSelected(state.failedEmails || []); setContactFilter("all"); }} className="mt-3 rounded-full border border-terra px-4 py-2 font-bold text-terra">Préparer la relance des contacts en échec</button>
-            <p className="mt-2">Aucun nouvel envoi au clic : vérifiez la sélection puis confirmez l’envoi. Les contacts déjà pris en charge ne sont pas sélectionnés.</p>
-          </div>}
+          {state.broadcastId && <a href="https://resend.com/broadcasts" target="_blank" rel="noopener noreferrer" className="inline-block text-sm font-bold text-terra underline">Suivre la campagne dans Resend ↗</a>}
           <button disabled={pending || (mode !== "test" && (mode === "all" ? subscriberCount : mode === "recent" ? segmentCounts.recent : mode === "older" ? segmentCounts.older : selected.length) === 0)} className="rounded-full bg-terra px-6 py-3.5 text-sm font-bold text-cream transition-colors hover:bg-terra-deep disabled:cursor-not-allowed disabled:opacity-40">
-            {pending ? "Envoi en cours…" : mode === "test" ? "Envoyer le test" : "Envoyer la newsletter"}
+            {pending ? "Envoi en cours…" : mode === "test" ? "Envoyer le test" : "Envoyer avec Resend Broadcasts"}
           </button>
         </div>
 

@@ -11,6 +11,7 @@ import { publicColorName } from "./colors";
 import { formatPrice } from "./format";
 import { normalizeNewsletterUrls } from "./newsletter-urls";
 import { createResendSender } from "./resend-delivery";
+import { sendResendBroadcast } from "./resend-broadcast";
 
 const sendResend = createResendSender();
 
@@ -87,15 +88,22 @@ async function sendEmail(to: string, subject: string, html: string, headers?: Re
   }
 }
 
-function newsletterHtml(content: string) {
+function newsletterHtml(content: string, broadcast = false) {
   const footer = `<div style="max-width:600px;margin:0 auto 24px;padding:18px 22px;background:#16130f;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.6;color:#ffffff;">
 Vous recevez cet e-mail car vous êtes inscrit(e) aux nouvelles de Krearun Studio.<br/>
+${broadcast ? '<a href="{{{RESEND_UNSUBSCRIBE_URL}}}" style="color:#b8f13a;font-weight:700;">Se désabonner</a><br/>' : ""}
 Pour ne plus les recevoir, écrivez-nous à <a href="mailto:stdcreativ974@gmail.com" style="color:#b8f13a;font-weight:700;">stdcreativ974@gmail.com</a>.
 </div>`;
 
   if (/<\/body>/i.test(content))
     return content.replace(/<\/body>/i, `${footer}</body>`);
   return layout(`${content}${footer}`);
+}
+
+export async function sendNewsletterBroadcast(recipients: string[], subject: string, html: string) {
+  const key = process.env.RESEND_API_KEY;
+  if (!key) throw new Error("La clé API Resend pour les campagnes est manquante.");
+  return sendResendBroadcast(key, { recipients, from: FROM, subject, html: newsletterHtml(normalizeNewsletterUrls(html), true) });
 }
 
 export async function sendNewsletterEmail(
