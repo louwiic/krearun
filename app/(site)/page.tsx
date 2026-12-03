@@ -72,7 +72,7 @@ export default async function HomePage() {
           </h3>
           <span className="mt-3 inline-flex items-center gap-2 text-sm font-bold underline decoration-2 underline-offset-4">Créer mon clicker <span aria-hidden="true">↗</span></span>
         </div>
-        <div className="overflow-hidden rounded-2xl bg-[#e6c6a3] sm:w-[min(42vw,24rem)] xl:w-44">
+        <div className="overflow-hidden rounded-2xl bg-[#e6c6a3] sm:w-[min(42vw,24rem)] xl:w-[min(35vw,25rem)]">
           <img src="/images/clicker-studio-switchs.webp" width={1186} height={664} loading="lazy" alt="Les trois types de clic : mécanique, Creamy et silencieux." className="block h-auto w-full motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.02]" />
         </div>
       </Link>
