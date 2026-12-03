@@ -1,6 +1,7 @@
 "use client";
 
 import { publicProductName } from "@/lib/public-copy";
+import { withClickerCartPrice } from "@/lib/clicker";
 import {
   createContext,
   useCallback,
@@ -89,7 +90,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
         const saved = JSON.parse(raw) as CartItem[];
         // Le panier persistant est restauré une seule fois après l'hydratation client.
         setItems(
-          saved.map((item) => ({ ...item, name: publicProductName(item.slug, item.name) })).map((item) =>
+          saved.map(withClickerCartPrice).map((item) => ({ ...item, name: publicProductName(item.slug, item.name) })).map((item) =>
             item.slug === "porte-canette-monster"
               ? {
                   ...item,
@@ -166,7 +167,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     []
   );
 
-  const restoreCart = useCallback((restored: CartItem[]) => setItems(restored), []);
+  const restoreCart = useCallback((restored: CartItem[]) => setItems(restored.map(withClickerCartPrice)), []);
 
   const clearCart = useCallback(() => { setItems([]); setRewardCode(""); setManualPromoCode(""); }, []);
   const selectReward = useCallback((code: string) => { setRewardCode(findReward(code)?.code ?? ""); if (findReward(code)) setManualPromoCode(""); }, []);

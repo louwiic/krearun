@@ -4,6 +4,7 @@ import { createRequire } from 'node:module';
 import { readFileSync } from 'node:fs';
 import ts from 'typescript';
 import { loadTs } from './load-ts.mjs';
+import * as clicker from '../lib/clicker.ts';
 const policy=loadTs(new URL('../lib/cart-reminders.ts',import.meta.url));
 const require = createRequire(import.meta.url);
 const productId = 'abcdefghijklmno';
@@ -28,13 +29,13 @@ function setup() {
   './email':{sendCartReminderEmail:async(email,mode,urls)=>{deliveries.push({email,mode,urls});return true;}},
   './seo':{siteOrigin:()=> 'https://krearun.re'},
   './stripe':{stripeConfigured:()=>true,getStripe:()=>({checkout:{sessions:{retrieve:async()=>{if(stripeFail)throw new Error('unavailable');return {payment_status:stripePaid?'paid':'unpaid'};}}}})},
-  './clicker':{CLICKER_PRODUCT_ID:'clicker-studio'},
+  './clicker':clicker,
   './noel-kits':{variantQuantityDiscounts:()=>[]}, './lamp-personalization':{isPersonalizedLamp:()=>false},
  };
  const source=readFileSync(new URL('../lib/cart-reminder-service.ts',import.meta.url),'utf8');
  const compiled=ts.transpileModule(source,{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS}}).outputText;
- const module={exports:{}};new Function('require','module','exports',compiled)(name=>mocks[name]??require(name),module,module.exports);
- return {api:module.exports,rows,deliveries,claims,setPaid:value=>paid=value,setEnabled:value=>enabled=value,setStripePaid:value=>stripePaid=value,setStripeFail:value=>stripeFail=value};
+ const loaded={exports:{}};new Function('require','module','exports',compiled)(name=>mocks[name]??require(name),loaded,loaded.exports);
+ return {api:loaded.exports,rows,deliveries,claims,setPaid:value=>paid=value,setEnabled:value=>enabled=value,setStripePaid:value=>stripePaid=value,setStripeFail:value=>stripeFail=value};
 }
 const input=()=>({email:'Test@Example.fr',consent:true,version:policy.CART_REMINDER_CONSENT_VERSION,cart:[{...item,priceCents:1,email:'private@example.fr'}]});
 async function confirmed(s) {
@@ -103,14 +104,14 @@ test('email-provider one-click unsubscribe requires the opaque token and explici
  const calls=[];
  const source=readFileSync(new URL('../app/api/cart-reminders/unsubscribe/[token]/route.ts',import.meta.url),'utf8');
  const compiled=ts.transpileModule(source,{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS}}).outputText;
- const module={exports:{}};
- new Function('require','module','exports',compiled)(name=>({'@/lib/cart-reminder-service':{cancelCartReminder:async token=>calls.push(token)},'@/lib/cart-reminders':policy}[name]??require(name)),module,module.exports);
+ const loaded={exports:{}};
+ new Function('require','module','exports',compiled)(name=>({'@/lib/cart-reminder-service':{cancelCartReminder:async token=>calls.push(token)},'@/lib/cart-reminders':policy}[name]??require(name)),loaded,loaded.exports);
  const token='a'.repeat(64);
  const request=value=>new Request('https://krearun.re/api/cart-reminders/unsubscribe/'+token,{method:'POST',body:new URLSearchParams(value)});
- assert.equal((await module.exports.POST(request({}),{params:Promise.resolve({token})})).status,400);
- assert.equal((await module.exports.POST(request({'List-Unsubscribe':'One-Click'}),{params:Promise.resolve({token:'bad'})})).status,400);
+ assert.equal((await loaded.exports.POST(request({}),{params:Promise.resolve({token})})).status,400);
+ assert.equal((await loaded.exports.POST(request({'List-Unsubscribe':'One-Click'}),{params:Promise.resolve({token:'bad'})})).status,400);
  assert.equal(calls.length,0);
- assert.equal((await module.exports.POST(request({'List-Unsubscribe':'One-Click'}),{params:Promise.resolve({token})})).status,204);
+ assert.equal((await loaded.exports.POST(request({'List-Unsubscribe':'One-Click'}),{params:Promise.resolve({token})})).status,204);
  assert.deepEqual(calls,[token]);
 });
 

@@ -25,6 +25,7 @@ import * as availability from '../lib/color-availability.ts';
 import * as promotionDetails from '../lib/promotion-details.ts';
 import * as flashOffer from '../lib/cart-flash-offer.ts';
 import * as flashCookie from '../lib/cart-flash-cookie.ts';
+import * as clicker from '../lib/clicker.ts';
 const require=createRequire(import.meta.url);
 function checkout(slug='porte-canette-monster',weightGrams=180, settings={}, productOverrides={}, inventory=[], promotion=null, failures={}) {
  const sessions=[];
@@ -55,7 +56,7 @@ function checkout(slug='porte-canette-monster',weightGrams=180, settings={}, pro
   '@/lib/colors':{publicColorName:v=>v},'@/lib/free-shipping':{billableProductWeight:product=>product.slug===keychains.KEYCHAIN_SLUG?0:weightGrams,hasMissingProductWeight:product=>product.slug===keychains.KEYCHAIN_SLUG?false:weightGrams<=0},
   '@/lib/shipping':{parseShippingRates:()=>[],calculateShippingCents:()=>({priceCents:577,label:'Test'})},
   '@/lib/pickup':{getPickupPoint:()=>null},'@/lib/quantity-discounts':quantityPricing,
-  '@/lib/clicker':{CLICKER_PRODUCT_ID:'clicker'},'@/lib/custom-holder':{HOLDER_SLUG:'holder'},
+  '@/lib/clicker':clicker,'@/lib/custom-holder':{HOLDER_SLUG:'holder'},
   '@/lib/lamp-personalization':lampPersonalizations,
  };
  const source=readFileSync(new URL('../app/api/checkout/route.ts',import.meta.url),'utf8');
@@ -423,4 +424,21 @@ test('checkout prices a signed flash offer on the selected target and rejects ex
     if (prior === undefined) delete process.env.AUTH_SECRET;
     else process.env.AUTH_SECRET = prior;
   }
+});
+
+test('Clicker checkout charges the actual number of caps, including the symbol', async () => {
+  const checkoutRequest = (text, symbol) => request({
+    productId: clicker.CLICKER_PRODUCT_ID,
+    clickerConfiguration: { text, symbol, characterCount: 1, baseColor: 'Blanc', capColor: 'Bleu', letterColor: 'Noir' },
+  });
+  const { sessions, post } = checkout();
+  assert.equal((await post(checkoutRequest('ABCDEFGHI', '★'))).status, 200);
+  assert.equal(sessions[0].line_items[0].price_data.unit_amount, 1200);
+  assert.equal((await post(checkoutRequest('ABCDEFGHIJ', '🐾'))).status, 200);
+  assert.equal(sessions[1].line_items[0].price_data.unit_amount, 1390);
+  const items = JSON.parse(metadata.readCheckoutItems(sessions[1].metadata));
+  assert.equal(JSON.parse(items[0].d).characterCount, 11);
+  assert.equal(items[0].u, 1390);
+  assert.equal((await post(checkoutRequest('ABCDEFGHIJKLMN', '★'))).status, 400);
+  assert.equal(sessions.length, 2);
 });

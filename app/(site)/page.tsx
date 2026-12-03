@@ -64,9 +64,21 @@ export default async function HomePage() {
     {categoryCards.length > 0 && <section className="editorial-section" aria-labelledby="home-categories-title">
       <div className="editorial-section-heading"><div><p className="editorial-eyebrow mb-3">Des idées pour chaque envie</p><h2 id="home-categories-title">Découvrez nos créations.</h2></div><Link href="/boutique">Toute la boutique ↗</Link></div>
       <div className="grid grid-cols-1 items-stretch gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <Link id="bandeau-clicker-studio" href="/clicker-studio" className="group col-span-full grid scroll-mt-24 items-center gap-4 rounded-3xl border-2 border-ink bg-[#fff0bf] p-3 text-ink shadow-soft focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink sm:grid-cols-[1fr_auto] sm:gap-6 sm:p-4 xl:order-1 xl:px-4 xl:py-2">
+        <div className="px-2 pt-2 sm:px-5 sm:pt-0">
+          <h3 className="flex flex-wrap items-baseline gap-x-2 gap-y-1 font-display text-[clamp(1.7rem,4vw,3.75rem)] font-extrabold leading-tight tracking-tight xl:text-4xl">
+            <span className="text-[#243890]">CLICKER</span>
+            <span className="-rotate-3 rounded-lg bg-[#ffd2dc] px-2 text-[#791742]">STUDIO</span>
+          </h3>
+          <span className="mt-3 inline-flex items-center gap-2 text-sm font-bold underline decoration-2 underline-offset-4">Créer mon clicker <span aria-hidden="true">↗</span></span>
+        </div>
+        <div className="overflow-hidden rounded-2xl bg-[#e6c6a3] sm:w-[min(42vw,24rem)] xl:w-44">
+          <img src="/images/clicker-studio-switchs.webp" width={1186} height={664} loading="lazy" alt="Les trois types de clic : mécanique, Creamy et silencieux." className="block h-auto w-full motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.02]" />
+        </div>
+      </Link>
         {categoryCards.map((category, index) => {
           const colors = ["#d9eaf4", "#f9dfcf", "#efe2f5", "#e7efd9", "#fbe4a6", "#dcefed", "#f8dde2", "#e4e6f8"];
-          return <section key={category.value} className="flex min-w-0 flex-col rounded-3xl border border-ink/15 bg-white p-4 sm:p-5" aria-labelledby={`home-category-${category.value}`}>
+          return <section key={category.value} className={`flex min-w-0 flex-col rounded-3xl border border-ink/15 bg-white p-4 sm:p-5 ${index >= 4 ? "xl:order-2" : ""}`} aria-labelledby={`home-category-${category.value}`}>
             <div className="mb-4 flex min-h-14 items-start justify-between gap-3"><h3 id={`home-category-${category.value}`} className="font-display text-xl font-bold leading-tight text-ink">{category.label}</h3><span aria-hidden="true" className="text-xl text-terra">↗</span></div>
             <div className="grid grid-cols-2 gap-x-3 gap-y-4">
               {category.products.map(product => <Link key={product.id} href={product.id === CLICKER_PRODUCT.id ? "/clicker-studio" : `/boutique/${product.slug}`} data-product-impression={product.id} data-product-click={product.id} className="group min-w-0">
@@ -101,14 +113,15 @@ export default async function HomePage() {
       href={`https://wa.me/${whatsappNumber}?text=${whatsappMessage}`}
       target="_blank"
       rel="noopener noreferrer"
-      className="fixed right-4 bottom-18 z-30 flex min-h-11 max-w-[calc(100%-2rem)] items-center gap-2 rounded-full bg-[#176349] px-4 py-2.5 text-sm font-bold text-white shadow-lifted transition-colors hover:bg-[#104b37] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink sm:right-6 sm:bottom-19"
+      aria-label="Posez-nous une question sur WhatsApp"
+      className="fixed right-4 bottom-18 z-30 flex size-12 items-center justify-center gap-2 rounded-full bg-[#25d366] text-sm font-bold text-white shadow-lifted transition-colors hover:bg-[#20bc5b] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink sm:right-6 sm:bottom-19 sm:size-auto sm:bg-[#176349] sm:px-4 sm:py-2.5 sm:hover:bg-[#104b37]"
     >
       <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[#25d366] text-[#103c27]" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="currentColor" className="size-5">
+        <svg viewBox="0 0 24 24" fill="currentColor" className="size-7 sm:size-5">
           <path d="M12.04 2a9.84 9.84 0 0 0-8.52 14.76L2.1 22l5.36-1.4A9.87 9.87 0 1 0 12.04 2Zm0 18.04a8.14 8.14 0 0 1-4.16-1.14l-.3-.18-3.18.83.85-3.1-.2-.32a8.2 8.2 0 1 1 6.99 3.91Zm4.5-6.12c-.24-.12-1.44-.71-1.66-.79-.22-.08-.39-.12-.55.12-.16.25-.63.79-.77.96-.14.16-.28.18-.53.06-.24-.13-1.03-.38-1.97-1.22-.73-.65-1.22-1.45-1.36-1.7-.14-.24-.01-.37.11-.49.11-.11.25-.29.37-.43.12-.14.16-.24.24-.4.08-.17.04-.31-.02-.44-.06-.12-.55-1.32-.75-1.8-.2-.47-.4-.4-.55-.41H8.63c-.16 0-.43.06-.65.3-.22.25-.85.84-.85 2.04s.88 2.36 1 2.52c.12.17 1.72 2.63 4.16 3.69.58.25 1.04.4 1.39.51.58.19 1.11.16 1.53.1.47-.07 1.44-.59 1.64-1.16.21-.57.21-1.06.14-1.16-.06-.1-.22-.16-.46-.29Z" />
         </svg>
       </span>
-      Posez-nous une question sur WhatsApp
+      <span className="hidden sm:inline">Posez-nous une question sur WhatsApp</span>
     </a>
   </>;
 }

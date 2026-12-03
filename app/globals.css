@@ -389,3 +389,29 @@ h2.font-display {
 .editorial-footer form label, .editorial-footer form > p { font-size: 14px; line-height: 1.65; }
 
 .storefront main p.text-sm { font-size: 16px; line-height: 1.65; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .clicker-stage-enter {
+    --clicker-stage-offset: 16px;
+    animation: clicker-stage-enter 280ms ease-out both;
+  }
+  .clicker-stage-back {
+    --clicker-stage-offset: -16px;
+  }
+  .clicker-next {
+    animation: clicker-button-float 2.4s ease-in-out infinite;
+  }
+  .clicker-next:is(:hover, :focus-visible) {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes clicker-stage-enter {
+  from { opacity: 0; transform: translateX(var(--clicker-stage-offset)); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes clicker-button-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}

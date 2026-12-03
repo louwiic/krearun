@@ -29,7 +29,7 @@ import { calculateShippingCents, parseShippingRates } from "@/lib/shipping";
 import { getPickupPoint } from "@/lib/pickup";
 import type { CheckoutCustomer, FulfillmentMethod, QuantityDiscount } from "@/lib/types";
 import { discountedUnitPriceCents, FLEXI_KEYCHAIN_SLUG } from "@/lib/quantity-discounts";
-import { CLICKER_PRODUCT, CLICKER_PRODUCT_ID } from "@/lib/clicker";
+import { CLICKER_MAX_CAPS, CLICKER_PRODUCT, CLICKER_PRODUCT_ID, clickerCapCount, clickerPriceCents } from "@/lib/clicker";
 import type { ClickerConfiguration } from "@/lib/types";
 import { HOLDER_SLUG } from "@/lib/custom-holder";
 
@@ -329,9 +329,19 @@ async function prepareCheckout(req: NextRequest) {
       const detailPalette=availableInventoryPalette(inventory||[]);
       if(birthLetterDetailColors(customName).some(name=>!detailPalette.some(color=>colorKey(color.name)===colorKey(name))))return NextResponse.json({code:"COLOR_OUT_OF_STOCK",error:"Choisissez des couleurs disponibles pour le fond et le dessus des éléments."},{status:400});
     }
-    const clicker = product.id === CLICKER_PRODUCT_ID ? item.clickerConfiguration : undefined;
-    if (product.id === CLICKER_PRODUCT_ID && (!clicker || (!clicker.text && !clicker.symbol) || !clicker.baseColor || !clicker.capColor || !clicker.letterColor)) {
-      return NextResponse.json({ code: "PERSONALIZATION_INVALID", error: "La configuration du clicker est incomplète." }, { status: 400 });
+    let clicker: ClickerConfiguration | undefined;
+    if (product.id === CLICKER_PRODUCT_ID) {
+      const config = item.clickerConfiguration;
+      if (!config || typeof config.text !== "string" || (!config.text.trim() && !config.symbol) ||
+        (config.symbol !== undefined && (typeof config.symbol !== "string" || Array.from(config.symbol).length > 1)) ||
+        !config.baseColor || !config.capColor || !config.letterColor) {
+        return NextResponse.json({ code: "PERSONALIZATION_INVALID", error: "La configuration du clicker est incomplète." }, { status: 400 });
+      }
+      const characterCount = clickerCapCount(config.text, config.symbol);
+      if (characterCount > CLICKER_MAX_CAPS) {
+        return NextResponse.json({ code: "PERSONALIZATION_INVALID", error: `Le clicker peut contenir jusqu’à ${CLICKER_MAX_CAPS} touches, symbole compris.` }, { status: 400 });
+      }
+      clicker = { ...config, characterCount };
     }
     const keychainChoice = product.slug === "porte-canette-monster" ? MONSTER_GIFT : "";
     hasMonster ||= Boolean(keychainChoice);
@@ -350,7 +360,7 @@ async function prepareCheckout(req: NextRequest) {
       flexiLines.push({ index: lineItems.length, basePrice: selectedPrice, discounts, quantity });
     }
     const unitAmount =
-      discountedUnitPriceCents(selectedPrice, discounts, quantity) +
+      discountedUnitPriceCents(clicker ? clickerPriceCents(clicker.characterCount) : selectedPrice, discounts, quantity) +
       (customName && !personalizedLamp ? product.namePersonalizationPriceCents : 0) +
       (monsterParts ? MONSTER_MULTICOLOR_CENTS : 0);
     gtaGiftEligible ||= qualifiesForGtaGift({slug: product.slug, priceCents: unitAmount});
