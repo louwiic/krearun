@@ -2,11 +2,12 @@
 
 import { colorSwatchStyle } from "@/lib/color-swatches";
 import dynamic from "next/dynamic";
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import type { InventoryColor } from "@/lib/types";
+import type { ClickerConfiguration, ClickerModel, InventoryColor } from "@/lib/types";
 import { publicColorName } from "@/lib/colors";
 import { formatPrice } from "@/lib/format";
-import { CLICKER_LONG_PRICE_CENTS, CLICKER_MAX_CAPS, CLICKER_PRICE_CENTS, CLICKER_PRODUCT_ID, CLICKER_STANDARD_CAPS, clickerCapCount, clickerPriceCents } from "@/lib/clicker";
+import { CLICKER_LONG_PRICE_CENTS, CLICKER_MAX_CAPS, CLICKER_MODELS, CLICKER_PRICE_CENTS, CLICKER_PRODUCT_ID, CLICKER_STANDARD_CAPS, GAME_SWITCH_BASE, GAME_SWITCH_CAPS, clickerCapCount, clickerPriceCents, clickerShapeSymbol } from "@/lib/clicker";
 import { CLICKER_ELEMENTS, clickerCharacters, clickerElement, printableClickerText, type ClickerElement } from "@/lib/clicker-elements";
 import { useCart } from "@/components/cart/CartContext";
 
@@ -40,14 +41,20 @@ function ColorPicker({ label, colors, value, onChange }: { label: string; colors
   );
 }
 
-function ClickerPreview({ text, symbol, baseColor, capColor, letterColor }: { text: string; symbol: string; baseColor: string; capColor: string; letterColor: string }) {
+function ClickerPreview({ text, symbol, baseColor, capColor, letterColor, leftColor, rightColor, modelStyle }: { text: string; symbol: string; baseColor: string; capColor: string; letterColor: string; leftColor?: string; rightColor?: string; modelStyle: ClickerModel }) {
   const tiles = symbol ? [...clickerCharacters(text), symbol] : clickerCharacters(text);
   const perRow = tiles.length > 8 ? 6 : Math.max(1, tiles.length);
   const rows = Array.from({ length: Math.ceil(tiles.length / perRow) }, (_, index) => tiles.slice(index * perRow, (index + 1) * perRow));
   const tileSize = 62;
   const gap = 7;
-  const width = Math.max(190, perRow * tileSize + (perRow - 1) * gap + 34);
+  const endSize = leftColor && rightColor ? 27 : 0;
+  const width = Math.max(190, perRow * tileSize + (perRow - 1) * gap + 34 + endSize * 2);
   const height = rows.length * (tileSize + gap) + 34;
+  const shapeSymbol = clickerShapeSymbol(modelStyle);
+  const shape = shapeSymbol ? clickerElement(shapeSymbol) : undefined;
+  const [minX, minY, maxX, maxY] = shape?.boundsMm ?? [0, 0, 1, 1];
+  const outline = shape?.contours.map(ring => `M${ring.map(point => point.join(",")).join("L")}Z`).join(" ");
+  const scale = 58 / Math.max(maxX - minX, maxY - minY);
 
   return (
     <svg viewBox={`0 0 ${width} ${height}`} className="mx-auto block max-h-42 w-full" role="img" aria-label={`Aperçu du clicker ${text} ${symbol}`}>
@@ -60,13 +67,22 @@ function ClickerPreview({ text, symbol, baseColor, capColor, letterColor }: { te
         const y = 17 + rowIndex * (tileSize + gap);
         return (
           <g key={`row-${rowIndex}`} filter="url(#clicker-shadow)">
-            <path d={`M 7 ${y + tileSize / 2} C -8 ${y - 5}, -8 ${y + tileSize + 5}, 7 ${y + tileSize / 2}`} fill="none" stroke="url(#clicker-gold)" strokeWidth="4" strokeLinecap="round" />
+            {leftColor && rightColor ? <>
+              <rect x={17 + endSize - 3} y={y + 3} width={row.length * (tileSize + gap) - gap + 6} height={tileSize - 6} rx="10" fill={baseColor} />
+              <rect x={17} y={y + 3} width={endSize + 4} height={tileSize - 6} rx="10" fill={leftColor} />
+              <rect x={17 + endSize + row.length * (tileSize + gap) - gap - 4} y={y + 3} width={endSize + 4} height={tileSize - 6} rx="10" fill={rightColor} />
+            </> : <path d={`M 7 ${y + tileSize / 2} C -8 ${y - 5}, -8 ${y + tileSize + 5}, 7 ${y + tileSize / 2}`} fill="none" stroke="url(#clicker-gold)" strokeWidth="4" strokeLinecap="round" />}
             {row.map((tile, index) => {
-              const x = 17 + index * (tileSize + gap);
+              const x = 17 + endSize + index * (tileSize + gap);
               return (
                 <g key={`${tile}-${index}`} transform={`translate(${x} ${y})`}>
-                  <rect width={tileSize} height={tileSize} rx="16" fill={baseColor} stroke="#fff" strokeWidth="4" />
-                  <rect x="5" y="5" width={tileSize - 10} height={tileSize - 10} rx="12" fill={capColor} stroke="#17120f" strokeOpacity=".18" strokeWidth="2" />
+                  {outline ? <g transform={`translate(31 31) scale(${scale} ${-scale})`}>
+                    <path d={outline} transform={`translate(${-(minX + maxX) / 2} ${-(minY + maxY) / 2})`} fill={baseColor} />
+                    <path d={outline} transform={`scale(.88) translate(${-(minX + maxX) / 2} ${-(minY + maxY) / 2})`} fill={capColor} />
+                  </g> : <>
+                    <rect width={tileSize} height={tileSize} rx="16" fill={baseColor} stroke="#fff" strokeWidth="4" />
+                    <rect x="5" y="5" width={tileSize - 10} height={tileSize - 10} rx="12" fill={capColor} stroke="#17120f" strokeOpacity=".18" strokeWidth="2" />
+                  </>}
                   {(()=>{const item=clickerElement(tile);if(!item || item.id==="blank")return item?null:<text x={31} y={43} textAnchor="middle" fill={letterColor}>{tile}</text>;const [minX,minY,maxX,maxY]=item.boundsMm;const scale=36/Math.max(maxX-minX,maxY-minY);return <g transform={`translate(31 31) scale(${scale} ${-scale}) translate(${-(minX+maxX)/2} ${-(minY+maxY)/2})`}><path d={item.contours.map(r=>`M${r.map(p=>p.join(",")).join("L")}Z`).join(" ")} fill={letterColor} fillRule="nonzero"/></g>;})()}
                 </g>
               );
@@ -79,7 +95,15 @@ function ClickerPreview({ text, symbol, baseColor, capColor, letterColor }: { te
 }
 
 const STAGES = ["Texte", "Caps", "Base", "Lettres"] as const;
-type Stage = "intro" | "choice" | 1 | 2 | 3 | 4;
+type Stage = "intro" | "choice" | "model" | "shapes" | 1 | 2 | 3 | 4;
+
+const CLICKER_SHAPES = [
+  { label: "Cœur Matcha Girlie", image: "/images/clicker-forme-coeur-matcha.webp", backgroundColor: "#e6edca", alt: "Deux cœurs Matcha Girlie, en rose et vert matcha" },
+  { label: "Tablette de chocolat", image: "/images/clicker-forme-chocolat.webp", backgroundColor: "#f3ddc2", alt: "Quatre tablettes de chocolat, de un à quatre carrés", priceLabel: "3 € le carré" },
+  { label: "Glace à l’italienne", image: "/images/clicker-forme-glace-italienne.webp", backgroundColor: "#f6e1ea", alt: "Deux glaces à l’italienne rose et blanche dans des pots beige et caramel" },
+  { label: "Fleur d’hibiscus", image: "/images/clicker-forme-hibiscus.webp", backgroundColor: "#fbefca", alt: "Clicker hibiscus aux pétales mauves avec sa chaînette et sa base blanche" },
+  { label: "Petit bao", image: "/images/clicker-forme-bao.webp", backgroundColor: "#f7ebbf", alt: "Trois clickers en forme de bao vert menthe, jaune et rose dans des paniers bruns" },
+];
 
 const actionClass = "rounded-2xl border-2 border-ink bg-[#ffce55] px-5 py-3.5 text-center text-base font-bold text-ink shadow-[4px_4px_0_#171717] transition-colors hover:bg-[#ffda79] focus-visible:outline-2 focus-visible:outline-offset-4 disabled:cursor-not-allowed disabled:opacity-50";
 const fieldClass = "w-full rounded-xl border-2 border-sand bg-white px-3 py-2.5 text-ink outline-none focus:border-terra";
@@ -147,12 +171,15 @@ export default function ClickerConfigurator({ colors: inventoryColors }: { color
   const transitionTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
   const screen = useRef<HTMLDivElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
+  const [model, setModel] = useState<ClickerModel>("classic");
   const [text, setText] = useState("");
   const [symbol, setSymbol] = useState("");
   const [symbolNote, setSymbolNote] = useState("");
   const [baseColor, setBaseColor] = useState(colors[0]);
   const [capColor, setCapColor] = useState(colors[1] ?? colors[0]);
   const [letterColor, setLetterColor] = useState(colors[2] ?? colors[0]);
+  const [leftColor, setLeftColor] = useState(() => colors.find(color => /^bleu/i.test(color.name)) ?? colors[0]);
+  const [rightColor, setRightColor] = useState(() => colors.find(color => /^rouge/i.test(color.name)) ?? colors[1] ?? colors[0]);
   const [textError, setTextError] = useState(false);
 
   useEffect(() => () => {
@@ -185,16 +212,23 @@ export default function ClickerConfigurator({ colors: inventoryColors }: { color
   const characterCount = clickerCapCount(enteredText, symbol);
   const price = clickerPriceCents(characterCount);
   const remainingSlots = CLICKER_MAX_CAPS - (symbol ? 1 : 0);
+  const gameSwitch = model === "game-switch";
+  const selectedBase = gameSwitch ? GAME_SWITCH_BASE : baseColor;
+  const selectedCaps = gameSwitch ? GAME_SWITCH_CAPS : capColor;
   const previewProps = {
     text: enteredText || (symbol ? "" : "KREA"),
     symbol,
-    baseColor: baseColor.hex,
-    capColor: capColor.hex,
+    baseColor: selectedBase.hex,
+    capColor: selectedCaps.hex,
     letterColor: letterColor.hex,
+    modelStyle: model,
+    ...(gameSwitch ? { leftColor: leftColor.hex, rightColor: rightColor.hex } : {}),
   };
   const colorSteps = {
-    2: { title: "Couleur des caps", description: "Choisis la couleur des touches.", value: capColor, setValue: setCapColor },
-    3: { title: "Couleur de la base", description: "Choisis la couleur du corps de ton clicker.", value: baseColor, setValue: setBaseColor },
+    2: gameSwitch ? { title: "Couleur du côté gauche", description: "Choisis la couleur de la première extrémité.", value: leftColor, setValue: setLeftColor }
+      : { title: "Couleur des caps", description: "Choisis la couleur des touches.", value: capColor, setValue: setCapColor },
+    3: gameSwitch ? { title: "Couleur du côté droit", description: "Choisis la couleur de la seconde extrémité.", value: rightColor, setValue: setRightColor }
+      : { title: "Couleur de la base", description: "Choisis la couleur du corps de ton clicker.", value: baseColor, setValue: setBaseColor },
     4: { title: "Couleur des lettres et du symbole", description: "Choisis la couleur des motifs en relief sur les touches.", value: letterColor, setValue: setLetterColor },
   };
   const colorStep = step && step > 1 ? colorSteps[step as 2 | 3 | 4] : null;
@@ -205,22 +239,24 @@ export default function ClickerConfigurator({ colors: inventoryColors }: { color
   function addClicker() {
     if (!enteredText) return;
     const note = symbol ? symbolNote.trim() : "";
-    const clickerConfiguration = {
+    const clickerConfiguration: ClickerConfiguration = {
+      model,
       text: enteredText,
       characterCount,
       symbol: symbol || undefined,
       symbolNote: note || undefined,
-      baseColor: publicColorName(baseColor.name),
-      capColor: publicColorName(capColor.name),
+      baseColor: publicColorName(selectedBase.name),
+      capColor: publicColorName(selectedCaps.name),
       letterColor: publicColorName(letterColor.name),
+      ...(gameSwitch ? { leftColor: publicColorName(leftColor.name), rightColor: publicColorName(rightColor.name) } : {}),
     };
-    const configurationKey = `${characterCount}-${enteredText}-${symbol}-${note}-${baseColor.id}-${capColor.id}-${letterColor.id}`;
+    const configurationKey = `${model}-${characterCount}-${enteredText}-${symbol}-${note}-${gameSwitch ? `${leftColor.id}-${rightColor.id}` : `${baseColor.id}-${capColor.id}`}-${letterColor.id}`;
     addItem({
       productId: CLICKER_PRODUCT_ID, slug: "clicker-studio", name: "Clicker Studio personnalisé",
       priceCents: price, color: clickerConfiguration.baseColor, customName: enteredText,
       variantId: `clicker-${configurationKey}`,
-      variantName: `${characterCount} caractère(s) · Caps ${clickerConfiguration.capColor} · Lettres ${clickerConfiguration.letterColor}`,
-      image: "/images/clicker-studio-product.png", stock: 999, weightGrams: 30, preorder: true, clickerConfiguration,
+      variantName: `${CLICKER_MODELS[model].label} · ${characterCount} touche(s) · ${gameSwitch ? `Côté gauche ${clickerConfiguration.leftColor} · Côté droit ${clickerConfiguration.rightColor}` : `Caps ${clickerConfiguration.capColor}`} · Lettres ${clickerConfiguration.letterColor}`,
+      image: CLICKER_MODELS[model].image, stock: 999, weightGrams: 30, preorder: true, clickerConfiguration,
     });
   }
 
@@ -241,17 +277,62 @@ export default function ClickerConfigurator({ colors: inventoryColors }: { color
       {stage === "choice" && (
         <section className={`${transitionClass} rounded-3xl border-2 border-ink bg-[#fff4d8] p-5 shadow-hard-terra sm:p-8`}>
           <h1 ref={heading} tabIndex={-1} className="font-display text-3xl tracking-tight outline-none sm:text-5xl">Qu’est-ce que tu veux créer ?</h1>
-          <div className="mt-5 grid gap-3 sm:grid-cols-3">
-            <button type="button" disabled={leaving} onClick={() => goTo(1)} className="flex min-h-24 flex-col items-start justify-center gap-1 rounded-2xl border-2 border-ink bg-[#ffce55] p-4 text-left shadow-[3px_3px_0_#171717] hover:bg-[#ffda79] focus-visible:outline-2 focus-visible:outline-offset-4">
-              <strong className="font-display text-2xl">Un texte <span aria-hidden="true">→</span></strong><span className="text-sm">Ton prénom ou ton mot</span>
+          <div className="mt-5 grid items-start gap-3 sm:grid-cols-3">
+            <button type="button" disabled={leaving} onClick={() => goTo("model")} className="group grid min-h-24 w-full grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] items-center gap-2 rounded-2xl border-2 border-ink bg-[#ffce55] p-4 text-left shadow-[3px_3px_0_#171717] hover:bg-[#ffda79] focus-visible:outline-2 focus-visible:outline-offset-4 sm:grid-cols-1">
+              <span className="flex flex-col items-start gap-1">
+                <strong className="font-display text-2xl">Un texte <span aria-hidden="true">→</span></strong>
+                <span className="text-sm">Ton prénom ou ton mot</span>
+              </span>
+              <Image src="/images/clicker-choix-texte.webp" width={900} height={600} sizes="(max-width: 639px) 42vw, 260px" alt="" className="h-28 w-full object-contain motion-safe:transition-transform motion-safe:group-hover:-rotate-2 sm:h-40" />
             </button>
-            {["Une forme", "Un objet"].map(choice => (
-              <button key={choice} type="button" disabled className="flex min-h-24 flex-col items-start justify-center gap-1 rounded-2xl border border-sand bg-white/70 p-4 text-left text-ink-soft">
-                <strong className="font-display text-2xl">{choice}</strong><span className="text-sm">Bientôt disponible</span>
-              </button>
-            ))}
+            <button type="button" disabled={leaving} onClick={() => goTo("shapes")} className="group grid min-h-24 w-full grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] items-center gap-2 rounded-2xl border-2 border-ink bg-[#e6edca] p-4 text-left shadow-[3px_3px_0_#171717] hover:bg-[#eff5d8] focus-visible:outline-2 focus-visible:outline-offset-4 sm:grid-cols-1">
+              <span className="flex flex-col items-start gap-1">
+                <strong className="font-display text-2xl">Une forme <span aria-hidden="true">→</span></strong>
+                <span className="text-sm">Découvre les modèles</span>
+              </span>
+              <Image src={CLICKER_SHAPES[0].image} width={900} height={600} sizes="(max-width: 639px) 42vw, 260px" alt="" className="h-28 w-full rounded-xl object-contain motion-safe:transition-transform motion-safe:group-hover:-rotate-2 sm:h-40" />
+            </button>
+            <button type="button" disabled className="flex min-h-24 flex-col items-start justify-center gap-1 rounded-2xl border border-sand bg-white/70 p-4 text-left text-ink-soft">
+              <strong className="font-display text-2xl">Un objet</strong><span className="text-sm">Bientôt disponible</span>
+            </button>
           </div>
           <button type="button" disabled={leaving} onClick={() => goTo("intro", true)} className="mt-5 inline-flex min-h-11 items-center text-sm font-bold underline underline-offset-4">← Retour</button>
+        </section>
+      )}
+
+      {stage === "shapes" && (
+        <section className={`${transitionClass} rounded-3xl border-2 border-ink bg-[#fff4d8] p-5 shadow-hard-terra sm:p-8`}>
+          <h1 ref={heading} tabIndex={-1} className="font-display text-3xl tracking-tight outline-none sm:text-5xl">Les formes du Clicker Studio</h1>
+          <ul className="mt-5 grid gap-4 sm:grid-cols-2">
+            {CLICKER_SHAPES.map(({ label, image, backgroundColor, alt, priceLabel }) => (
+              <li key={image} className="rounded-2xl border-2 border-ink bg-white p-3 shadow-[3px_3px_0_#171717]">
+                <Image src={image} alt={alt} width={900} height={600} sizes="(max-width: 639px) 85vw, 440px" style={{ backgroundColor }} className="aspect-[3/2] w-full rounded-xl object-contain" />
+                <div className="px-2 pt-3 pb-2">
+                  <h2 className="font-display text-2xl">{label}</h2>
+                  {priceLabel && <p className="mt-1 text-sm font-bold">{priceLabel}</p>}
+                </div>
+              </li>
+            ))}
+          </ul>
+          <button type="button" disabled={leaving} onClick={() => goTo("choice", true)} className="mt-5 inline-flex min-h-11 items-center text-sm font-bold underline underline-offset-4">← Retour</button>
+        </section>
+      )}
+
+      {stage === "model" && (
+        <section className={`${transitionClass} rounded-3xl border-2 border-ink bg-[#fff4d8] p-5 shadow-hard-terra sm:p-8`}>
+          <h1 ref={heading} tabIndex={-1} className="font-display text-3xl tracking-tight outline-none sm:text-5xl">Choisis ton modèle</h1>
+          <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {(Object.keys(CLICKER_MODELS) as ClickerModel[]).map(option => {
+              const modelInfo = CLICKER_MODELS[option];
+              const { label, image, width, height, description } = modelInfo;
+              const backgroundColor = "backgroundColor" in modelInfo ? modelInfo.backgroundColor : undefined;
+              return <button key={option} type="button" disabled={leaving} onClick={() => { setModel(option); goTo(1); }} className="flex min-w-0 flex-col gap-3 rounded-2xl border-2 border-ink bg-white p-3 text-left shadow-[3px_3px_0_#171717] hover:bg-[#ffedf5] focus-visible:outline-2 focus-visible:outline-offset-4">
+                <Image src={image} alt="" width={width} height={height} sizes="(max-width: 639px) 85vw, (max-width: 1023px) 45vw, 290px" style={{ backgroundColor }} className="h-36 w-full rounded-xl bg-[#f7f2eb] object-contain sm:h-44" />
+                <span className="px-2 pb-2"><strong className="block font-display text-2xl">{label} <span aria-hidden="true">→</span></strong><span className="mt-1 block text-sm text-ink-soft">{description}</span></span>
+              </button>;
+            })}
+          </div>
+          <button type="button" disabled={leaving} onClick={() => goTo("choice", true)} className="mt-5 inline-flex min-h-11 items-center text-sm font-bold underline underline-offset-4">← Retour</button>
         </section>
       )}
 
@@ -259,14 +340,14 @@ export default function ClickerConfigurator({ colors: inventoryColors }: { color
         <>
           <div className="sticky top-[92px] z-20 rounded-3xl border-2 border-ink bg-[#fff3f5] p-2 shadow-soft sm:p-3 lg:top-[120px]">
             <p className="flex items-center justify-between gap-2 px-2 pt-1 text-xs font-bold text-ink-soft">
-              <span>Ton aperçu 3D <span className="font-normal">· {characterCount ? `${characterCount} touche${characterCount > 1 ? "s" : ""}` : "exemple"}</span></span>
+              <span>{CLICKER_MODELS[model].label} <span className="font-normal">· Aperçu 3D · {characterCount ? `${characterCount} touche${characterCount > 1 ? "s" : ""}` : "exemple"}</span></span>
               <span className="shrink-0 rounded-full bg-white px-2 py-1 text-ink" aria-live="polite">{formatPrice(price)}</span>
             </p>
             <OrbitPreview {...previewProps} viewportClassName="h-[min(34svh,9rem)] sm:h-[min(26svh,11rem)]" />
           </div>
           <section aria-label="Configuration du clicker" className="mt-4 rounded-3xl border-2 border-ink bg-white p-4 shadow-soft sm:p-7">
             <ol aria-label="Étapes de personnalisation" className="mb-5 grid grid-cols-4 gap-1.5 sm:gap-2">
-              {STAGES.map((label, index) => (
+              {(gameSwitch ? ["Texte", "Côté gauche", "Côté droit", "Lettres"] : STAGES).map((label, index) => (
                 <li key={label} aria-current={index + 1 === step ? "step" : undefined} className={`min-w-0 rounded-lg px-1 py-2 text-center text-xs font-bold sm:px-2 ${index + 1 === step ? "bg-[#ffce55]" : index + 1 < step ? "bg-[#eae0fa]" : "bg-linen text-ink-soft"}`}>{index + 1}. {label}</li>
               ))}
             </ol>
@@ -298,7 +379,7 @@ export default function ClickerConfigurator({ colors: inventoryColors }: { color
                 </div>
               )}
               <div className="mt-6 flex items-center gap-4">
-                <button type="button" onClick={() => goTo(step === 1 ? "choice" : (step - 1) as Stage, true)} className="min-h-11 shrink-0 text-sm font-bold underline underline-offset-4">← Retour</button>
+                <button type="button" onClick={() => goTo(step === 1 ? "model" : (step - 1) as Stage, true)} className="min-h-11 shrink-0 text-sm font-bold underline underline-offset-4">← Retour</button>
                 {step < 4 ? (
                   <button type="button" onClick={() => {
                     if (step === 1 && !enteredText) {

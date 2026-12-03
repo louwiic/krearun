@@ -29,7 +29,7 @@ import { calculateShippingCents, parseShippingRates } from "@/lib/shipping";
 import { getPickupPoint } from "@/lib/pickup";
 import type { CheckoutCustomer, FulfillmentMethod, QuantityDiscount } from "@/lib/types";
 import { discountedUnitPriceCents, FLEXI_KEYCHAIN_SLUG } from "@/lib/quantity-discounts";
-import { CLICKER_MAX_CAPS, CLICKER_PRODUCT, CLICKER_PRODUCT_ID, clickerCapCount, clickerPriceCents } from "@/lib/clicker";
+import { CLICKER_MAX_CAPS, CLICKER_MODELS, CLICKER_PRODUCT, CLICKER_PRODUCT_ID, GAME_SWITCH_BASE, GAME_SWITCH_CAPS, clickerCapCount, clickerPriceCents, isClickerModel } from "@/lib/clicker";
 import type { ClickerConfiguration } from "@/lib/types";
 import { HOLDER_SLUG } from "@/lib/custom-holder";
 
@@ -341,16 +341,30 @@ async function prepareCheckout(req: NextRequest) {
       if (characterCount > CLICKER_MAX_CAPS) {
         return NextResponse.json({ code: "PERSONALIZATION_INVALID", error: `Le clicker peut contenir jusqu’à ${CLICKER_MAX_CAPS} touches, symbole compris.` }, { status: 400 });
       }
-      clicker = { ...config, characterCount };
+      const { model } = config;
+      if (model !== undefined && !isClickerModel(model)) {
+        return NextResponse.json({ code: "PERSONALIZATION_INVALID", error: "Choisis un modèle de clicker disponible." }, { status: 400 });
+      }
+      if (model === "game-switch") {
+        const leftColor = publicColorName(text(config.leftColor, 60));
+        const rightColor = publicColorName(text(config.rightColor, 60));
+        if (!leftColor || !rightColor) return NextResponse.json({ code: "PERSONALIZATION_INVALID", error: "Choisis une couleur pour chaque côté du Game Switch." }, { status: 400 });
+        clicker = { ...config, characterCount, baseColor: GAME_SWITCH_BASE.name, capColor: GAME_SWITCH_CAPS.name, leftColor, rightColor };
+      } else {
+        clicker = { ...config, characterCount };
+      }
     }
+    const checkoutColor = clicker?.model === "game-switch" ? clicker.baseColor : orderColor;
     const keychainChoice = product.slug === "porte-canette-monster" ? MONSTER_GIFT : "";
     hasMonster ||= Boolean(keychainChoice);
     const optionParts = [
       variant?.name || "",
-      orderColor,
+      checkoutColor,
+      clicker?.model ? CLICKER_MODELS[clicker.model].label : "",
       clicker ? `Texte : ${text(clicker.text, 14)}` : "",
       clicker ? `Caps : ${text(clicker.capColor, 60)}` : "",
       clicker ? `Lettres : ${text(clicker.letterColor, 60)}` : "",
+      clicker?.model === "game-switch" ? `Côté gauche : ${clicker.leftColor} · Côté droit : ${clicker.rightColor}` : "",
       clicker ? `Symbole : ${text(clicker.symbol || "aucun", 30)}` : "",
       customName ? `Personnalisation : ${customName}` : "",
       keychainChoice ? `Porte-clés offert : ${monsterGiftLabel(keychainChoice, monsterParts?.claws || publicColorName(item.color))}` : "",
@@ -388,7 +402,7 @@ async function prepareCheckout(req: NextRequest) {
     metadataItems.push({
       p: product.id,
       q: quantity,
-      c: orderColor,
+      c: checkoutColor,
       u: unitAmount,
       ...(customName ? { n: customName } : {}),
       ...(variant ? { v: variant.id } : {}),

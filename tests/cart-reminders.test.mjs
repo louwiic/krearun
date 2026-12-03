@@ -120,3 +120,9 @@ test('a payment after reminder delivery also disables the recovery link',async()
  const s=setup();const token=await confirmed(s);await s.api.processCartReminders();s.setPaid(true);
  assert.deepEqual(await s.api.restoreReminderCart(token),[]);assert.equal(s.rows[0].status,'purchased');
 });
+
+test('saved Game Switch carts retain model and both independently chosen side colors', () => {
+  const configuration = { model: 'game-switch', text: 'LYAM', characterCount: 5, symbol: '★', symbolNote: 'À la fin', baseColor: 'Noir', capColor: 'Blanc', letterColor: 'Or', leftColor: 'Bleu', rightColor: 'Rose' };
+  const [entry] = policy.reminderCart([{ productId: 'clicker-studio', quantity: 1, clickerConfiguration: configuration }]);
+  assert.deepEqual(entry.clickerConfiguration, configuration);
+});

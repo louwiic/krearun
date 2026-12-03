@@ -442,3 +442,30 @@ test('Clicker checkout charges the actual number of caps, including the symbol',
   assert.equal((await post(checkoutRequest('ABCDEFGHIJKLMN', '★'))).status, 400);
   assert.equal(sessions.length, 2);
 });
+
+test('Game Switch checkout fixes the base and caps and saves both chosen side colors', async () => {
+  const { sessions, post } = checkout();
+  const configuration = { model: 'game-switch', text: 'LYAM', characterCount: 4, baseColor: 'Vert', capColor: 'Rose', letterColor: 'Or', leftColor: 'Bleu', rightColor: 'Rouge' };
+  const submit = patch => post(request({ productId: clicker.CLICKER_PRODUCT_ID, clickerConfiguration: { ...configuration, ...patch } }));
+  assert.equal((await submit({ rightColor: '' })).status, 400);
+  assert.equal((await submit({ model: 'unknown' })).status, 400);
+  assert.equal((await submit({})).status, 200);
+  const [item] = JSON.parse(metadata.readCheckoutItems(sessions[0].metadata));
+  assert.equal(item.c, 'Noir');
+  assert.equal(item.u, 1200);
+  assert.deepEqual(JSON.parse(item.d), { ...configuration, baseColor: 'Noir', capColor: 'Blanc' });
+  assert.match(sessions[0].line_items[0].price_data.product_data.name, /Game Switch.*Côté gauche : Bleu · Côté droit : Rouge/);
+});
+
+test('Classic, Heart and Star variants keep their model through checkout and retain the same price tier', async () => {
+  const { sessions, post } = checkout();
+  for (const [index, model] of ['classic', 'heart', 'star'].entries()) {
+    const clickerConfiguration = { model, text: 'ABCDEFGHIJK', characterCount: 11, baseColor: 'Blanc', capColor: 'Rose', letterColor: 'Jaune' };
+    const response = await post(request({ productId: clicker.CLICKER_PRODUCT_ID, clickerConfiguration }));
+    assert.equal(response.status, 200);
+    const [item] = JSON.parse(metadata.readCheckoutItems(sessions[index].metadata));
+    assert.deepEqual(JSON.parse(item.d), clickerConfiguration);
+    assert.equal(item.u, 1390);
+    assert(sessions[index].line_items[0].price_data.product_data.name.includes(clicker.CLICKER_MODELS[model].label));
+  }
+});

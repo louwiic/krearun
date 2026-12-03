@@ -1,5 +1,6 @@
 import { coffretConfiguration, coffretLineId } from "./coffrets";
 import { parseKeychainConfiguration } from "./name-keychain";
+import { clickerCapCount, isClickerModel } from "./clicker";
 import type { CartItem } from "./types";
 
 export const CART_REMINDER_CONSENT_VERSION = "2026-11-09-v1";
@@ -30,7 +31,12 @@ export function reminderCart(value: unknown): ReminderCartItem[] {
       const config = item.clickerConfiguration;
       const text = typeof config.text === "string" ? config.text.slice(0, 100) : "";
       const string = (key: string) => typeof config[key] === "string" ? config[key].slice(0, 100) : "";
-      clean.clickerConfiguration = { text, characterCount: Array.from(text).length, baseColor: string("baseColor"), capColor: string("capColor"), letterColor: string("letterColor"), symbol: string("symbol"), symbolNote: string("symbolNote") };
+      const model = isClickerModel(config.model) ? config.model : undefined;
+      const symbol = string("symbol");
+      clean.clickerConfiguration = { text, characterCount: clickerCapCount(text, symbol), baseColor: string("baseColor"), capColor: string("capColor"), letterColor: string("letterColor"), symbol,
+        symbolNote: typeof config.symbolNote === "string" ? config.symbolNote.slice(0, 240) : "",
+        ...(model ? { model } : {}), ...(model === "game-switch" ? { leftColor: string("leftColor"), rightColor: string("rightColor") } : {}),
+      };
     }
     if (item.productId === "name-keychain") clean.keychainConfiguration = parseKeychainConfiguration(item.keychainConfiguration);
     if (item.productId === "coffrets-bijoux") {

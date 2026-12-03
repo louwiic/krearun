@@ -38,6 +38,8 @@ export interface ProductVariant {
   colors?: ProductColor[];
 }
 
+export type ClickerModel = "classic" | "articulated" | "game-switch" | "heart" | "star";
+
 export interface ClickerConfiguration {
   text: string;
   characterCount: number;
@@ -46,6 +48,9 @@ export interface ClickerConfiguration {
   baseColor: string;
   capColor: string;
   letterColor: string;
+  model?: ClickerModel;
+  leftColor?: string;
+  rightColor?: string;
 }
 
 export interface QuantityDiscount {

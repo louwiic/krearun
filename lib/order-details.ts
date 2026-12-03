@@ -1,5 +1,6 @@
 import { coffretDetails } from "./coffrets";
 import { monsterGiftLabel } from "./monster-gift";
+import { CLICKER_MODELS } from "./clicker";
 import type { Order, OrderItem } from "./types";
 
 export function orderItemDetails(item: OrderItem) {
@@ -11,11 +12,14 @@ export function orderItemDetails(item: OrderItem) {
     { label: "Porte-clés offert", value: monsterGiftLabel(item.keychainChoice, item.color) },
     ...(item.keychainConfiguration ? [{ label: "Police du porte-clés", value: item.keychainConfiguration.font }, { label: "Fond du porte-clés", value: item.keychainConfiguration.baseColorName }, { label: "Lettres du porte-clés", value: item.keychainConfiguration.textColorName }] : []),
     ...(item.clickerConfiguration ? [
+      { label: "Modèle du clicker", value: item.clickerConfiguration.model ? CLICKER_MODELS[item.clickerConfiguration.model]?.label : undefined },
       { label: "Texte du clicker", value: item.clickerConfiguration.text },
       { label: "Symbole", value: item.clickerConfiguration.symbol || "Aucun" },
       { label: "Placement du symbole", value: item.clickerConfiguration.symbolNote },
       { label: "Base", value: item.clickerConfiguration.baseColor },
       { label: "Caps", value: item.clickerConfiguration.capColor },
+      { label: "Côté gauche", value: item.clickerConfiguration.leftColor },
+      { label: "Côté droit", value: item.clickerConfiguration.rightColor },
       { label: "Lettres et symbole", value: item.clickerConfiguration.letterColor },
     ] : []),
     ...(item.letterConfiguration ? [
