@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Clicker Studio assets are already compressed as WebP files.
+  images: { unoptimized: true },
   outputFileTracingIncludes: {
     "/api/admin/doc/cartes-remerciement": ["./public/fonts/DejaVuSansCondensed-Bold.ttf", "./public/brand/krearun-wordmark.webp", "./public/brand/krearun-nozzle.webp"],
     "/api/admin/doc/*": ["./assets/admin-docs/**"],
