@@ -3,6 +3,7 @@
 import { colorSwatchStyle } from "@/lib/color-swatches";
 import dynamic from "next/dynamic";
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { ClickerConfiguration, ClickerModel, InventoryColor } from "@/lib/types";
 import { publicColorName } from "@/lib/colors";
@@ -277,7 +278,7 @@ export default function ClickerConfigurator({ colors: inventoryColors }: { color
       {stage === "choice" && (
         <section className={`${transitionClass} rounded-3xl border-2 border-ink bg-[#fff4d8] p-5 shadow-hard-terra sm:p-8`}>
           <h1 ref={heading} tabIndex={-1} className="font-display text-3xl tracking-tight outline-none sm:text-5xl">Qu’est-ce que tu veux créer ?</h1>
-          <div className="mt-5 grid items-start gap-3 sm:grid-cols-3">
+          <div className="mt-5 grid items-start gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <button type="button" disabled={leaving} onClick={() => goTo("model")} className="group grid min-h-24 w-full grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] items-center gap-2 rounded-2xl border-2 border-ink bg-[#ffce55] p-4 text-left shadow-[3px_3px_0_#171717] hover:bg-[#ffda79] focus-visible:outline-2 focus-visible:outline-offset-4 sm:grid-cols-1">
               <span className="flex flex-col items-start gap-1">
                 <strong className="font-display text-2xl">Un texte <span aria-hidden="true">→</span></strong>
@@ -292,6 +293,10 @@ export default function ClickerConfigurator({ colors: inventoryColors }: { color
               </span>
               <Image src={CLICKER_SHAPES[0].image} width={900} height={600} sizes="(max-width: 639px) 42vw, 260px" alt="" className="h-28 w-full rounded-xl object-contain motion-safe:transition-transform motion-safe:group-hover:-rotate-2 sm:h-40" />
             </button>
+            <Link href="/clicker-studio/click" className="grid min-h-24 grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] items-center gap-2 rounded-2xl border-2 border-ink bg-[#e7d8f6] p-4 shadow-[3px_3px_0_#171717] hover:bg-[#f1e5fc] sm:grid-cols-1">
+              <span className="flex flex-col gap-1"><strong className="font-display text-2xl">Click →</strong><span className="text-sm">Parcourir les collections</span></span>
+              <Image unoptimized src="/images/click-catalog/love-emoji-clicker-fidget-pack/1.webp" width={640} height={480} alt="" className="h-28 w-full rounded-xl object-contain sm:h-40" />
+            </Link>
             <button type="button" disabled className="flex min-h-24 flex-col items-start justify-center gap-1 rounded-2xl border border-sand bg-white/70 p-4 text-left text-ink-soft">
               <strong className="font-display text-2xl">Un objet</strong><span className="text-sm">Bientôt disponible</span>
             </button>

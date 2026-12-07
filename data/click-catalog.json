@@ -1,0 +1,3714 @@
+[
+  {
+    "name": "Animals and Cute Creatures",
+    "slug": "animals-and-cute-creatures",
+    "cover": "/images/click-catalog/apple-capybara-clicker-applebuddy/1.webp",
+    "models": [
+      {
+        "name": "Apple Capybara Clicker AppleBuddy",
+        "slug": "apple-capybara-clicker-applebuddy",
+        "images": [
+          {
+            "label": "Apple Capybara Clicker AppleBuddy",
+            "src": "/images/click-catalog/apple-capybara-clicker-applebuddy/1.webp"
+          },
+          {
+            "label": "Apple",
+            "src": "/images/click-catalog/apple-capybara-clicker-applebuddy/2.webp"
+          },
+          {
+            "label": "AppleKey",
+            "src": "/images/click-catalog/apple-capybara-clicker-applebuddy/3.webp"
+          },
+          {
+            "label": "CapybaraFace",
+            "src": "/images/click-catalog/apple-capybara-clicker-applebuddy/4.webp"
+          }
+        ]
+      },
+      {
+        "name": "Bear Pie Clicker",
+        "slug": "bear-pie-clicker",
+        "images": [
+          {
+            "label": "Bear Pie Clicker",
+            "src": "/images/click-catalog/bear-pie-clicker/1.webp"
+          },
+          {
+            "label": "Pie",
+            "src": "/images/click-catalog/bear-pie-clicker/2.webp"
+          },
+          {
+            "label": "Bear",
+            "src": "/images/click-catalog/bear-pie-clicker/3.webp"
+          },
+          {
+            "label": "PieKey",
+            "src": "/images/click-catalog/bear-pie-clicker/4.webp"
+          }
+        ]
+      },
+      {
+        "name": "Bee Happy Clicker",
+        "slug": "bee-happy-clicker",
+        "images": [
+          {
+            "label": "Bee Happy Clicker",
+            "src": "/images/click-catalog/bee-happy-clicker/1.webp"
+          }
+        ]
+      },
+      {
+        "name": "BoopBoop Knitted Orange Cat Clicker",
+        "slug": "boopboop-knitted-orange-cat-clicker",
+        "images": [
+          {
+            "label": "BoopBoop Knitted Orange Cat Clicker",
+            "src": "/images/click-catalog/boopboop-knitted-orange-cat-clicker/1.webp"
+          }
+        ]
+      },
+      {
+        "name": "Bouncy Cat Clicker",
+        "slug": "bouncy-cat-clicker",
+        "images": [
+          {
+            "label": "Bouncy Cat Clicker",
+            "src": "/images/click-catalog/bouncy-cat-clicker/1.webp"
+          },
+          {
+            "label": "Bouncy Cat Clicker Parts",
+            "src": "/images/click-catalog/bouncy-cat-clicker/2.webp"
+          },
+          {
+            "label": "Bouncy Cat Clicker Multiparts",
+            "src": "/images/click-catalog/bouncy-cat-clicker/3.webp"
+          },
+          {
+            "label": "Bouncy Cat Clicker Base",
+            "src": "/images/click-catalog/bouncy-cat-clicker/4.webp"
+          }
+        ]
+      },
+      {
+        "name": "Bunny Chick Clicker",
+        "slug": "bunny-chick-clicker",
+        "images": [
+          {
+            "label": "Bunny Chick Clicker",
+            "src": "/images/click-catalog/bunny-chick-clicker/1.webp"
+          },
+          {
+            "label": "Chick",
+            "src": "/images/click-catalog/bunny-chick-clicker/2.webp"
+          },
+          {
+            "label": "Base",
+            "src": "/images/click-catalog/bunny-chick-clicker/3.webp"
+          },
+          {
+            "label": "BaseBow",
+            "src": "/images/click-catalog/bunny-chick-clicker/4.webp"
+          },
+          {
+            "label": "BaseKey",
+            "src": "/images/click-catalog/bunny-chick-clicker/5.webp"
+          },
+          {
+            "label": "BaseBowKey",
+            "src": "/images/click-catalog/bunny-chick-clicker/6.webp"
+          },
+          {
+            "label": "BaseFlowers",
+            "src": "/images/click-catalog/bunny-chick-clicker/7.webp"
+          },
+          {
+            "label": "BaseFlowersKey",
+            "src": "/images/click-catalog/bunny-chick-clicker/8.webp"
+          }
+        ]
+      },
+      {
+        "name": "Capybara Clicker and Keychain",
+        "slug": "capybara-clicker-and-keychain",
+        "images": [
+          {
+            "label": "Capybara Clicker & Keychain",
+            "src": "/images/click-catalog/capybara-clicker-and-keychain/1.webp"
+          }
+        ]
+      },
+      {
+        "name": "Chonky Cat in a Tub",
+        "slug": "chonky-cat-in-a-tub",
+        "images": [
+          {
+            "label": "Box Fat cat in a barrel",
+            "src": "/images/click-catalog/chonky-cat-in-a-tub/1.webp"
+          },
+          {
+            "label": "Clickerv Fat Cat In A Barrel",
+            "src": "/images/click-catalog/chonky-cat-in-a-tub/2.webp"
+          }
+        ]
+      },
+      {
+        "name": "Clicky Rat Clicker Freebie",
+        "slug": "clicky-rat-clicker-freebie",
+        "images": [
+          {
+            "label": "Clicky Rat Body",
+            "src": "/images/click-catalog/clicky-rat-clicker-freebie/1.webp"
+          },
+          {
+            "label": "Clicky Rat Head",
+            "src": "/images/click-catalog/clicky-rat-clicker-freebie/2.webp"
+          }
+        ]
+      },
+      {
+        "name": "Cubeagle",
+        "slug": "cubeagle",
+        "images": [
+          {
+            "label": "Cubeagle Bambu Edition",
+            "src": "/images/click-catalog/cubeagle/1.webp"
+          },
+          {
+            "label": "Beak",
+            "src": "/images/click-catalog/cubeagle/2.webp"
+          },
+          {
+            "label": "Body",
+            "src": "/images/click-catalog/cubeagle/3.webp"
+          },
+          {
+            "label": "Body",
+            "src": "/images/click-catalog/cubeagle/4.webp"
+          },
+          {
+            "label": "Body",
+            "src": "/images/click-catalog/cubeagle/5.webp"
+          },
+          {
+            "label": "Feet",
+            "src": "/images/click-catalog/cubeagle/6.webp"
+          },
+          {
+            "label": "Tail",
+            "src": "/images/click-catalog/cubeagle/7.webp"
+          },
+          {
+            "label": "MULTIPARTS",
+            "src": "/images/click-catalog/cubeagle/8.webp"
+          },
+          {
+            "label": "Magnetic Cover",
+            "src": "/images/click-catalog/cubeagle/9.webp"
+          },
+          {
+            "label": "Magnetic Cover",
+            "src": "/images/click-catalog/cubeagle/10.webp"
+          },
+          {
+            "label": "Magnetic Cover",
+            "src": "/images/click-catalog/cubeagle/11.webp"
+          },
+          {
+            "label": "Cubeagle Prusa Edition",
+            "src": "/images/click-catalog/cubeagle/12.webp"
+          },
+          {
+            "label": "Base",
+            "src": "/images/click-catalog/cubeagle/13.webp"
+          },
+          {
+            "label": "Base",
+            "src": "/images/click-catalog/cubeagle/14.webp"
+          },
+          {
+            "label": "Base",
+            "src": "/images/click-catalog/cubeagle/15.webp"
+          }
+        ]
+      },
+      {
+        "name": "Cute Cat Clicker",
+        "slug": "cute-cat-clicker",
+        "images": [
+          {
+            "label": "Cute Cat Clicker",
+            "src": "/images/click-catalog/cute-cat-clicker/1.webp"
+          }
+        ]
+      },
+      {
+        "name": "Cute Destress Cat Paw Clicker",
+        "slug": "cute-destress-cat-paw-clicker",
+        "images": [
+          {
+            "label": "Cute Cat Paw Clicker Standard",
+            "src": "/images/click-catalog/cute-destress-cat-paw-clicker/1.webp"
+          },
+          {
+            "label": "Cute Cat Paw Clicker With Lanyard Hole",
+            "src": "/images/click-catalog/cute-destress-cat-paw-clicker/2.webp"
+          }
+        ]
+      },
+      {
+        "name": "Cute Racoon Clicker",
+        "slug": "cute-racoon-clicker",
+        "images": [
+          {
+            "label": "Cute Racoon Clicker",
+            "src": "/images/click-catalog/cute-racoon-clicker/1.webp"
+          },
+          {
+            "label": "Cute Racoon Clicker body",
+            "src": "/images/click-catalog/cute-racoon-clicker/2.webp"
+          },
+          {
+            "label": "Cute Racoon Clicker head",
+            "src": "/images/click-catalog/cute-racoon-clicker/3.webp"
+          },
+          {
+            "label": "Cute Racoon Clicker heart",
+            "src": "/images/click-catalog/cute-racoon-clicker/4.webp"
+          },
+          {
+            "label": "Cute Racoon Clicker body heart embedded",
+            "src": "/images/click-catalog/cute-racoon-clicker/5.webp"
+          },
+          {
+            "label": "Cute Racoon Clicker body heart separated",
+            "src": "/images/click-catalog/cute-racoon-clicker/6.webp"
+          }
+        ]
+      },
+      {
+        "name": "Dog Clicker Pack Bulldog Dachshund Poodle",
+        "slug": "dog-clicker-pack-bulldog-dachshund-poodle",
+        "images": [
+          {
+            "label": "Dog Clicker Pack Bulldog Dachshund Poodle",
+            "src": "/images/click-catalog/dog-clicker-pack-bulldog-dachshund-poodle/1.webp"
+          }
+        ]
+      },
+      {
+        "name": "Dog Clicker Pack Cocker Bulldog Corgi",
+        "slug": "dog-clicker-pack-cocker-bulldog-corgi",
+        "images": [
+          {
+            "label": "Dog Clicker Pack Cocker Bulldog Corgi",
+            "src": "/images/click-catalog/dog-clicker-pack-cocker-bulldog-corgi/1.webp"
+          }
+        ]
+      },
+      {
+        "name": "Dog Paw Clicker Fidget Keychain",
+        "slug": "dog-paw-clicker-fidget-keychain",
+        "images": [
+          {
+            "label": "Dog Paw Clicker Bambu",
+            "src": "/images/click-catalog/dog-paw-clicker-fidget-keychain/1.webp"
+          },
+          {
+            "label": "Dog Paw Clicker Creality",
+            "src": "/images/click-catalog/dog-paw-clicker-fidget-keychain/2.webp"
+          },
+          {
+            "label": "Dog Paw Clicker Snapmaker",
+            "src": "/images/click-catalog/dog-paw-clicker-fidget-keychain/3.webp"
+          }
+        ]
+      },
+      {
+        "name": "Farm Friends Multi Pack",
+        "slug": "farm-friends-multi-pack",
+        "images": [
+          {
+            "label": "cow",
+            "src": "/images/click-catalog/farm-friends-multi-pack/1.webp"
+          },
+          {
+            "label": "pig",
+            "src": "/images/click-catalog/farm-friends-multi-pack/2.webp"
+          },
+          {
+            "label": "horse",
+            "src": "/images/click-catalog/farm-friends-multi-pack/3.webp"
+          },
+          {
+            "label": "sheep",
+            "src": "/images/click-catalog/farm-friends-multi-pack/4.webp"
+          },
+          {
+            "label": "chicken",
+            "src": "/images/click-catalog/farm-friends-multi-pack/5.webp"
+          }
+        ]
+      },
+      {
+        "name": "Forest Friends Multi Pack",
+        "slug": "forest-friends-multi-pack",
+        "images": [
+          {
+            "label": "Cap Fox",
+            "src": "/images/click-catalog/forest-friends-multi-pack/1.webp"
+          },
+          {
+            "label": "Cap Bunny",
+            "src": "/images/click-catalog/forest-friends-multi-pack/2.webp"
+          },
+          {
+            "label": "Cap Foxew",
+            "src": "/images/click-catalog/forest-friends-multi-pack/3.webp"
+          },
+          {
+            "label": "Cap Bunnyew",
+            "src": "/images/click-catalog/forest-friends-multi-pack/4.webp"
+          },
+          {
+            "label": "Cap Raccoon",
+            "src": "/images/click-catalog/forest-friends-multi-pack/5.webp"
+          },
+          {
+            "label": "Cap Chipmunk",
+            "src": "/images/click-catalog/forest-friends-multi-pack/6.webp"
+          },
+          {
+            "label": "Cap Raccoonew",
+            "src": "/images/click-catalog/forest-friends-multi-pack/7.webp"
+          },
+          {
+            "label": "Cap Chipmunkew",
+            "src": "/images/click-catalog/forest-friends-multi-pack/8.webp"
+          },
+          {
+            "label": "base - fox - no keychain",
+            "src": "/images/click-catalog/forest-friends-multi-pack/9.webp"
+          },
+          {
+            "label": "base - fox - 7mm keychain",
+            "src": "/images/click-catalog/forest-friends-multi-pack/10.webp"
+          },
+          {
+            "label": "base - bunny - no keychain",
+            "src": "/images/click-catalog/forest-friends-multi-pack/11.webp"
+          },
+          {
+            "label": "base - bunny - 7mm keychain",
+            "src": "/images/click-catalog/forest-friends-multi-pack/12.webp"
+          },
+          {
+            "label": "base - raccoon - no keychain",
+            "src": "/images/click-catalog/forest-friends-multi-pack/13.webp"
+          },
+          {
+            "label": "base - chipmunk - no keychain",
+            "src": "/images/click-catalog/forest-friends-multi-pack/14.webp"
+          },
+          {
+            "label": "base - raccoon - 7mm keychain",
+            "src": "/images/click-catalog/forest-friends-multi-pack/15.webp"
+          },
+          {
+            "label": "base - chipmunk - 7mm keychain",
+            "src": "/images/click-catalog/forest-friends-multi-pack/16.webp"
+          },
+          {
+            "label": "base - fox - 3.5mmDia keychain",
+            "src": "/images/click-catalog/forest-friends-multi-pack/17.webp"
+          },
+          {
+            "label": "base - bunny - 3.5mmDia keychain",
+            "src": "/images/click-catalog/forest-friends-multi-pack/18.webp"
+          },
+          {
+            "label": "base - raccoon - 3.5mmDia keychain",
+            "src": "/images/click-catalog/forest-friends-multi-pack/19.webp"
+          },
+          {
+            "label": "base - chipmunk - 3.5mmDia keychain",
+            "src": "/images/click-catalog/forest-friends-multi-pack/20.webp"
+          }
+        ]
+      },
+      {
+        "name": "Fruit Turtle",
+        "slug": "fruit-turtle",
+        "images": [
+          {
+            "label": "Fruit Kiwi",
+            "src": "/images/click-catalog/fruit-turtle/1.webp"
+          },
+          {
+            "label": "Fruit Apple",
+            "src": "/images/click-catalog/fruit-turtle/2.webp"
+          },
+          {
+            "label": "Fruit Orange",
+            "src": "/images/click-catalog/fruit-turtle/3.webp"
+          },
+          {
+            "label": "Fruit Strawberry",
+            "src": "/images/click-catalog/fruit-turtle/4.webp"
+          },
+          {
+            "label": "Fruit Watermelon Dragon Fruit",
+            "src": "/images/click-catalog/fruit-turtle/5.webp"
+          },
+          {
+            "label": "Base Sea Turtle No Keyring",
+            "src": "/images/click-catalog/fruit-turtle/6.webp"
+          },
+          {
+            "label": "Base Sea Turtle Xl Keyring",
+            "src": "/images/click-catalog/fruit-turtle/7.webp"
+          }
+        ]
+      },
+      {
+        "name": "Hedgehog Fidget Clicker",
+        "slug": "hedgehog-fidget-clicker",
+        "images": [
+          {
+            "label": "Hedgehog Fidget Clicker",
+            "src": "/images/click-catalog/hedgehog-fidget-clicker/1.webp"
+          }
+        ]
+      },
+      {
+        "name": "Jurassic Dino Clicker Pack",
+        "slug": "jurassic-dino-clicker-pack",
+        "images": [
+          {
+            "label": "Jurassic Dino Clicker Pack",
+            "src": "/images/click-catalog/jurassic-dino-clicker-pack/1.webp"
+          }
+        ]
+      },
+      {
+        "name": "Llama Clicker",
+        "slug": "llama-clicker",
+        "images": [
+          {
+            "label": "LLama Clicker",
+            "src": "/images/click-catalog/llama-clicker/1.webp"
+          }
+        ]
+      },
+      {
+        "name": "Pawpular Candy Corn Craze",
+        "slug": "pawpular-candy-corn-craze",
+        "images": [
+          {
+            "label": "Base X",
+            "src": "/images/click-catalog/pawpular-candy-corn-craze/1.webp"
+          },
+          {
+            "label": "Capsew X",
+            "src": "/images/click-catalog/pawpular-candy-corn-craze/2.webp"
+          },
+          {
+            "label": "Base X Bat",
+            "src": "/images/click-catalog/pawpular-candy-corn-craze/3.webp"
+          },
+          {
+            "label": "Base X Cat",
+            "src": "/images/click-catalog/pawpular-candy-corn-craze/4.webp"
+          },
+          {
+            "label": "Base X Hat",
+            "src": "/images/click-catalog/pawpular-candy-corn-craze/5.webp"
+          },
+          {
+            "label": "Caps Single",
+            "src": "/images/click-catalog/pawpular-candy-corn-craze/6.webp"
+          },
+          {
+            "label": "Caps Triple",
+            "src": "/images/click-catalog/pawpular-candy-corn-craze/7.webp"
+          },
+          {
+            "label": "Base X Basic",
+            "src": "/images/click-catalog/pawpular-candy-corn-craze/8.webp"
+          }
+        ]
+      },
+      {
+        "name": "Pawpular Cause Clickers",
+        "slug": "pawpular-cause-clickers",
+        "images": [
+          {
+            "label": "Base Ribbons",
+            "src": "/images/click-catalog/pawpular-cause-clickers/1.webp"
+          },
+          {
+            "label": "Caps Ribbons",
+            "src": "/images/click-catalog/pawpular-cause-clickers/2.webp"
+          }
+        ]
+      },
+      {
+        "name": "Pawpular Crypt Clickers",
+        "slug": "pawpular-crypt-clickers",
+        "images": [
+          {
+            "label": "Caps Coffins",
+            "src": "/images/click-catalog/pawpular-crypt-clickers/1.webp"
+          },
+          {
+            "label": "Bases Coffins",
+            "src": "/images/click-catalog/pawpular-crypt-clickers/2.webp"
+          },
+          {
+            "label": "Base Tombstone",
+            "src": "/images/click-catalog/pawpular-crypt-clickers/3.webp"
+          },
+          {
+            "label": "Caps Tombstone",
+            "src": "/images/click-catalog/pawpular-crypt-clickers/4.webp"
+          },
+          {
+            "label": "Caps Coffins Raised",
+            "src": "/images/click-catalog/pawpular-crypt-clickers/5.webp"
+          }
+        ]
+      },
+      {
+        "name": "Pawpular Festivus Maximus",
+        "slug": "pawpular-festivus-maximus",
+        "images": [
+          {
+            "label": "Cap Bow",
+            "src": "/images/click-catalog/pawpular-festivus-maximus/1.webp"
+          },
+          {
+            "label": "Base Bow",
+            "src": "/images/click-catalog/pawpular-festivus-maximus/2.webp"
+          },
+          {
+            "label": "Cap Bell",
+            "src": "/images/click-catalog/pawpular-festivus-maximus/3.webp"
+          },
+          {
+            "label": "Base Bell",
+            "src": "/images/click-catalog/pawpular-festivus-maximus/4.webp"
+          },
+          {
+            "label": "Cap Light",
+            "src": "/images/click-catalog/pawpular-festivus-maximus/5.webp"
+          },
+          {
+            "label": "Base Light",
+            "src": "/images/click-catalog/pawpular-festivus-maximus/6.webp"
+          },
+          {
+            "label": "Cap Ornaments",
+            "src": "/images/click-catalog/pawpular-festivus-maximus/7.webp"
+          },
+          {
+            "label": "Base Ornaments",
+            "src": "/images/click-catalog/pawpular-festivus-maximus/8.webp"
+          }
+        ]
+      },
+      {
+        "name": "Pawpular Fresh Starts Multi Pack",
+        "slug": "pawpular-fresh-starts-multi-pack",
+        "images": [
+          {
+            "label": "Bases And Caps Multi Clicker",
+            "src": "/images/click-catalog/pawpular-fresh-starts-multi-pack/1.webp"
+          },
+          {
+            "label": "Bases And Caps Single Clicker",
+            "src": "/images/click-catalog/pawpular-fresh-starts-multi-pack/2.webp"
+          }
+        ]
+      },
+      {
+        "name": "Pawpular Ghostly Clickers",
+        "slug": "pawpular-ghostly-clickers",
+        "images": [
+          {
+            "label": "Caps Ghosties",
+            "src": "/images/click-catalog/pawpular-ghostly-clickers/1.webp"
+          },
+          {
+            "label": "Bases Ghosties",
+            "src": "/images/click-catalog/pawpular-ghostly-clickers/2.webp"
+          }
+        ]
+      },
+      {
+        "name": "Pawpular Ginger Snaps",
+        "slug": "pawpular-ginger-snaps",
+        "images": [
+          {
+            "label": "Cap Gingerbread",
+            "src": "/images/click-catalog/pawpular-ginger-snaps/1.webp"
+          },
+          {
+            "label": "Base Gingerbread",
+            "src": "/images/click-catalog/pawpular-ginger-snaps/2.webp"
+          },
+          {
+            "label": "Cap Gingerbread Raised",
+            "src": "/images/click-catalog/pawpular-ginger-snaps/3.webp"
+          },
+          {
+            "label": "Cap Gingerbread W Dress",
+            "src": "/images/click-catalog/pawpular-ginger-snaps/4.webp"
+          },
+          {
+            "label": "Base Gingerbread W Dress",
+            "src": "/images/click-catalog/pawpular-ginger-snaps/5.webp"
+          },
+          {
+            "label": "Cap Gingerbread W Dress Raised",
+            "src": "/images/click-catalog/pawpular-ginger-snaps/6.webp"
+          }
+        ]
+      },
+      {
+        "name": "Pawpular Haunted Holidays",
+        "slug": "pawpular-haunted-holidays",
+        "images": [
+          {
+            "label": "Base Ghost Hat",
+            "src": "/images/click-catalog/pawpular-haunted-holidays/1.webp"
+          },
+          {
+            "label": "Base Skull Hat",
+            "src": "/images/click-catalog/pawpular-haunted-holidays/2.webp"
+          },
+          {
+            "label": "Base Pumpkin Hat",
+            "src": "/images/click-catalog/pawpular-haunted-holidays/3.webp"
+          },
+          {
+            "label": "Cap Ghost Pumpkin Skull",
+            "src": "/images/click-catalog/pawpular-haunted-holidays/4.webp"
+          }
+        ]
+      },
+      {
+        "name": "Pawpular Mallow Drama",
+        "slug": "pawpular-mallow-drama",
+        "images": [
+          {
+            "label": "Caps Smores",
+            "src": "/images/click-catalog/pawpular-mallow-drama/1.webp"
+          },
+          {
+            "label": "Bases Smores",
+            "src": "/images/click-catalog/pawpular-mallow-drama/2.webp"
+          },
+          {
+            "label": "Caps Marshmallows",
+            "src": "/images/click-catalog/pawpular-mallow-drama/3.webp"
+          },
+          {
+            "label": "Bases Marshmallow Sticks Painted",
+            "src": "/images/click-catalog/pawpular-mallow-drama/4.webp"
+          },
+          {
+            "label": "Bases Marshmallow Sticks Single Color",
+            "src": "/images/click-catalog/pawpular-mallow-drama/5.webp"
+          }
+        ]
+      },
+      {
+        "name": "Pawpular Midnight Mayhem",
+        "slug": "pawpular-midnight-mayhem",
+        "images": [
+          {
+            "label": "Caps Bats",
+            "src": "/images/click-catalog/pawpular-midnight-mayhem/1.webp"
+          },
+          {
+            "label": "Bases Bats",
+            "src": "/images/click-catalog/pawpular-midnight-mayhem/2.webp"
+          },
+          {
+            "label": "Caps Spider Web",
+            "src": "/images/click-catalog/pawpular-midnight-mayhem/3.webp"
+          },
+          {
+            "label": "Bases Spider Web",
+            "src": "/images/click-catalog/pawpular-midnight-mayhem/4.webp"
+          }
+        ]
+      },
+      {
+        "name": "Pawpular Oh My",
+        "slug": "pawpular-oh-my",
+        "images": [
+          {
+            "label": "Bear Cap Bear",
+            "src": "/images/click-catalog/pawpular-oh-my/1.webp"
+          },
+          {
+            "label": "Lion Cap Lion",
+            "src": "/images/click-catalog/pawpular-oh-my/2.webp"
+          },
+          {
+            "label": "Tiger Cap Tiger",
+            "src": "/images/click-catalog/pawpular-oh-my/3.webp"
+          },
+          {
+            "label": "Bear Cap Bear Ew",
+            "src": "/images/click-catalog/pawpular-oh-my/4.webp"
+          },
+          {
+            "label": "Lion Cap Lion Ew",
+            "src": "/images/click-catalog/pawpular-oh-my/5.webp"
+          },
+          {
+            "label": "Tiger Cap Tiger Ew",
+            "src": "/images/click-catalog/pawpular-oh-my/6.webp"
+          },
+          {
+            "label": "bear base - no keychain",
+            "src": "/images/click-catalog/pawpular-oh-my/7.webp"
+          },
+          {
+            "label": "lion base - no keychain",
+            "src": "/images/click-catalog/pawpular-oh-my/8.webp"
+          },
+          {
+            "label": "bear base - 7mm keychain",
+            "src": "/images/click-catalog/pawpular-oh-my/9.webp"
+          },
+          {
+            "label": "lion base - 7mm keychain",
+            "src": "/images/click-catalog/pawpular-oh-my/10.webp"
+          },
+          {
+            "label": "Tiger base - no keychain",
+            "src": "/images/click-catalog/pawpular-oh-my/11.webp"
+          },
+          {
+            "label": "Tiger base - 7mm keychain",
+            "src": "/images/click-catalog/pawpular-oh-my/12.webp"
+          },
+          {
+            "label": "bear base - 3.5mmDia keychain",
+            "src": "/images/click-catalog/pawpular-oh-my/13.webp"
+          },
+          {
+            "label": "lion base - 3.5mmDia keychain",
+            "src": "/images/click-catalog/pawpular-oh-my/14.webp"
+          },
+          {
+            "label": "Tiger base - 3.5mmDia keychain",
+            "src": "/images/click-catalog/pawpular-oh-my/15.webp"
+          }
+        ]
+      },
+      {
+        "name": "Pawpular Pumpkin Patch",
+        "slug": "pawpular-pumpkin-patch",
+        "images": [
+          {
+            "label": "Cap Pumpkin Patch",
+            "src": "/images/click-catalog/pawpular-pumpkin-patch/1.webp"
+          },
+          {
+            "label": "Base Pumpkin Patch",
+            "src": "/images/click-catalog/pawpular-pumpkin-patch/2.webp"
+          },
+          {
+            "label": "Base Pumpkin Patch Standard",
+            "src": "/images/click-catalog/pawpular-pumpkin-patch/3.webp"
+          },
+          {
+            "label": "Cap Pumpkin Patch Extrawhite",
+            "src": "/images/click-catalog/pawpular-pumpkin-patch/4.webp"
+          }
+        ]
+      },
+      {
+        "name": "Pawpular Script Chain",
+        "slug": "pawpular-script-chain",
+        "images": [
+          {
+            "label": "Letters Flat",
+            "src": "/images/click-catalog/pawpular-script-chain/1.webp"
+          },
+          {
+            "label": "Numbers Flat",
+            "src": "/images/click-catalog/pawpular-script-chain/2.webp"
+          },
+          {
+            "label": "Symbols Flat",
+            "src": "/images/click-catalog/pawpular-script-chain/3.webp"
+          },
+          {
+            "label": "Letters Raised",
+            "src": "/images/click-catalog/pawpular-script-chain/4.webp"
+          },
+          {
+            "label": "Numbers Raised",
+            "src": "/images/click-catalog/pawpular-script-chain/5.webp"
+          },
+          {
+            "label": "Symbols Raised",
+            "src": "/images/click-catalog/pawpular-script-chain/6.webp"
+          },
+          {
+            "label": "base - 1",
+            "src": "/images/click-catalog/pawpular-script-chain/7.webp"
+          },
+          {
+            "label": "base - 2",
+            "src": "/images/click-catalog/pawpular-script-chain/8.webp"
+          },
+          {
+            "label": "cap - blank",
+            "src": "/images/click-catalog/pawpular-script-chain/9.webp"
+          },
+          {
+            "label": "base - 3curved",
+            "src": "/images/click-catalog/pawpular-script-chain/10.webp"
+          },
+          {
+            "label": "base - 4curved",
+            "src": "/images/click-catalog/pawpular-script-chain/11.webp"
+          },
+          {
+            "label": "base - 5curved",
+            "src": "/images/click-catalog/pawpular-script-chain/12.webp"
+          },
+          {
+            "label": "base - 6curved",
+            "src": "/images/click-catalog/pawpular-script-chain/13.webp"
+          },
+          {
+            "label": "base - 7curved",
+            "src": "/images/click-catalog/pawpular-script-chain/14.webp"
+          },
+          {
+            "label": "base - 8curved",
+            "src": "/images/click-catalog/pawpular-script-chain/15.webp"
+          },
+          {
+            "label": "base - 9curved",
+            "src": "/images/click-catalog/pawpular-script-chain/16.webp"
+          },
+          {
+            "label": "base - 10curved",
+            "src": "/images/click-catalog/pawpular-script-chain/17.webp"
+          },
+          {
+            "label": "base - 11curved",
+            "src": "/images/click-catalog/pawpular-script-chain/18.webp"
+          },
+          {
+            "label": "base - 12curved",
+            "src": "/images/click-catalog/pawpular-script-chain/19.webp"
+          },
+          {
+            "label": "base - 13curved",
+            "src": "/images/click-catalog/pawpular-script-chain/20.webp"
+          },
+          {
+            "label": "base - 14curved",
+            "src": "/images/click-catalog/pawpular-script-chain/21.webp"
+          },
+          {
+            "label": "base - 15curved",
+            "src": "/images/click-catalog/pawpular-script-chain/22.webp"
+          },
+          {
+            "label": "base - 16curved",
+            "src": "/images/click-catalog/pawpular-script-chain/23.webp"
+          },
+          {
+            "label": "base - 3straight",
+            "src": "/images/click-catalog/pawpular-script-chain/24.webp"
+          },
+          {
+            "label": "base - 4straight",
+            "src": "/images/click-catalog/pawpular-script-chain/25.webp"
+          },
+          {
+            "label": "base - 5straight",
+            "src": "/images/click-catalog/pawpular-script-chain/26.webp"
+          },
+          {
+            "label": "base - 6straight",
+            "src": "/images/click-catalog/pawpular-script-chain/27.webp"
+          },
+          {
+            "label": "base - 7straight",
+            "src": "/images/click-catalog/pawpular-script-chain/28.webp"
+          },
+          {
+            "label": "base - 8straight",
+            "src": "/images/click-catalog/pawpular-script-chain/29.webp"
+          },
+          {
+            "label": "base - 9straight",
+            "src": "/images/click-catalog/pawpular-script-chain/30.webp"
+          },
+          {
+            "label": "base - 10straight",
+            "src": "/images/click-catalog/pawpular-script-chain/31.webp"
+          },
+          {
+            "label": "base - 11straight",
+            "src": "/images/click-catalog/pawpular-script-chain/32.webp"
+          },
+          {
+            "label": "base - 12straight",
+            "src": "/images/click-catalog/pawpular-script-chain/33.webp"
+          },
+          {
+            "label": "base - 13straight",
+            "src": "/images/click-catalog/pawpular-script-chain/34.webp"
+          },
+          {
+            "label": "base - 14straight",
+            "src": "/images/click-catalog/pawpular-script-chain/35.webp"
+          },
+          {
+            "label": "base - 15straight",
+            "src": "/images/click-catalog/pawpular-script-chain/36.webp"
+          },
+          {
+            "label": "base - 16straight",
+            "src": "/images/click-catalog/pawpular-script-chain/37.webp"
+          }
+        ]
+      },
+      {
+        "name": "Pawpular Sky Buddies",
+        "slug": "pawpular-sky-buddies",
+        "images": [
+          {
+            "label": "Cap Sun",
+            "src": "/images/click-catalog/pawpular-sky-buddies/1.webp"
+          },
+          {
+            "label": "Cap Moon",
+            "src": "/images/click-catalog/pawpular-sky-buddies/2.webp"
+          },
+          {
+            "label": "Cap Star",
+            "src": "/images/click-catalog/pawpular-sky-buddies/3.webp"
+          },
+          {
+            "label": "Base X Sun",
+            "src": "/images/click-catalog/pawpular-sky-buddies/4.webp"
+          },
+          {
+            "label": "Base X Moon",
+            "src": "/images/click-catalog/pawpular-sky-buddies/5.webp"
+          },
+          {
+            "label": "Base X Star",
+            "src": "/images/click-catalog/pawpular-sky-buddies/6.webp"
+          },
+          {
+            "label": "Base X Cloud",
+            "src": "/images/click-catalog/pawpular-sky-buddies/7.webp"
+          },
+          {
+            "label": "Cap Cuddly Clouds",
+            "src": "/images/click-catalog/pawpular-sky-buddies/8.webp"
+          }
+        ]
+      },
+      {
+        "name": "Sea Turtle",
+        "slug": "sea-turtle",
+        "images": [
+          {
+            "label": "Sea Turtle Display Trays",
+            "src": "/images/click-catalog/sea-turtle/1.webp"
+          },
+          {
+            "label": "Caps - Sea Turtle",
+            "src": "/images/click-catalog/sea-turtle/2.webp"
+          },
+          {
+            "label": "Base Sea Turtle No Keyring",
+            "src": "/images/click-catalog/sea-turtle/3.webp"
+          },
+          {
+            "label": "Base Sea Turtle Xl Keyring",
+            "src": "/images/click-catalog/sea-turtle/4.webp"
+          }
+        ]
+      },
+      {
+        "name": "Sky Duos Mega Pack",
+        "slug": "sky-duos-mega-pack",
+        "images": [
+          {
+            "label": "Cap Star",
+            "src": "/images/click-catalog/sky-duos-mega-pack/1.webp"
+          },
+          {
+            "label": "Cap Partial Sun",
+            "src": "/images/click-catalog/sky-duos-mega-pack/2.webp"
+          },
+          {
+            "label": "Cap Partial Moon",
+            "src": "/images/click-catalog/sky-duos-mega-pack/3.webp"
+          },
+          {
+            "label": "Cap Cuddly Clouds",
+            "src": "/images/click-catalog/sky-duos-mega-pack/4.webp"
+          },
+          {
+            "label": "Base X Partly Moony",
+            "src": "/images/click-catalog/sky-duos-mega-pack/5.webp"
+          },
+          {
+            "label": "Base X Partly Sunny",
+            "src": "/images/click-catalog/sky-duos-mega-pack/6.webp"
+          },
+          {
+            "label": "Base X Shooting Star",
+            "src": "/images/click-catalog/sky-duos-mega-pack/7.webp"
+          },
+          {
+            "label": "Base X Rainbow Clouds",
+            "src": "/images/click-catalog/sky-duos-mega-pack/8.webp"
+          },
+          {
+            "label": "Base X Rainbow Lightning Clouds",
+            "src": "/images/click-catalog/sky-duos-mega-pack/9.webp"
+          },
+          {
+            "label": "Cap Rainbow Arches And Shooting Star Tail",
+            "src": "/images/click-catalog/sky-duos-mega-pack/10.webp"
+          }
+        ]
+      },
+      {
+        "name": "Smores Melty Cat Fidget Clicker",
+        "slug": "smores-melty-cat-fidget-clicker",
+        "images": [
+          {
+            "label": "Smores Melty Cat Fidget Clicker",
+            "src": "/images/click-catalog/smores-melty-cat-fidget-clicker/1.webp"
+          },
+          {
+            "label": "Cat Clicker",
+            "src": "/images/click-catalog/smores-melty-cat-fidget-clicker/2.webp"
+          },
+          {
+            "label": "Graham Cracker",
+            "src": "/images/click-catalog/smores-melty-cat-fidget-clicker/3.webp"
+          },
+          {
+            "label": "Smores Base",
+            "src": "/images/click-catalog/smores-melty-cat-fidget-clicker/4.webp"
+          }
+        ]
+      },
+      {
+        "name": "Takeaway Cat Clicker",
+        "slug": "takeaway-cat-clicker",
+        "images": [
+          {
+            "label": "Takeaway Cat Clicker",
+            "src": "/images/click-catalog/takeaway-cat-clicker/1.webp"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Characters and Pop Culture",
+    "slug": "characters-and-pop-culture",
+    "cover": "/images/click-catalog/squirtle-keyboard-clicker/1.webp",
+    "models": [
+      {
+        "name": "Air Little Wows Character Clicker",
+        "slug": "air-little-wows-character-clicker",
+        "images": [
+          {
+            "label": "obj 1 head",
+            "src": "/images/click-catalog/air-little-wows-character-clicker/1.webp"
+          },
+          {
+            "label": "obj 3 eyes",
+            "src": "/images/click-catalog/air-little-wows-character-clicker/2.webp"
+          },
+          {
+            "label": "obj 4 body",
+            "src": "/images/click-catalog/air-little-wows-character-clicker/3.webp"
+          },
+          {
+            "label": "obj 7 stop",
+            "src": "/images/click-catalog/air-little-wows-character-clicker/4.webp"
+          },
+          {
+            "label": "obj 2 mouth",
+            "src": "/images/click-catalog/air-little-wows-character-clicker/5.webp"
+          },
+          {
+            "label": "obj 5 cover",
+            "src": "/images/click-catalog/air-little-wows-character-clicker/6.webp"
+          },
+          {
+            "label": "obj 6 spring",
+            "src": "/images/click-catalog/air-little-wows-character-clicker/7.webp"
+          }
+        ]
+      },
+      {
+        "name": "Alien and Cat UFO Keychains",
+        "slug": "alien-and-cat-ufo-keychains",
+        "images": [
+          {
+            "label": "Alien and Cat UFO Keychains",
+            "src": "/images/click-catalog/alien-and-cat-ufo-keychains/1.webp"
+          },
+          {
+            "label": "UFOCatKeychain",
+            "src": "/images/click-catalog/alien-and-cat-ufo-keychains/2.webp"
+          },
+          {
+            "label": "UFOAlienKeychain",
+            "src": "/images/click-catalog/alien-and-cat-ufo-keychains/3.webp"
+          },
+          {
+            "label": "BlushAlienKeychain",
+            "src": "/images/click-catalog/alien-and-cat-ufo-keychains/4.webp"
+          }
+        ]
+      },
+      {
+        "name": "Bulbasaur Keyboard Clicker",
+        "slug": "bulbasaur-keyboard-clicker",
+        "images": [
+          {
+            "label": "bulbasaur keyboard flowalistik regular",
+            "src": "/images/click-catalog/bulbasaur-keyboard-clicker/1.webp"
+          },
+          {
+            "label": "bulbasaur keyboard flowalistik hidden body",
+            "src": "/images/click-catalog/bulbasaur-keyboard-clicker/2.webp"
+          },
+          {
+            "label": "keycap lowpoly flowalistik",
+            "src": "/images/click-catalog/bulbasaur-keyboard-clicker/3.webp"
+          },
+          {
+            "label": "keycap lowpoly flowalistik box",
+            "src": "/images/click-catalog/bulbasaur-keyboard-clicker/4.webp"
+          },
+          {
+            "label": "bulbasaur keyboard flowalistik hidden keycap",
+            "src": "/images/click-catalog/bulbasaur-keyboard-clicker/5.webp"
+          }
+        ]
+      },
+      {
+        "name": "Charmander Keyboard Clicker",
+        "slug": "charmander-keyboard-clicker",
+        "images": [
+          {
+            "label": "charmander keyboard flowalistik regular",
+            "src": "/images/click-catalog/charmander-keyboard-clicker/1.webp"
+          },
+          {
+            "label": "charmander keyboard flowalistik hidden body",
+            "src": "/images/click-catalog/charmander-keyboard-clicker/2.webp"
+          },
+          {
+            "label": "keycap lowpoly flowalistik",
+            "src": "/images/click-catalog/charmander-keyboard-clicker/3.webp"
+          },
+          {
+            "label": "keycap lowpoly flowalistik box",
+            "src": "/images/click-catalog/charmander-keyboard-clicker/4.webp"
+          },
+          {
+            "label": "charmander keyboard flowalistik hidden keycap",
+            "src": "/images/click-catalog/charmander-keyboard-clicker/5.webp"
+          }
+        ]
+      },
+      {
+        "name": "Death Star Clicker",
+        "slug": "death-star-clicker",
+        "images": [
+          {
+            "label": "Death star clicker",
+            "src": "/images/click-catalog/death-star-clicker/1.webp"
+          },
+          {
+            "label": "Death Star Clicker Bambu Edition",
+            "src": "/images/click-catalog/death-star-clicker/2.webp"
+          },
+          {
+            "label": "Death star kawaii face 1",
+            "src": "/images/click-catalog/death-star-clicker/3.webp"
+          },
+          {
+            "label": "Death star kawaii face 2",
+            "src": "/images/click-catalog/death-star-clicker/4.webp"
+          },
+          {
+            "label": "Death star clicker CREALITY",
+            "src": "/images/click-catalog/death-star-clicker/5.webp"
+          },
+          {
+            "label": "Death Star Clicker Anycubic Edition",
+            "src": "/images/click-catalog/death-star-clicker/6.webp"
+          },
+          {
+            "label": "Base H",
+            "src": "/images/click-catalog/death-star-clicker/7.webp"
+          },
+          {
+            "label": "Base L",
+            "src": "/images/click-catalog/death-star-clicker/8.webp"
+          }
+        ]
+      },
+      {
+        "name": "Diglett Fidget Clicker",
+        "slug": "diglett-fidget-clicker",
+        "images": [
+          {
+            "label": "Diglett Fidget Clicker",
+            "src": "/images/click-catalog/diglett-fidget-clicker/1.webp"
+          },
+          {
+            "label": "body",
+            "src": "/images/click-catalog/diglett-fidget-clicker/2.webp"
+          },
+          {
+            "label": "diglet",
+            "src": "/images/click-catalog/diglett-fidget-clicker/3.webp"
+          },
+          {
+            "label": "nose pink",
+            "src": "/images/click-catalog/diglett-fidget-clicker/4.webp"
+          },
+          {
+            "label": "eyes black",
+            "src": "/images/click-catalog/diglett-fidget-clicker/5.webp"
+          },
+          {
+            "label": "eyes white",
+            "src": "/images/click-catalog/diglett-fidget-clicker/6.webp"
+          },
+          {
+            "label": "base",
+            "src": "/images/click-catalog/diglett-fidget-clicker/7.webp"
+          }
+        ]
+      },
+      {
+        "name": "Diglett Pokemon Clicker Assembly",
+        "slug": "diglett-pokemon-clicker-assembly",
+        "images": [
+          {
+            "label": "Diglett Pokemon Clicker Assembly",
+            "src": "/images/click-catalog/diglett-pokemon-clicker-assembly/1.webp"
+          },
+          {
+            "label": "obj 1 nose",
+            "src": "/images/click-catalog/diglett-pokemon-clicker-assembly/2.webp"
+          },
+          {
+            "label": "obj 4 head",
+            "src": "/images/click-catalog/diglett-pokemon-clicker-assembly/3.webp"
+          },
+          {
+            "label": "obj 2 Assembly",
+            "src": "/images/click-catalog/diglett-pokemon-clicker-assembly/4.webp"
+          }
+        ]
+      },
+      {
+        "name": "FlexiGojiCollab Halloween Monsters Frankenstein Werewolf Charlotte",
+        "slug": "flexigojicollab-halloween-monsters-frankenstein-werewolf-charlotte",
+        "images": [
+          {
+            "label": "Mummy",
+            "src": "/images/click-catalog/flexigojicollab-halloween-monsters-frankenstein-werewolf-charlotte/1.webp"
+          },
+          {
+            "label": "Dracula",
+            "src": "/images/click-catalog/flexigojicollab-halloween-monsters-frankenstein-werewolf-charlotte/2.webp"
+          },
+          {
+            "label": "Werewolf",
+            "src": "/images/click-catalog/flexigojicollab-halloween-monsters-frankenstein-werewolf-charlotte/3.webp"
+          },
+          {
+            "label": "Charlotte",
+            "src": "/images/click-catalog/flexigojicollab-halloween-monsters-frankenstein-werewolf-charlotte/4.webp"
+          },
+          {
+            "label": "Bride of Frankenstein",
+            "src": "/images/click-catalog/flexigojicollab-halloween-monsters-frankenstein-werewolf-charlotte/5.webp"
+          },
+          {
+            "label": "Monster of Frankenstein",
+            "src": "/images/click-catalog/flexigojicollab-halloween-monsters-frankenstein-werewolf-charlotte/6.webp"
+          },
+          {
+            "label": "Creature from the Black Lagoon",
+            "src": "/images/click-catalog/flexigojicollab-halloween-monsters-frankenstein-werewolf-charlotte/7.webp"
+          }
+        ]
+      },
+      {
+        "name": "Gengar Pokemon Clicker",
+        "slug": "gengar-pokemon-clicker",
+        "images": [
+          {
+            "label": "ballV3",
+            "src": "/images/click-catalog/gengar-pokemon-clicker/1.webp"
+          },
+          {
+            "label": "GengarNoHands",
+            "src": "/images/click-catalog/gengar-pokemon-clicker/2.webp"
+          },
+          {
+            "label": "Gengar Clicker",
+            "src": "/images/click-catalog/gengar-pokemon-clicker/3.webp"
+          },
+          {
+            "label": "Pokeball Base",
+            "src": "/images/click-catalog/gengar-pokemon-clicker/4.webp"
+          }
+        ]
+      },
+      {
+        "name": "Grogu Hover Pram Clicker",
+        "slug": "grogu-hover-pram-clicker",
+        "images": [
+          {
+            "label": "obj 2 Grogu cuttest.obj",
+            "src": "/images/click-catalog/grogu-hover-pram-clicker/1.webp"
+          },
+          {
+            "label": "obj 1 Grogu hover V2.obj",
+            "src": "/images/click-catalog/grogu-hover-pram-clicker/2.webp"
+          }
+        ]
+      },
+      {
+        "name": "Harry Potter Pack Harry Hedwig Hermione Ron",
+        "slug": "harry-potter-pack-harry-hedwig-hermione-ron",
+        "images": [
+          {
+            "label": "Ron",
+            "src": "/images/click-catalog/harry-potter-pack-harry-hedwig-hermione-ron/1.webp"
+          },
+          {
+            "label": "Hedwig",
+            "src": "/images/click-catalog/harry-potter-pack-harry-hedwig-hermione-ron/2.webp"
+          },
+          {
+            "label": "Hermione",
+            "src": "/images/click-catalog/harry-potter-pack-harry-hedwig-hermione-ron/3.webp"
+          },
+          {
+            "label": "Harry Potter",
+            "src": "/images/click-catalog/harry-potter-pack-harry-hedwig-hermione-ron/4.webp"
+          }
+        ]
+      },
+      {
+        "name": "Horror Clickers Collection",
+        "slug": "horror-clickers-collection",
+        "images": [
+          {
+            "label": "Push Button",
+            "src": "/images/click-catalog/horror-clickers-collection/1.webp"
+          },
+          {
+            "label": "push-button",
+            "src": "/images/click-catalog/horror-clickers-collection/2.webp"
+          },
+          {
+            "label": "Push Botton Jason",
+            "src": "/images/click-catalog/horror-clickers-collection/3.webp"
+          },
+          {
+            "label": "Ghost Face Push Botton",
+            "src": "/images/click-catalog/horror-clickers-collection/4.webp"
+          },
+          {
+            "label": "Jason Figure Base",
+            "src": "/images/click-catalog/horror-clickers-collection/5.webp"
+          },
+          {
+            "label": "Chucky Figure Base",
+            "src": "/images/click-catalog/horror-clickers-collection/6.webp"
+          },
+          {
+            "label": "Jason Keychain Base",
+            "src": "/images/click-catalog/horror-clickers-collection/7.webp"
+          },
+          {
+            "label": "Chucky Keychain Base",
+            "src": "/images/click-catalog/horror-clickers-collection/8.webp"
+          },
+          {
+            "label": "ghost face figure base",
+            "src": "/images/click-catalog/horror-clickers-collection/9.webp"
+          },
+          {
+            "label": "Ghost Face Keychain Base",
+            "src": "/images/click-catalog/horror-clickers-collection/10.webp"
+          }
+        ]
+      },
+      {
+        "name": "Luigi Clicker",
+        "slug": "luigi-clicker",
+        "images": [
+          {
+            "label": "Luigi Clicker",
+            "src": "/images/click-catalog/luigi-clicker/1.webp"
+          },
+          {
+            "label": "Pipe",
+            "src": "/images/click-catalog/luigi-clicker/2.webp"
+          },
+          {
+            "label": "Luigi",
+            "src": "/images/click-catalog/luigi-clicker/3.webp"
+          },
+          {
+            "label": "LuigiKey",
+            "src": "/images/click-catalog/luigi-clicker/4.webp"
+          },
+          {
+            "label": "LuigiSmile",
+            "src": "/images/click-catalog/luigi-clicker/5.webp"
+          },
+          {
+            "label": "LuigiSmileKey",
+            "src": "/images/click-catalog/luigi-clicker/6.webp"
+          }
+        ]
+      },
+      {
+        "name": "Mario Pipe Clicker",
+        "slug": "mario-pipe-clicker",
+        "images": [
+          {
+            "label": "Mario Pipe Clicker",
+            "src": "/images/click-catalog/mario-pipe-clicker/1.webp"
+          },
+          {
+            "label": "PipeClicker",
+            "src": "/images/click-catalog/mario-pipe-clicker/2.webp"
+          },
+          {
+            "label": "MarioClicker",
+            "src": "/images/click-catalog/mario-pipe-clicker/3.webp"
+          }
+        ]
+      },
+      {
+        "name": "Mount Rushmore Presidents Clicker Pack",
+        "slug": "mount-rushmore-presidents-clicker-pack",
+        "images": [
+          {
+            "label": "Mount Rushmore Presidents Clicker Pack",
+            "src": "/images/click-catalog/mount-rushmore-presidents-clicker-pack/1.webp"
+          }
+        ]
+      },
+      {
+        "name": "Pikachu Boxedables Fan Art",
+        "slug": "pikachu-boxedables-fan-art",
+        "images": [
+          {
+            "label": "Pikachu Boxedables Fan Art",
+            "src": "/images/click-catalog/pikachu-boxedables-fan-art/1.webp"
+          },
+          {
+            "label": "#23 Pikachu - Boxedables",
+            "src": "/images/click-catalog/pikachu-boxedables-fan-art/2.webp"
+          },
+          {
+            "label": "#23 Pikachu - Boxedables (Keychain Version)",
+            "src": "/images/click-catalog/pikachu-boxedables-fan-art/3.webp"
+          }
+        ]
+      },
+      {
+        "name": "Pikachu Fidget Clicker",
+        "slug": "pikachu-fidget-clicker",
+        "images": [
+          {
+            "label": "Ball",
+            "src": "/images/click-catalog/pikachu-fidget-clicker/1.webp"
+          },
+          {
+            "label": "Pika",
+            "src": "/images/click-catalog/pikachu-fidget-clicker/2.webp"
+          },
+          {
+            "label": "ballV3",
+            "src": "/images/click-catalog/pikachu-fidget-clicker/3.webp"
+          },
+          {
+            "label": "Pikachu Clicker",
+            "src": "/images/click-catalog/pikachu-fidget-clicker/4.webp"
+          },
+          {
+            "label": "Pokeball Base",
+            "src": "/images/click-catalog/pikachu-fidget-clicker/5.webp"
+          }
+        ]
+      },
+      {
+        "name": "Plankton Toaster Keyboard Clicker",
+        "slug": "plankton-toaster-keyboard-clicker",
+        "images": [
+          {
+            "label": "Plankton Toaster Keyboard Clicker",
+            "src": "/images/click-catalog/plankton-toaster-keyboard-clicker/1.webp"
+          },
+          {
+            "label": "Plankton's top",
+            "src": "/images/click-catalog/plankton-toaster-keyboard-clicker/2.webp"
+          },
+          {
+            "label": "Plankton clicker",
+            "src": "/images/click-catalog/plankton-toaster-keyboard-clicker/3.webp"
+          },
+          {
+            "label": "Plankton's cover",
+            "src": "/images/click-catalog/plankton-toaster-keyboard-clicker/4.webp"
+          },
+          {
+            "label": "Plankton's toast",
+            "src": "/images/click-catalog/plankton-toaster-keyboard-clicker/5.webp"
+          },
+          {
+            "label": "Plankton's cover keychain",
+            "src": "/images/click-catalog/plankton-toaster-keyboard-clicker/6.webp"
+          },
+          {
+            "label": "Plankton's top for perfect switch",
+            "src": "/images/click-catalog/plankton-toaster-keyboard-clicker/7.webp"
+          },
+          {
+            "label": "Plankton's bottom for perfect switch",
+            "src": "/images/click-catalog/plankton-toaster-keyboard-clicker/8.webp"
+          }
+        ]
+      },
+      {
+        "name": "Pokemon Ball Clicker Fidget Pack",
+        "slug": "pokemon-ball-clicker-fidget-pack",
+        "images": [
+          {
+            "label": "PokeBall Clicker AMS",
+            "src": "/images/click-catalog/pokemon-ball-clicker-fidget-pack/1.webp"
+          },
+          {
+            "label": "Pokeball Clicker Poke",
+            "src": "/images/click-catalog/pokemon-ball-clicker-fidget-pack/2.webp"
+          },
+          {
+            "label": "Pokeball Clicker Ring",
+            "src": "/images/click-catalog/pokemon-ball-clicker-fidget-pack/3.webp"
+          },
+          {
+            "label": "Pokeball Clicker Great",
+            "src": "/images/click-catalog/pokemon-ball-clicker-fidget-pack/4.webp"
+          },
+          {
+            "label": "Pokeball Clicker Ultra",
+            "src": "/images/click-catalog/pokemon-ball-clicker-fidget-pack/5.webp"
+          },
+          {
+            "label": "Pokeball Clicker Bottom",
+            "src": "/images/click-catalog/pokemon-ball-clicker-fidget-pack/6.webp"
+          },
+          {
+            "label": "Pokeball Clicker Button",
+            "src": "/images/click-catalog/pokemon-ball-clicker-fidget-pack/7.webp"
+          },
+          {
+            "label": "Pokeball Clicker Fidget",
+            "src": "/images/click-catalog/pokemon-ball-clicker-fidget-pack/8.webp"
+          },
+          {
+            "label": "Pokeball Clicker Master",
+            "src": "/images/click-catalog/pokemon-ball-clicker-fidget-pack/9.webp"
+          },
+          {
+            "label": "Pokeball Clicker Lock Pins",
+            "src": "/images/click-catalog/pokemon-ball-clicker-fidget-pack/10.webp"
+          },
+          {
+            "label": "Pokeball Clicker Pin Guide",
+            "src": "/images/click-catalog/pokemon-ball-clicker-fidget-pack/11.webp"
+          },
+          {
+            "label": "PokeBall Clicker Seperate Plates",
+            "src": "/images/click-catalog/pokemon-ball-clicker-fidget-pack/12.webp"
+          }
+        ]
+      },
+      {
+        "name": "Pokemon Starters Pack Bulbasaur Charmander Squirtle",
+        "slug": "pokemon-starters-pack-bulbasaur-charmander-squirtle",
+        "images": [
+          {
+            "label": "Squirtle",
+            "src": "/images/click-catalog/pokemon-starters-pack-bulbasaur-charmander-squirtle/1.webp"
+          },
+          {
+            "label": "Bulbasaur",
+            "src": "/images/click-catalog/pokemon-starters-pack-bulbasaur-charmander-squirtle/2.webp"
+          },
+          {
+            "label": "Charmander",
+            "src": "/images/click-catalog/pokemon-starters-pack-bulbasaur-charmander-squirtle/3.webp"
+          }
+        ]
+      },
+      {
+        "name": "Pooh Fidget Clicker",
+        "slug": "pooh-fidget-clicker",
+        "images": [
+          {
+            "label": "Pooh Fidget Clicker",
+            "src": "/images/click-catalog/pooh-fidget-clicker/1.webp"
+          },
+          {
+            "label": "HoneyPot",
+            "src": "/images/click-catalog/pooh-fidget-clicker/2.webp"
+          },
+          {
+            "label": "PoohBear",
+            "src": "/images/click-catalog/pooh-fidget-clicker/3.webp"
+          }
+        ]
+      },
+      {
+        "name": "Retro Console Clickers",
+        "slug": "retro-console-clickers",
+        "images": [
+          {
+            "label": "Retro Console Clickers",
+            "src": "/images/click-catalog/retro-console-clickers/1.webp"
+          },
+          {
+            "label": "RetroClicker N64 atualizado",
+            "src": "/images/click-catalog/retro-console-clickers/2.webp"
+          },
+          {
+            "label": "RetroClicker SNES atualizado",
+            "src": "/images/click-catalog/retro-console-clickers/3.webp"
+          },
+          {
+            "label": "RetroClicker GAMECUBE atualizado",
+            "src": "/images/click-catalog/retro-console-clickers/4.webp"
+          },
+          {
+            "label": "RetroClicker N64 seperate buttons atualizado",
+            "src": "/images/click-catalog/retro-console-clickers/5.webp"
+          }
+        ]
+      },
+      {
+        "name": "Rudolph Reindeer Clicker Bambu",
+        "slug": "rudolph-reindeer-clicker-bambu",
+        "images": [
+          {
+            "label": "Rudolph Parts Edition One",
+            "src": "/images/click-catalog/rudolph-reindeer-clicker-bambu/1.webp"
+          },
+          {
+            "label": "Rudolph Parts Edition Two",
+            "src": "/images/click-catalog/rudolph-reindeer-clicker-bambu/2.webp"
+          },
+          {
+            "label": "Rudolph Whole Edition One",
+            "src": "/images/click-catalog/rudolph-reindeer-clicker-bambu/3.webp"
+          },
+          {
+            "label": "Rudolph Whole Edition Two",
+            "src": "/images/click-catalog/rudolph-reindeer-clicker-bambu/4.webp"
+          }
+        ]
+      },
+      {
+        "name": "Snoopy Pumpkin Clicker",
+        "slug": "snoopy-pumpkin-clicker",
+        "images": [
+          {
+            "label": "Snoopy Pumpkin Clicker",
+            "src": "/images/click-catalog/snoopy-pumpkin-clicker/1.webp"
+          },
+          {
+            "label": "Head",
+            "src": "/images/click-catalog/snoopy-pumpkin-clicker/2.webp"
+          },
+          {
+            "label": "Pumpkin",
+            "src": "/images/click-catalog/snoopy-pumpkin-clicker/3.webp"
+          },
+          {
+            "label": "MiniHead",
+            "src": "/images/click-catalog/snoopy-pumpkin-clicker/4.webp"
+          },
+          {
+            "label": "MiniHeadKey",
+            "src": "/images/click-catalog/snoopy-pumpkin-clicker/5.webp"
+          },
+          {
+            "label": "MiniPumpkin",
+            "src": "/images/click-catalog/snoopy-pumpkin-clicker/6.webp"
+          },
+          {
+            "label": "SnoopyPumpkin",
+            "src": "/images/click-catalog/snoopy-pumpkin-clicker/7.webp"
+          },
+          {
+            "label": "SnoopyPumpkinKey",
+            "src": "/images/click-catalog/snoopy-pumpkin-clicker/8.webp"
+          }
+        ]
+      },
+      {
+        "name": "Squid Game Gonggi Catching Toy",
+        "slug": "squid-game-gonggi-catching-toy",
+        "images": [
+          {
+            "label": "Circle",
+            "src": "/images/click-catalog/squid-game-gonggi-catching-toy/1.webp"
+          },
+          {
+            "label": "Square",
+            "src": "/images/click-catalog/squid-game-gonggi-catching-toy/2.webp"
+          },
+          {
+            "label": "Triangle",
+            "src": "/images/click-catalog/squid-game-gonggi-catching-toy/3.webp"
+          },
+          {
+            "label": "Keychain Gonggi Squid Game Clicker",
+            "src": "/images/click-catalog/squid-game-gonggi-catching-toy/4.webp"
+          },
+          {
+            "label": "Full base",
+            "src": "/images/click-catalog/squid-game-gonggi-catching-toy/5.webp"
+          },
+          {
+            "label": "Keychain base",
+            "src": "/images/click-catalog/squid-game-gonggi-catching-toy/6.webp"
+          },
+          {
+            "label": "Base Gonggi Squid Game Clicker",
+            "src": "/images/click-catalog/squid-game-gonggi-catching-toy/7.webp"
+          }
+        ]
+      },
+      {
+        "name": "Squirtle Keyboard Clicker",
+        "slug": "squirtle-keyboard-clicker",
+        "images": [
+          {
+            "label": "squirtle keyboard flowalistik regular",
+            "src": "/images/click-catalog/squirtle-keyboard-clicker/1.webp"
+          },
+          {
+            "label": "squirtle keyboard flowalistik hidden body",
+            "src": "/images/click-catalog/squirtle-keyboard-clicker/2.webp"
+          },
+          {
+            "label": "keycap lowpoly flowalistik",
+            "src": "/images/click-catalog/squirtle-keyboard-clicker/3.webp"
+          },
+          {
+            "label": "keycap lowpoly flowalistik box",
+            "src": "/images/click-catalog/squirtle-keyboard-clicker/4.webp"
+          },
+          {
+            "label": "squirtle keyboard flowalistik hidden keycap",
+            "src": "/images/click-catalog/squirtle-keyboard-clicker/5.webp"
+          }
+        ]
+      },
+      {
+        "name": "Stitch Clicker",
+        "slug": "stitch-clicker",
+        "images": [
+          {
+            "label": "ShipClicker",
+            "src": "/images/click-catalog/stitch-clicker/1.webp"
+          },
+          {
+            "label": "Stitchclicker",
+            "src": "/images/click-catalog/stitch-clicker/2.webp"
+          },
+          {
+            "label": "ShipNONCLICKER",
+            "src": "/images/click-catalog/stitch-clicker/3.webp"
+          },
+          {
+            "label": "StitchNONCLICKER",
+            "src": "/images/click-catalog/stitch-clicker/4.webp"
+          },
+          {
+            "label": "StitchShipKeychain",
+            "src": "/images/click-catalog/stitch-clicker/5.webp"
+          }
+        ]
+      },
+      {
+        "name": "Super Mario Blooper Clicker",
+        "slug": "super-mario-blooper-clicker",
+        "images": [
+          {
+            "label": "Super Mario Blooper Clicker",
+            "src": "/images/click-catalog/super-mario-blooper-clicker/1.webp"
+          }
+        ]
+      },
+      {
+        "name": "Super Mario Mushroom Clicker",
+        "slug": "super-mario-mushroom-clicker",
+        "images": [
+          {
+            "label": "Super Mario Mushroom Clicker",
+            "src": "/images/click-catalog/super-mario-mushroom-clicker/1.webp"
+          }
+        ]
+      },
+      {
+        "name": "Super Mario Question Block Clicker",
+        "slug": "super-mario-question-block-clicker",
+        "images": [
+          {
+            "label": "Super Mario Question Block Clicker",
+            "src": "/images/click-catalog/super-mario-question-block-clicker/1.webp"
+          }
+        ]
+      },
+      {
+        "name": "Super Mario Yoshi Clicker",
+        "slug": "super-mario-yoshi-clicker",
+        "images": [
+          {
+            "label": "Super Mario Yoshi Clicker",
+            "src": "/images/click-catalog/super-mario-yoshi-clicker/1.webp"
+          }
+        ]
+      },
+      {
+        "name": "TMNT Head Clickers",
+        "slug": "tmnt-head-clickers",
+        "images": [
+          {
+            "label": "TMNT Head Clickers",
+            "src": "/images/click-catalog/tmnt-head-clickers/1.webp"
+          },
+          {
+            "label": "TopHead",
+            "src": "/images/click-catalog/tmnt-head-clickers/2.webp"
+          },
+          {
+            "label": "TmntHead",
+            "src": "/images/click-catalog/tmnt-head-clickers/3.webp"
+          },
+          {
+            "label": "TmntHeadKey",
+            "src": "/images/click-catalog/tmnt-head-clickers/4.webp"
+          }
+        ]
+      },
+      {
+        "name": "Tweety Clicker",
+        "slug": "tweety-clicker",
+        "images": [
+          {
+            "label": "Tweety Clicker",
+            "src": "/images/click-catalog/tweety-clicker/1.webp"
+          },
+          {
+            "label": "Tweety",
+            "src": "/images/click-catalog/tweety-clicker/2.webp"
+          },
+          {
+            "label": "cupcake",
+            "src": "/images/click-catalog/tweety-clicker/3.webp"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Fidget Toys and Novelty Gadgets",
+    "slug": "fidget-toys-and-novelty-gadgets",
+    "cover": "/images/click-catalog/love-emoji-clicker-fidget-pack/1.webp",
+    "models": [
+      {
+        "name": "Baby Mushroom Clicker",
+        "slug": "baby-mushroom-clicker",
+        "images": [
+          {
+            "label": "Baby Mushroom Clicker",
+            "src": "/images/click-catalog/baby-mushroom-clicker/1.webp"
+          }
+        ]
+      },
+      {
+        "name": "Bamboo Functional Plant Clicker and Organizer",
+        "slug": "bamboo-functional-plant-clicker-and-organizer",
+        "images": [
+          {
+            "label": "Bamboo Functional Plant Clicker and Organizer",
+            "src": "/images/click-catalog/bamboo-functional-plant-clicker-and-organizer/1.webp"
+          },
+          {
+            "label": "Pot Half",
+            "src": "/images/click-catalog/bamboo-functional-plant-clicker-and-organizer/2.webp"
+          },
+          {
+            "label": "Dirt Half",
+            "src": "/images/click-catalog/bamboo-functional-plant-clicker-and-organizer/3.webp"
+          },
+          {
+            "label": "Pen Shoot V2",
+            "src": "/images/click-catalog/bamboo-functional-plant-clicker-and-organizer/4.webp"
+          },
+          {
+            "label": "Leaf Bookmark",
+            "src": "/images/click-catalog/bamboo-functional-plant-clicker-and-organizer/5.webp"
+          },
+          {
+            "label": "Shoot Segment",
+            "src": "/images/click-catalog/bamboo-functional-plant-clicker-and-organizer/6.webp"
+          },
+          {
+            "label": "Highlighter Shoot V2",
+            "src": "/images/click-catalog/bamboo-functional-plant-clicker-and-organizer/7.webp"
+          },
+          {
+            "label": "Pen Cap",
+            "src": "/images/click-catalog/bamboo-functional-plant-clicker-and-organizer/8.webp"
+          },
+          {
+            "label": "Shoot Cap",
+            "src": "/images/click-catalog/bamboo-functional-plant-clicker-and-organizer/9.webp"
+          },
+          {
+            "label": "Highlighter Cap",
+            "src": "/images/click-catalog/bamboo-functional-plant-clicker-and-organizer/10.webp"
+          },
+          {
+            "label": "Shoot Cap with Offshoot",
+            "src": "/images/click-catalog/bamboo-functional-plant-clicker-and-organizer/11.webp"
+          }
+        ]
+      },
+      {
+        "name": "Clicker Nozzle Multi Size",
+        "slug": "clicker-nozzle-multi-size",
+        "images": [
+          {
+            "label": "Clicker Nozzle Bambu Edition",
+            "src": "/images/click-catalog/clicker-nozzle-multi-size/1.webp"
+          },
+          {
+            "label": "Screw",
+            "src": "/images/click-catalog/clicker-nozzle-multi-size/2.webp"
+          },
+          {
+            "label": "Filament H",
+            "src": "/images/click-catalog/clicker-nozzle-multi-size/3.webp"
+          },
+          {
+            "label": "Filament L",
+            "src": "/images/click-catalog/clicker-nozzle-multi-size/4.webp"
+          },
+          {
+            "label": "Nozzle 0.2 text",
+            "src": "/images/click-catalog/clicker-nozzle-multi-size/5.webp"
+          },
+          {
+            "label": "Nozzle 0.4 text",
+            "src": "/images/click-catalog/clicker-nozzle-multi-size/6.webp"
+          },
+          {
+            "label": "Nozzle 0.6 text",
+            "src": "/images/click-catalog/clicker-nozzle-multi-size/7.webp"
+          },
+          {
+            "label": "Clicker nozzle CREALITY",
+            "src": "/images/click-catalog/clicker-nozzle-multi-size/8.webp"
+          },
+          {
+            "label": "Clicker Nozzle Anycubic Edition",
+            "src": "/images/click-catalog/clicker-nozzle-multi-size/9.webp"
+          }
+        ]
+      },
+      {
+        "name": "Clickey Luvz Heart Shaped Box Fidget Clicker",
+        "slug": "clickey-luvz-heart-shaped-box-fidget-clicker",
+        "images": [
+          {
+            "label": "Lid",
+            "src": "/images/click-catalog/clickey-luvz-heart-shaped-box-fidget-clicker/1.webp"
+          },
+          {
+            "label": "Ribbon1",
+            "src": "/images/click-catalog/clickey-luvz-heart-shaped-box-fidget-clicker/2.webp"
+          },
+          {
+            "label": "Ribbon2",
+            "src": "/images/click-catalog/clickey-luvz-heart-shaped-box-fidget-clicker/3.webp"
+          },
+          {
+            "label": "Ribbon3",
+            "src": "/images/click-catalog/clickey-luvz-heart-shaped-box-fidget-clicker/4.webp"
+          },
+          {
+            "label": "Ribbon4",
+            "src": "/images/click-catalog/clickey-luvz-heart-shaped-box-fidget-clicker/5.webp"
+          },
+          {
+            "label": "Ribbons All",
+            "src": "/images/click-catalog/clickey-luvz-heart-shaped-box-fidget-clicker/6.webp"
+          },
+          {
+            "label": "Ribbon Cross",
+            "src": "/images/click-catalog/clickey-luvz-heart-shaped-box-fidget-clicker/7.webp"
+          },
+          {
+            "label": "Keychain Hook",
+            "src": "/images/click-catalog/clickey-luvz-heart-shaped-box-fidget-clicker/8.webp"
+          },
+          {
+            "label": "Box 2 Keychain",
+            "src": "/images/click-catalog/clickey-luvz-heart-shaped-box-fidget-clicker/9.webp"
+          },
+          {
+            "label": "Box All Keychain",
+            "src": "/images/click-catalog/clickey-luvz-heart-shaped-box-fidget-clicker/10.webp"
+          },
+          {
+            "label": "Box 2 No Keychain",
+            "src": "/images/click-catalog/clickey-luvz-heart-shaped-box-fidget-clicker/11.webp"
+          },
+          {
+            "label": "Box All no Keychain",
+            "src": "/images/click-catalog/clickey-luvz-heart-shaped-box-fidget-clicker/12.webp"
+          }
+        ]
+      },
+      {
+        "name": "Clicking Orb",
+        "slug": "clicking-orb",
+        "images": [
+          {
+            "label": "Bs Clicking Orb",
+            "src": "/images/click-catalog/clicking-orb/1.webp"
+          },
+          {
+            "label": "Bs Clicking Orb Core And Pins",
+            "src": "/images/click-catalog/clicking-orb/2.webp"
+          },
+          {
+            "label": "Bs Core And Pins With L M S Sizes Pla",
+            "src": "/images/click-catalog/clicking-orb/3.webp"
+          }
+        ]
+      },
+      {
+        "name": "Clicky Cactus Fidget Toy with Mechanical Switches",
+        "slug": "clicky-cactus-fidget-toy-with-mechanical-switches",
+        "images": [
+          {
+            "label": "Clicky Cactus Fidget Toy with Mechanical Switches",
+            "src": "/images/click-catalog/clicky-cactus-fidget-toy-with-mechanical-switches/1.webp"
+          },
+          {
+            "label": "Cactus Pot",
+            "src": "/images/click-catalog/clicky-cactus-fidget-toy-with-mechanical-switches/2.webp"
+          },
+          {
+            "label": "Torch Cactus",
+            "src": "/images/click-catalog/clicky-cactus-fidget-toy-with-mechanical-switches/3.webp"
+          }
+        ]
+      },
+      {
+        "name": "DIY Keyboard Stress Relief Clicker",
+        "slug": "diy-keyboard-stress-relief-clicker",
+        "images": [
+          {
+            "label": "Clicker 'silent'",
+            "src": "/images/click-catalog/diy-keyboard-stress-relief-clicker/1.webp"
+          },
+          {
+            "label": "DIY Keyboard for stress relief",
+            "src": "/images/click-catalog/diy-keyboard-stress-relief-clicker/2.webp"
+          }
+        ]
+      },
+      {
+        "name": "Eight Bit Heart Clicker",
+        "slug": "eight-bit-heart-clicker",
+        "images": [
+          {
+            "label": "Bonus",
+            "src": "/images/click-catalog/eight-bit-heart-clicker/1.webp"
+          },
+          {
+            "label": "All Parts No Ams",
+            "src": "/images/click-catalog/eight-bit-heart-clicker/2.webp"
+          },
+          {
+            "label": "All Parts With Ams",
+            "src": "/images/click-catalog/eight-bit-heart-clicker/3.webp"
+          },
+          {
+            "label": "A Bonus V2 Top - Multicolor",
+            "src": "/images/click-catalog/eight-bit-heart-clicker/4.webp"
+          },
+          {
+            "label": "A Bonus V2 Bottom - Multicolor",
+            "src": "/images/click-catalog/eight-bit-heart-clicker/5.webp"
+          },
+          {
+            "label": "Keycap - Multicolor - Heart",
+            "src": "/images/click-catalog/eight-bit-heart-clicker/6.webp"
+          },
+          {
+            "label": "Keycap - Multiparts - White",
+            "src": "/images/click-catalog/eight-bit-heart-clicker/7.webp"
+          },
+          {
+            "label": "Keycap - Multicolor - Half Heart",
+            "src": "/images/click-catalog/eight-bit-heart-clicker/8.webp"
+          },
+          {
+            "label": "Keycap - Multiparts - Full Heart",
+            "src": "/images/click-catalog/eight-bit-heart-clicker/9.webp"
+          },
+          {
+            "label": "Base - Regular - 2x Heart No Base",
+            "src": "/images/click-catalog/eight-bit-heart-clicker/10.webp"
+          },
+          {
+            "label": "Base - Regular - 3x Heart No Base",
+            "src": "/images/click-catalog/eight-bit-heart-clicker/11.webp"
+          },
+          {
+            "label": "Base - Keychain - 2x Heart No Base",
+            "src": "/images/click-catalog/eight-bit-heart-clicker/12.webp"
+          },
+          {
+            "label": "Base - Keychain - 3x Heart No Base",
+            "src": "/images/click-catalog/eight-bit-heart-clicker/13.webp"
+          },
+          {
+            "label": "Base - Regular - 2x Heart With Base",
+            "src": "/images/click-catalog/eight-bit-heart-clicker/14.webp"
+          },
+          {
+            "label": "Base - Regular - 3x Heart With Base",
+            "src": "/images/click-catalog/eight-bit-heart-clicker/15.webp"
+          },
+          {
+            "label": "Base - Keychain - 2x Heart With Base",
+            "src": "/images/click-catalog/eight-bit-heart-clicker/16.webp"
+          },
+          {
+            "label": "Base - Keychain - 3x Heart With Base",
+            "src": "/images/click-catalog/eight-bit-heart-clicker/17.webp"
+          },
+          {
+            "label": "Keycap - Multiparts - Half Heart Red",
+            "src": "/images/click-catalog/eight-bit-heart-clicker/18.webp"
+          },
+          {
+            "label": "Base - Regular - Single Heart No Base",
+            "src": "/images/click-catalog/eight-bit-heart-clicker/19.webp"
+          },
+          {
+            "label": "Base - Keychain - Single Heart No Base",
+            "src": "/images/click-catalog/eight-bit-heart-clicker/20.webp"
+          },
+          {
+            "label": "Keycap - Multiparts - Half Heart Black",
+            "src": "/images/click-catalog/eight-bit-heart-clicker/21.webp"
+          },
+          {
+            "label": "Base - Regular - Single Heart With Base",
+            "src": "/images/click-catalog/eight-bit-heart-clicker/22.webp"
+          },
+          {
+            "label": "Base - Keychain - Single Heart With Base",
+            "src": "/images/click-catalog/eight-bit-heart-clicker/23.webp"
+          }
+        ]
+      },
+      {
+        "name": "Email Warrior Clicker",
+        "slug": "email-warrior-clicker",
+        "images": [
+          {
+            "label": "Email Warrior Clicker",
+            "src": "/images/click-catalog/email-warrior-clicker/1.webp"
+          }
+        ]
+      },
+      {
+        "name": "Emergency Stop Clicker",
+        "slug": "emergency-stop-clicker",
+        "images": [
+          {
+            "label": "All Parts Color Swap",
+            "src": "/images/click-catalog/emergency-stop-clicker/1.webp"
+          },
+          {
+            "label": "All Parts Multicolor Ams",
+            "src": "/images/click-catalog/emergency-stop-clicker/2.webp"
+          },
+          {
+            "label": "Color Swap - Top Cherry MX",
+            "src": "/images/click-catalog/emergency-stop-clicker/3.webp"
+          },
+          {
+            "label": "Color Swap - Bottom - Plain",
+            "src": "/images/click-catalog/emergency-stop-clicker/4.webp"
+          },
+          {
+            "label": "Multicolor - Bottom - Plain",
+            "src": "/images/click-catalog/emergency-stop-clicker/5.webp"
+          },
+          {
+            "label": "Multicolor - Top - Cherry MX",
+            "src": "/images/click-catalog/emergency-stop-clicker/6.webp"
+          },
+          {
+            "label": "Color Swap - Bottom - Keychain",
+            "src": "/images/click-catalog/emergency-stop-clicker/7.webp"
+          },
+          {
+            "label": "Color Swap - Top Outemu Silent",
+            "src": "/images/click-catalog/emergency-stop-clicker/8.webp"
+          },
+          {
+            "label": "Multicolor - Bottom - Keychain",
+            "src": "/images/click-catalog/emergency-stop-clicker/9.webp"
+          },
+          {
+            "label": "Multicolor - Top - Outemu Silent",
+            "src": "/images/click-catalog/emergency-stop-clicker/10.webp"
+          }
+        ]
+      },
+      {
+        "name": "Emoji Elements Pawpular Prints",
+        "slug": "emoji-elements-pawpular-prints",
+        "images": [
+          {
+            "label": "Poop",
+            "src": "/images/click-catalog/emoji-elements-pawpular-prints/1.webp"
+          },
+          {
+            "label": "Cap Glare",
+            "src": "/images/click-catalog/emoji-elements-pawpular-prints/2.webp"
+          },
+          {
+            "label": "Cap Glare",
+            "src": "/images/click-catalog/emoji-elements-pawpular-prints/3.webp"
+          },
+          {
+            "label": "cap - blank",
+            "src": "/images/click-catalog/emoji-elements-pawpular-prints/4.webp"
+          },
+          {
+            "label": "cap - blank",
+            "src": "/images/click-catalog/emoji-elements-pawpular-prints/5.webp"
+          },
+          {
+            "label": "cap - blank",
+            "src": "/images/click-catalog/emoji-elements-pawpular-prints/6.webp"
+          },
+          {
+            "label": "Cap Glare Ew",
+            "src": "/images/click-catalog/emoji-elements-pawpular-prints/7.webp"
+          },
+          {
+            "label": "Cap Glare Ew",
+            "src": "/images/click-catalog/emoji-elements-pawpular-prints/8.webp"
+          },
+          {
+            "label": "cap - glare EW",
+            "src": "/images/click-catalog/emoji-elements-pawpular-prints/9.webp"
+          },
+          {
+            "label": "Cap Dual Flame",
+            "src": "/images/click-catalog/emoji-elements-pawpular-prints/10.webp"
+          },
+          {
+            "label": "Cap Dual Flame Ew",
+            "src": "/images/click-catalog/emoji-elements-pawpular-prints/11.webp"
+          },
+          {
+            "label": "base - no keychain",
+            "src": "/images/click-catalog/emoji-elements-pawpular-prints/12.webp"
+          },
+          {
+            "label": "base - no keychain",
+            "src": "/images/click-catalog/emoji-elements-pawpular-prints/13.webp"
+          },
+          {
+            "label": "base - no keychain",
+            "src": "/images/click-catalog/emoji-elements-pawpular-prints/14.webp"
+          },
+          {
+            "label": "base - no keychain",
+            "src": "/images/click-catalog/emoji-elements-pawpular-prints/15.webp"
+          },
+          {
+            "label": "base - 7mm keychain",
+            "src": "/images/click-catalog/emoji-elements-pawpular-prints/16.webp"
+          },
+          {
+            "label": "base - 7mm keychain",
+            "src": "/images/click-catalog/emoji-elements-pawpular-prints/17.webp"
+          },
+          {
+            "label": "base - 7mm keychain",
+            "src": "/images/click-catalog/emoji-elements-pawpular-prints/18.webp"
+          },
+          {
+            "label": "base - 7mm keychain",
+            "src": "/images/click-catalog/emoji-elements-pawpular-prints/19.webp"
+          },
+          {
+            "label": "base - 3.5mmDia keychain",
+            "src": "/images/click-catalog/emoji-elements-pawpular-prints/20.webp"
+          },
+          {
+            "label": "base - 3.5mmDia keychain",
+            "src": "/images/click-catalog/emoji-elements-pawpular-prints/21.webp"
+          },
+          {
+            "label": "base - 3.5mmDia keychain",
+            "src": "/images/click-catalog/emoji-elements-pawpular-prints/22.webp"
+          },
+          {
+            "label": "base - 3.5mmDia keychain",
+            "src": "/images/click-catalog/emoji-elements-pawpular-prints/23.webp"
+          }
+        ]
+      },
+      {
+        "name": "Emotional Clickers Origins Pack",
+        "slug": "emotional-clickers-origins-pack",
+        "images": [
+          {
+            "label": "Bases Emojis",
+            "src": "/images/click-catalog/emotional-clickers-origins-pack/1.webp"
+          },
+          {
+            "label": "Flat Caps Emoji Og Pack",
+            "src": "/images/click-catalog/emotional-clickers-origins-pack/2.webp"
+          },
+          {
+            "label": "Raised Caps Emoji Og Pack",
+            "src": "/images/click-catalog/emotional-clickers-origins-pack/3.webp"
+          }
+        ]
+      },
+      {
+        "name": "Emotional Clickers Simple Pack",
+        "slug": "emotional-clickers-simple-pack",
+        "images": [
+          {
+            "label": "Bases Emojis",
+            "src": "/images/click-catalog/emotional-clickers-simple-pack/1.webp"
+          },
+          {
+            "label": "Flat Caps Emoji Simple Pack",
+            "src": "/images/click-catalog/emotional-clickers-simple-pack/2.webp"
+          },
+          {
+            "label": "Raised Caps Emoji Simple Pack",
+            "src": "/images/click-catalog/emotional-clickers-simple-pack/3.webp"
+          }
+        ]
+      },
+      {
+        "name": "Feverish Freebie Pack",
+        "slug": "feverish-freebie-pack",
+        "images": [
+          {
+            "label": "Bases And Caps Virus",
+            "src": "/images/click-catalog/feverish-freebie-pack/1.webp"
+          },
+          {
+            "label": "Bases And Caps Bandages",
+            "src": "/images/click-catalog/feverish-freebie-pack/2.webp"
+          },
+          {
+            "label": "Bases And Caps Syringes",
+            "src": "/images/click-catalog/feverish-freebie-pack/3.webp"
+          }
+        ]
+      },
+      {
+        "name": "Fidget Foliage Fidget Toy with Ratcheting Pot Pocket Plants",
+        "slug": "fidget-foliage-fidget-toy-with-ratcheting-pot-pocket-plants",
+        "images": [
+          {
+            "label": "Fidget Foliage Fidget Toy with Ratcheting Pot Pocket Plants",
+            "src": "/images/click-catalog/fidget-foliage-fidget-toy-with-ratcheting-pot-pocket-plants/1.webp"
+          },
+          {
+            "label": "Pot",
+            "src": "/images/click-catalog/fidget-foliage-fidget-toy-with-ratcheting-pot-pocket-plants/2.webp"
+          },
+          {
+            "label": "Monstera",
+            "src": "/images/click-catalog/fidget-foliage-fidget-toy-with-ratcheting-pot-pocket-plants/3.webp"
+          },
+          {
+            "label": "Snake Plant",
+            "src": "/images/click-catalog/fidget-foliage-fidget-toy-with-ratcheting-pot-pocket-plants/4.webp"
+          },
+          {
+            "label": "Birds of Paradise",
+            "src": "/images/click-catalog/fidget-foliage-fidget-toy-with-ratcheting-pot-pocket-plants/5.webp"
+          }
+        ]
+      },
+      {
+        "name": "Fidget Paw",
+        "slug": "fidget-paw",
+        "images": [
+          {
+            "label": "FidgetPaws case",
+            "src": "/images/click-catalog/fidget-paw/1.webp"
+          },
+          {
+            "label": "FidgetPaws middle",
+            "src": "/images/click-catalog/fidget-paw/2.webp"
+          },
+          {
+            "label": "FidgetPaws tip 4X",
+            "src": "/images/click-catalog/fidget-paw/3.webp"
+          }
+        ]
+      },
+      {
+        "name": "Flower Spinner",
+        "slug": "flower-spinner",
+        "images": [
+          {
+            "label": "Flower Spinner pot",
+            "src": "/images/click-catalog/flower-spinner/1.webp"
+          },
+          {
+            "label": "Flower spinner Stake",
+            "src": "/images/click-catalog/flower-spinner/2.webp"
+          },
+          {
+            "label": "Flower spinner flower",
+            "src": "/images/click-catalog/flower-spinner/3.webp"
+          },
+          {
+            "label": "Flower spinner cap",
+            "src": "/images/click-catalog/flower-spinner/4.webp"
+          }
+        ]
+      },
+      {
+        "name": "Four One Bases and Caps",
+        "slug": "four-one-bases-and-caps",
+        "images": [
+          {
+            "label": "Four One Bases and Caps",
+            "src": "/images/click-catalog/four-one-bases-and-caps/1.webp"
+          }
+        ]
+      },
+      {
+        "name": "Kawaii Cactus Barrel Container",
+        "slug": "kawaii-cactus-barrel-container",
+        "images": [
+          {
+            "label": "Kawaii Cactus Barrel Container",
+            "src": "/images/click-catalog/kawaii-cactus-barrel-container/1.webp"
+          }
+        ]
+      },
+      {
+        "name": "Keyget Fidget Clicker",
+        "slug": "keyget-fidget-clicker",
+        "images": [
+          {
+            "label": "Keyget Fidget Clicker",
+            "src": "/images/click-catalog/keyget-fidget-clicker/1.webp"
+          }
+        ]
+      },
+      {
+        "name": "Leafy Plant Clicker",
+        "slug": "leafy-plant-clicker",
+        "images": [
+          {
+            "label": "Leafy Plant Clicker",
+            "src": "/images/click-catalog/leafy-plant-clicker/1.webp"
+          },
+          {
+            "label": "Plant2",
+            "src": "/images/click-catalog/leafy-plant-clicker/2.webp"
+          },
+          {
+            "label": "StonePot",
+            "src": "/images/click-catalog/leafy-plant-clicker/3.webp"
+          },
+          {
+            "label": "SmileyPot",
+            "src": "/images/click-catalog/leafy-plant-clicker/4.webp"
+          }
+        ]
+      },
+      {
+        "name": "Love Emoji Clicker Fidget Pack",
+        "slug": "love-emoji-clicker-fidget-pack",
+        "images": [
+          {
+            "label": "Love Emoji Clicker Fidget Pack",
+            "src": "/images/click-catalog/love-emoji-clicker-fidget-pack/1.webp"
+          }
+        ]
+      },
+      {
+        "name": "Love Potion Clicker and Keychain",
+        "slug": "love-potion-clicker-and-keychain",
+        "images": [
+          {
+            "label": "Love Potion Clicker and Keychain",
+            "src": "/images/click-catalog/love-potion-clicker-and-keychain/1.webp"
+          },
+          {
+            "label": "Love Potion Clicker & Keychain Top",
+            "src": "/images/click-catalog/love-potion-clicker-and-keychain/2.webp"
+          },
+          {
+            "label": "Love Potion Clicker & Keychain Bottom",
+            "src": "/images/click-catalog/love-potion-clicker-and-keychain/3.webp"
+          }
+        ]
+      },
+      {
+        "name": "Lucky Charms Clicker Bundle",
+        "slug": "lucky-charms-clicker-bundle",
+        "images": [
+          {
+            "label": "Lucky Charms Clicker Bundle",
+            "src": "/images/click-catalog/lucky-charms-clicker-bundle/1.webp"
+          },
+          {
+            "label": "Moon Cap",
+            "src": "/images/click-catalog/lucky-charms-clicker-bundle/2.webp"
+          },
+          {
+            "label": "Star Cap",
+            "src": "/images/click-catalog/lucky-charms-clicker-bundle/3.webp"
+          },
+          {
+            "label": "Heart Cap",
+            "src": "/images/click-catalog/lucky-charms-clicker-bundle/4.webp"
+          },
+          {
+            "label": "Moon Base",
+            "src": "/images/click-catalog/lucky-charms-clicker-bundle/5.webp"
+          },
+          {
+            "label": "Star Base",
+            "src": "/images/click-catalog/lucky-charms-clicker-bundle/6.webp"
+          },
+          {
+            "label": "Clover Cap",
+            "src": "/images/click-catalog/lucky-charms-clicker-bundle/7.webp"
+          },
+          {
+            "label": "Heart Base",
+            "src": "/images/click-catalog/lucky-charms-clicker-bundle/8.webp"
+          },
+          {
+            "label": "Clover Base",
+            "src": "/images/click-catalog/lucky-charms-clicker-bundle/9.webp"
+          },
+          {
+            "label": "Rainbow Cap",
+            "src": "/images/click-catalog/lucky-charms-clicker-bundle/10.webp"
+          },
+          {
+            "label": "Rainbow Base",
+            "src": "/images/click-catalog/lucky-charms-clicker-bundle/11.webp"
+          },
+          {
+            "label": "Horseshoe Cap",
+            "src": "/images/click-catalog/lucky-charms-clicker-bundle/12.webp"
+          },
+          {
+            "label": "Horseshoe Base",
+            "src": "/images/click-catalog/lucky-charms-clicker-bundle/13.webp"
+          },
+          {
+            "label": "Moon Base Keychain",
+            "src": "/images/click-catalog/lucky-charms-clicker-bundle/14.webp"
+          },
+          {
+            "label": "Star Base Keychain",
+            "src": "/images/click-catalog/lucky-charms-clicker-bundle/15.webp"
+          },
+          {
+            "label": "Heart Base Keychain",
+            "src": "/images/click-catalog/lucky-charms-clicker-bundle/16.webp"
+          },
+          {
+            "label": "Clover Base Keychain",
+            "src": "/images/click-catalog/lucky-charms-clicker-bundle/17.webp"
+          },
+          {
+            "label": "Rainbow Base Keychain",
+            "src": "/images/click-catalog/lucky-charms-clicker-bundle/18.webp"
+          },
+          {
+            "label": "Horseshoe Base Keychain",
+            "src": "/images/click-catalog/lucky-charms-clicker-bundle/19.webp"
+          }
+        ]
+      },
+      {
+        "name": "Magnetic Mushrooms Fidget Toy with Magnetics Joystick Slider Pop",
+        "slug": "magnetic-mushrooms-fidget-toy-with-magnetics-joystick-slider-pop",
+        "images": [
+          {
+            "label": "Magnetic Mushrooms Fidget Toy with Magnetics Joystick Slider Pop",
+            "src": "/images/click-catalog/magnetic-mushrooms-fidget-toy-with-magnetics-joystick-slider-pop/1.webp"
+          },
+          {
+            "label": "Stems",
+            "src": "/images/click-catalog/magnetic-mushrooms-fidget-toy-with-magnetics-joystick-slider-pop/2.webp"
+          },
+          {
+            "label": "Morel Cap",
+            "src": "/images/click-catalog/magnetic-mushrooms-fidget-toy-with-magnetics-joystick-slider-pop/3.webp"
+          },
+          {
+            "label": "Magnet Caps",
+            "src": "/images/click-catalog/magnetic-mushrooms-fidget-toy-with-magnetics-joystick-slider-pop/4.webp"
+          },
+          {
+            "label": "Shiitake Cap",
+            "src": "/images/click-catalog/magnetic-mushrooms-fidget-toy-with-magnetics-joystick-slider-pop/5.webp"
+          },
+          {
+            "label": "Penny Bun Cap",
+            "src": "/images/click-catalog/magnetic-mushrooms-fidget-toy-with-magnetics-joystick-slider-pop/6.webp"
+          }
+        ]
+      },
+      {
+        "name": "Mushroom Clicker",
+        "slug": "mushroom-clicker",
+        "images": [
+          {
+            "label": "Mushroom Clicker",
+            "src": "/images/click-catalog/mushroom-clicker/1.webp"
+          },
+          {
+            "label": "MushroomClicker(Stl)",
+            "src": "/images/click-catalog/mushroom-clicker/2.webp"
+          }
+        ]
+      },
+      {
+        "name": "Pawpular Mushroom Madness Alternate",
+        "slug": "pawpular-mushroom-madness-alternate",
+        "images": [
+          {
+            "label": "Mushroom Cap Dots",
+            "src": "/images/click-catalog/pawpular-mushroom-madness-alternate/1.webp"
+          },
+          {
+            "label": "Domeshroom Cap Dots",
+            "src": "/images/click-catalog/pawpular-mushroom-madness-alternate/2.webp"
+          },
+          {
+            "label": "Mushroom Cap Smiley",
+            "src": "/images/click-catalog/pawpular-mushroom-madness-alternate/3.webp"
+          },
+          {
+            "label": "Magicshroom Cap Dots",
+            "src": "/images/click-catalog/pawpular-mushroom-madness-alternate/4.webp"
+          },
+          {
+            "label": "Spadeshroom Cap Dots",
+            "src": "/images/click-catalog/pawpular-mushroom-madness-alternate/5.webp"
+          },
+          {
+            "label": "Domeshroom Cap Smiley",
+            "src": "/images/click-catalog/pawpular-mushroom-madness-alternate/6.webp"
+          },
+          {
+            "label": "Magicshroom Cap Smiley",
+            "src": "/images/click-catalog/pawpular-mushroom-madness-alternate/7.webp"
+          },
+          {
+            "label": "mushroom - cap - blank",
+            "src": "/images/click-catalog/pawpular-mushroom-madness-alternate/8.webp"
+          },
+          {
+            "label": "Spadeshroom Cap Smiley",
+            "src": "/images/click-catalog/pawpular-mushroom-madness-alternate/9.webp"
+          },
+          {
+            "label": "domeshroom - cap - blank",
+            "src": "/images/click-catalog/pawpular-mushroom-madness-alternate/10.webp"
+          },
+          {
+            "label": "Mushroom Cap Smiley Dots",
+            "src": "/images/click-catalog/pawpular-mushroom-madness-alternate/11.webp"
+          },
+          {
+            "label": "magicshroom - cap - blank",
+            "src": "/images/click-catalog/pawpular-mushroom-madness-alternate/12.webp"
+          },
+          {
+            "label": "spadeshroom - cap - blank",
+            "src": "/images/click-catalog/pawpular-mushroom-madness-alternate/13.webp"
+          },
+          {
+            "label": "Domeshroom Cap Smiley Dots",
+            "src": "/images/click-catalog/pawpular-mushroom-madness-alternate/14.webp"
+          },
+          {
+            "label": "trishroom - base - keyring",
+            "src": "/images/click-catalog/pawpular-mushroom-madness-alternate/15.webp"
+          },
+          {
+            "label": "Magicshroom Cap Smiley Dots",
+            "src": "/images/click-catalog/pawpular-mushroom-madness-alternate/16.webp"
+          },
+          {
+            "label": "Spadeshroom Cap Smiley Dots",
+            "src": "/images/click-catalog/pawpular-mushroom-madness-alternate/17.webp"
+          },
+          {
+            "label": "mushroom - base - no keychain",
+            "src": "/images/click-catalog/pawpular-mushroom-madness-alternate/18.webp"
+          },
+          {
+            "label": "mushroom - base - 7mm keychain",
+            "src": "/images/click-catalog/pawpular-mushroom-madness-alternate/19.webp"
+          },
+          {
+            "label": "trishroom - base - no keychain",
+            "src": "/images/click-catalog/pawpular-mushroom-madness-alternate/20.webp"
+          },
+          {
+            "label": "domeshoroom - base - no keychain",
+            "src": "/images/click-catalog/pawpular-mushroom-madness-alternate/21.webp"
+          },
+          {
+            "label": "domeshroom - base - 7mm keychain",
+            "src": "/images/click-catalog/pawpular-mushroom-madness-alternate/22.webp"
+          },
+          {
+            "label": "magicshroom - base - no keychain",
+            "src": "/images/click-catalog/pawpular-mushroom-madness-alternate/23.webp"
+          },
+          {
+            "label": "spadeshroom - base - no keychain",
+            "src": "/images/click-catalog/pawpular-mushroom-madness-alternate/24.webp"
+          },
+          {
+            "label": "magicshroom - base - 7mm keychain",
+            "src": "/images/click-catalog/pawpular-mushroom-madness-alternate/25.webp"
+          },
+          {
+            "label": "spadeshroom - base - 7mm keychain",
+            "src": "/images/click-catalog/pawpular-mushroom-madness-alternate/26.webp"
+          },
+          {
+            "label": "mushroom - base - 3.5mmDia keychain",
+            "src": "/images/click-catalog/pawpular-mushroom-madness-alternate/27.webp"
+          },
+          {
+            "label": "domeshroom - base - 3.5mmDia keychain",
+            "src": "/images/click-catalog/pawpular-mushroom-madness-alternate/28.webp"
+          },
+          {
+            "label": "magicshroom - base - 3.5mmDia keychain",
+            "src": "/images/click-catalog/pawpular-mushroom-madness-alternate/29.webp"
+          },
+          {
+            "label": "spadeshroom - base - 3.5mmDia keychain",
+            "src": "/images/click-catalog/pawpular-mushroom-madness-alternate/30.webp"
+          }
+        ]
+      },
+      {
+        "name": "Poop Toilet Clicker With Face",
+        "slug": "poop-toilet-clicker-with-face",
+        "images": [
+          {
+            "label": "Poop Toilet Clicker With Face",
+            "src": "/images/click-catalog/poop-toilet-clicker-with-face/1.webp"
+          },
+          {
+            "label": "Poop Toilet Clicker No Face",
+            "src": "/images/click-catalog/poop-toilet-clicker-with-face/2.webp"
+          },
+          {
+            "label": "Poop Toilet Clicker Plunger With Faces",
+            "src": "/images/click-catalog/poop-toilet-clicker-with-face/3.webp"
+          }
+        ]
+      },
+      {
+        "name": "Pumpkin Poppers",
+        "slug": "pumpkin-poppers",
+        "images": [
+          {
+            "label": "Base Pumpedghost",
+            "src": "/images/click-catalog/pumpkin-poppers/1.webp"
+          },
+          {
+            "label": "Caps Pumpedghost",
+            "src": "/images/click-catalog/pumpkin-poppers/2.webp"
+          }
+        ]
+      },
+      {
+        "name": "Six Seven Bases and Caps",
+        "slug": "six-seven-bases-and-caps",
+        "images": [
+          {
+            "label": "Six Seven Bases and Caps",
+            "src": "/images/click-catalog/six-seven-bases-and-caps/1.webp"
+          }
+        ]
+      },
+      {
+        "name": "Skull Brain Clicker Keychain",
+        "slug": "skull-brain-clicker-keychain",
+        "images": [
+          {
+            "label": "obj 1 brain",
+            "src": "/images/click-catalog/skull-brain-clicker-keychain/1.webp"
+          },
+          {
+            "label": "obj 2 skull",
+            "src": "/images/click-catalog/skull-brain-clicker-keychain/2.webp"
+          }
+        ]
+      },
+      {
+        "name": "Space Explorers Mega Pack",
+        "slug": "space-explorers-mega-pack",
+        "images": [
+          {
+            "label": "UFO - Single Part",
+            "src": "/images/click-catalog/space-explorers-mega-pack/1.webp"
+          },
+          {
+            "label": "Rocket Ship - Single Part BUILD and GLUE",
+            "src": "/images/click-catalog/space-explorers-mega-pack/2.webp"
+          },
+          {
+            "label": "Ufo Cap And Bases",
+            "src": "/images/click-catalog/space-explorers-mega-pack/3.webp"
+          },
+          {
+            "label": "Rocket Ship Cap And Bases",
+            "src": "/images/click-catalog/space-explorers-mega-pack/4.webp"
+          },
+          {
+            "label": "Caps D Space Exploration Files",
+            "src": "/images/click-catalog/space-explorers-mega-pack/5.webp"
+          },
+          {
+            "label": "Bases D Space Exploration Files",
+            "src": "/images/click-catalog/space-explorers-mega-pack/6.webp"
+          }
+        ]
+      },
+      {
+        "name": "Spin and Squeeze Fidget Toy",
+        "slug": "spin-and-squeeze-fidget-toy",
+        "images": [
+          {
+            "label": "Pin v2",
+            "src": "/images/click-catalog/spin-and-squeeze-fidget-toy/1.webp"
+          },
+          {
+            "label": "Nubsi v9-2",
+            "src": "/images/click-catalog/spin-and-squeeze-fidget-toy/2.webp"
+          },
+          {
+            "label": "fidgetsqueezerspin v2",
+            "src": "/images/click-catalog/spin-and-squeeze-fidget-toy/3.webp"
+          }
+        ]
+      },
+      {
+        "name": "Spinny Succulents Mini Fidget Spinners Pocket Plants Collection",
+        "slug": "spinny-succulents-mini-fidget-spinners-pocket-plants-collection",
+        "images": [
+          {
+            "label": "Spinny Succulents Mini Fidget Spinners Pocket Plants Collection",
+            "src": "/images/click-catalog/spinny-succulents-mini-fidget-spinners-pocket-plants-collection/1.webp"
+          },
+          {
+            "label": "Pot",
+            "src": "/images/click-catalog/spinny-succulents-mini-fidget-spinners-pocket-plants-collection/2.webp"
+          },
+          {
+            "label": "Succulent 1",
+            "src": "/images/click-catalog/spinny-succulents-mini-fidget-spinners-pocket-plants-collection/3.webp"
+          },
+          {
+            "label": "Succulent 2",
+            "src": "/images/click-catalog/spinny-succulents-mini-fidget-spinners-pocket-plants-collection/4.webp"
+          },
+          {
+            "label": "Succulent 3",
+            "src": "/images/click-catalog/spinny-succulents-mini-fidget-spinners-pocket-plants-collection/5.webp"
+          }
+        ]
+      },
+      {
+        "name": "Spool Clicker",
+        "slug": "spool-clicker",
+        "images": [
+          {
+            "label": "Spool Clicker",
+            "src": "/images/click-catalog/spool-clicker/1.webp"
+          },
+          {
+            "label": "Top",
+            "src": "/images/click-catalog/spool-clicker/2.webp"
+          },
+          {
+            "label": "Bottom",
+            "src": "/images/click-catalog/spool-clicker/3.webp"
+          }
+        ]
+      },
+      {
+        "name": "Toilet Poop Clicker Buddy Box",
+        "slug": "toilet-poop-clicker-buddy-box",
+        "images": [
+          {
+            "label": "Toilet Poop Clicker Buddy Box",
+            "src": "/images/click-catalog/toilet-poop-clicker-buddy-box/1.webp"
+          }
+        ]
+      },
+      {
+        "name": "Tooth Treat Caps and Bases",
+        "slug": "tooth-treat-caps-and-bases",
+        "images": [
+          {
+            "label": "Tooth Treat Caps and Bases",
+            "src": "/images/click-catalog/tooth-treat-caps-and-bases/1.webp"
+          }
+        ]
+      },
+      {
+        "name": "Toxic Waste Fidget Clicker",
+        "slug": "toxic-waste-fidget-clicker",
+        "images": [
+          {
+            "label": "Toxic Waste",
+            "src": "/images/click-catalog/toxic-waste-fidget-clicker/1.webp"
+          },
+          {
+            "label": "Toxic Waste - Top",
+            "src": "/images/click-catalog/toxic-waste-fidget-clicker/2.webp"
+          }
+        ]
+      },
+      {
+        "name": "Witches Wares",
+        "slug": "witches-wares",
+        "images": [
+          {
+            "label": "hats",
+            "src": "/images/click-catalog/witches-wares/1.webp"
+          },
+          {
+            "label": "brooms",
+            "src": "/images/click-catalog/witches-wares/2.webp"
+          },
+          {
+            "label": "Cap Cauldrons",
+            "src": "/images/click-catalog/witches-wares/3.webp"
+          },
+          {
+            "label": "Base Cauldrons",
+            "src": "/images/click-catalog/witches-wares/4.webp"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Food Drinks and Sweets",
+    "slug": "food-drinks-and-sweets",
+    "cover": "/images/click-catalog/cute-banana-keyboard-clicker-with-face/1.webp",
+    "models": [
+      {
+        "name": "American Breakfast Clicker Pack Waffle Bacon Egg",
+        "slug": "american-breakfast-clicker-pack-waffle-bacon-egg",
+        "images": [
+          {
+            "label": "American Breakfast Clicker Pack Waffle Bacon Egg",
+            "src": "/images/click-catalog/american-breakfast-clicker-pack-waffle-bacon-egg/1.webp"
+          }
+        ]
+      },
+      {
+        "name": "Avocado Heart Clicker",
+        "slug": "avocado-heart-clicker",
+        "images": [
+          {
+            "label": "Avocado Heart Clicker",
+            "src": "/images/click-catalog/avocado-heart-clicker/1.webp"
+          },
+          {
+            "label": "Avocado Heart Clicker Body",
+            "src": "/images/click-catalog/avocado-heart-clicker/2.webp"
+          },
+          {
+            "label": "Avocado Heart Clicker Heart",
+            "src": "/images/click-catalog/avocado-heart-clicker/3.webp"
+          }
+        ]
+      },
+      {
+        "name": "Avocado Sushi Clicker Pack",
+        "slug": "avocado-sushi-clicker-pack",
+        "images": [
+          {
+            "label": "Avocado Sushi Clicker Pack",
+            "src": "/images/click-catalog/avocado-sushi-clicker-pack/1.webp"
+          }
+        ]
+      },
+      {
+        "name": "Candy Clicker Multi Versions",
+        "slug": "candy-clicker-multi-versions",
+        "images": [
+          {
+            "label": "Clicker Candy Bambu Edition",
+            "src": "/images/click-catalog/candy-clicker-multi-versions/1.webp"
+          },
+          {
+            "label": "Clicker Candy star",
+            "src": "/images/click-catalog/candy-clicker-multi-versions/2.webp"
+          },
+          {
+            "label": "Clicker Candy heart",
+            "src": "/images/click-catalog/candy-clicker-multi-versions/3.webp"
+          },
+          {
+            "label": "Clicker Candy twist",
+            "src": "/images/click-catalog/candy-clicker-multi-versions/4.webp"
+          },
+          {
+            "label": "Clicker Candy waves",
+            "src": "/images/click-catalog/candy-clicker-multi-versions/5.webp"
+          },
+          {
+            "label": "Clicker Candy circle",
+            "src": "/images/click-catalog/candy-clicker-multi-versions/6.webp"
+          },
+          {
+            "label": "Clicker Candy target",
+            "src": "/images/click-catalog/candy-clicker-multi-versions/7.webp"
+          },
+          {
+            "label": "Clicker Candy striped",
+            "src": "/images/click-catalog/candy-clicker-multi-versions/8.webp"
+          },
+          {
+            "label": "Clicker Candy Anycubic Edition",
+            "src": "/images/click-catalog/candy-clicker-multi-versions/9.webp"
+          },
+          {
+            "label": "Clicker Candy base",
+            "src": "/images/click-catalog/candy-clicker-multi-versions/10.webp"
+          }
+        ]
+      },
+      {
+        "name": "Chocolate Strawberry Cake Fidget Clicker",
+        "slug": "chocolate-strawberry-cake-fidget-clicker",
+        "images": [
+          {
+            "label": "Pixeleena Chocolate Strawberry Cake",
+            "src": "/images/click-catalog/chocolate-strawberry-cake-fidget-clicker/1.webp"
+          },
+          {
+            "label": "Pixeleena Chocolate Cake Clicker Top",
+            "src": "/images/click-catalog/chocolate-strawberry-cake-fidget-clicker/2.webp"
+          },
+          {
+            "label": "Pixeleena Chocolate Cake Base",
+            "src": "/images/click-catalog/chocolate-strawberry-cake-fidget-clicker/3.webp"
+          },
+          {
+            "label": "Pixeleena Chocolate Cake Base With Keychain Hole",
+            "src": "/images/click-catalog/chocolate-strawberry-cake-fidget-clicker/4.webp"
+          }
+        ]
+      },
+      {
+        "name": "Christmas Cupcake Fidget Clickers",
+        "slug": "christmas-cupcake-fidget-clickers",
+        "images": [
+          {
+            "label": "Christmas Cupcake Fidget Clickers",
+            "src": "/images/click-catalog/christmas-cupcake-fidget-clickers/1.webp"
+          }
+        ]
+      },
+      {
+        "name": "Clicker Wasabi",
+        "slug": "clicker-wasabi",
+        "images": [
+          {
+            "label": "Wasabi Clicker Bambu Edition",
+            "src": "/images/click-catalog/clicker-wasabi/1.webp"
+          },
+          {
+            "label": "Wasabi clicker top",
+            "src": "/images/click-catalog/clicker-wasabi/2.webp"
+          },
+          {
+            "label": "Wasabi clicker CREALITY",
+            "src": "/images/click-catalog/clicker-wasabi/3.webp"
+          },
+          {
+            "label": "WasabiClicker bottom vA",
+            "src": "/images/click-catalog/clicker-wasabi/4.webp"
+          },
+          {
+            "label": "WasabiClicker bottom vB",
+            "src": "/images/click-catalog/clicker-wasabi/5.webp"
+          },
+          {
+            "label": "Wasabi Clicker Anycubic Edition",
+            "src": "/images/click-catalog/clicker-wasabi/6.webp"
+          }
+        ]
+      },
+      {
+        "name": "Clicky Heart Macaron Keychain",
+        "slug": "clicky-heart-macaron-keychain",
+        "images": [
+          {
+            "label": "bottom",
+            "src": "/images/click-catalog/clicky-heart-macaron-keychain/1.webp"
+          },
+          {
+            "label": "clicker",
+            "src": "/images/click-catalog/clicky-heart-macaron-keychain/2.webp"
+          },
+          {
+            "label": "Face Wink",
+            "src": "/images/click-catalog/clicky-heart-macaron-keychain/3.webp"
+          },
+          {
+            "label": "Face 4 - Wink",
+            "src": "/images/click-catalog/clicky-heart-macaron-keychain/4.webp"
+          },
+          {
+            "label": "Face Laughing",
+            "src": "/images/click-catalog/clicky-heart-macaron-keychain/5.webp"
+          },
+          {
+            "label": "Face Happy Eyes",
+            "src": "/images/click-catalog/clicky-heart-macaron-keychain/6.webp"
+          },
+          {
+            "label": "Face 6 - Laughing",
+            "src": "/images/click-catalog/clicky-heart-macaron-keychain/7.webp"
+          },
+          {
+            "label": "Face 1 - Happy Eyes",
+            "src": "/images/click-catalog/clicky-heart-macaron-keychain/8.webp"
+          }
+        ]
+      },
+      {
+        "name": "Cocoa Marshmallows Clicker",
+        "slug": "cocoa-marshmallows-clicker",
+        "images": [
+          {
+            "label": "Cocoa Marshmallows Clicker",
+            "src": "/images/click-catalog/cocoa-marshmallows-clicker/1.webp"
+          }
+        ]
+      },
+      {
+        "name": "Coffee Cup Clicker",
+        "slug": "coffee-cup-clicker",
+        "images": [
+          {
+            "label": "Coffee Cup Clicker",
+            "src": "/images/click-catalog/coffee-cup-clicker/1.webp"
+          }
+        ]
+      },
+      {
+        "name": "Coffee and Cream Multi Pack",
+        "slug": "coffee-and-cream-multi-pack",
+        "images": [
+          {
+            "label": "Caps Coffee",
+            "src": "/images/click-catalog/coffee-and-cream-multi-pack/1.webp"
+          },
+          {
+            "label": "Bases Coffee",
+            "src": "/images/click-catalog/coffee-and-cream-multi-pack/2.webp"
+          }
+        ]
+      },
+      {
+        "name": "Coffin Cake Clicker",
+        "slug": "coffin-cake-clicker",
+        "images": [
+          {
+            "label": "Coffin Cake Clicker",
+            "src": "/images/click-catalog/coffin-cake-clicker/1.webp"
+          }
+        ]
+      },
+      {
+        "name": "Condiment Clickers Ketchup and Mustard",
+        "slug": "condiment-clickers-ketchup-and-mustard",
+        "images": [
+          {
+            "label": "Condiment Clickers Ketchup and Mustard",
+            "src": "/images/click-catalog/condiment-clickers-ketchup-and-mustard/1.webp"
+          }
+        ]
+      },
+      {
+        "name": "Creampuff Fidget Clickers",
+        "slug": "creampuff-fidget-clickers",
+        "images": [
+          {
+            "label": "Pixeleena Creampuff Clicker",
+            "src": "/images/click-catalog/creampuff-fidget-clickers/1.webp"
+          },
+          {
+            "label": "Pixeleena Powdered Sugar Top",
+            "src": "/images/click-catalog/creampuff-fidget-clickers/2.webp"
+          },
+          {
+            "label": "Pixeleena Chocolate Dip With Drizzle",
+            "src": "/images/click-catalog/creampuff-fidget-clickers/3.webp"
+          },
+          {
+            "label": "Pixeleena Chocolate Drizzle No Powdered Sugar",
+            "src": "/images/click-catalog/creampuff-fidget-clickers/4.webp"
+          },
+          {
+            "label": "Pixeleena Chocolate Drizzle With Powdered Sugar Top",
+            "src": "/images/click-catalog/creampuff-fidget-clickers/5.webp"
+          },
+          {
+            "label": "Pixeleena Base With Keychain Hole",
+            "src": "/images/click-catalog/creampuff-fidget-clickers/6.webp"
+          },
+          {
+            "label": "Pixeleena Base With No Keychain Hole",
+            "src": "/images/click-catalog/creampuff-fidget-clickers/7.webp"
+          }
+        ]
+      },
+      {
+        "name": "Cupcake and Donut Charm Clickers",
+        "slug": "cupcake-and-donut-charm-clickers",
+        "images": [
+          {
+            "label": "Cupcake and Donut Charm Clickers",
+            "src": "/images/click-catalog/cupcake-and-donut-charm-clickers/1.webp"
+          }
+        ]
+      },
+      {
+        "name": "Cute Banana Keyboard Clicker with Face",
+        "slug": "cute-banana-keyboard-clicker-with-face",
+        "images": [
+          {
+            "label": "obj 2 top",
+            "src": "/images/click-catalog/cute-banana-keyboard-clicker-with-face/1.webp"
+          },
+          {
+            "label": "obj 1 Bottom",
+            "src": "/images/click-catalog/cute-banana-keyboard-clicker-with-face/2.webp"
+          },
+          {
+            "label": "obj 3 Clicker Key",
+            "src": "/images/click-catalog/cute-banana-keyboard-clicker-with-face/3.webp"
+          }
+        ]
+      },
+      {
+        "name": "Dessert Trio Chocolate Strawberry Pancake Pudding",
+        "slug": "dessert-trio-chocolate-strawberry-pancake-pudding",
+        "images": [
+          {
+            "label": "Pancake",
+            "src": "/images/click-catalog/dessert-trio-chocolate-strawberry-pancake-pudding/1.webp"
+          },
+          {
+            "label": "Pudding",
+            "src": "/images/click-catalog/dessert-trio-chocolate-strawberry-pancake-pudding/2.webp"
+          },
+          {
+            "label": "Chocolate strawberry",
+            "src": "/images/click-catalog/dessert-trio-chocolate-strawberry-pancake-pudding/3.webp"
+          }
+        ]
+      },
+      {
+        "name": "Egg Carton Clickers",
+        "slug": "egg-carton-clickers",
+        "images": [
+          {
+            "label": "Egg Carton Clickers",
+            "src": "/images/click-catalog/egg-carton-clickers/1.webp"
+          },
+          {
+            "label": "Eggs",
+            "src": "/images/click-catalog/egg-carton-clickers/2.webp"
+          },
+          {
+            "label": "Carton",
+            "src": "/images/click-catalog/egg-carton-clickers/3.webp"
+          }
+        ]
+      },
+      {
+        "name": "Egg Tart Dimsum Clicker",
+        "slug": "egg-tart-dimsum-clicker",
+        "images": [
+          {
+            "label": "Egg Tart Dimsum Clicker",
+            "src": "/images/click-catalog/egg-tart-dimsum-clicker/1.webp"
+          }
+        ]
+      },
+      {
+        "name": "Heart Shaped Waffle Clickers",
+        "slug": "heart-shaped-waffle-clickers",
+        "images": [
+          {
+            "label": "Heart shaped waffle clickers",
+            "src": "/images/click-catalog/heart-shaped-waffle-clickers/1.webp"
+          }
+        ]
+      },
+      {
+        "name": "Hearts Ladyfinger Tart Clicker",
+        "slug": "hearts-ladyfinger-tart-clicker",
+        "images": [
+          {
+            "label": "Hearts Ladyfinger Tart Clicker",
+            "src": "/images/click-catalog/hearts-ladyfinger-tart-clicker/1.webp"
+          }
+        ]
+      },
+      {
+        "name": "Hot Cocoa Mug Clicker",
+        "slug": "hot-cocoa-mug-clicker",
+        "images": [
+          {
+            "label": "Hot Cocoa Mug Clicker",
+            "src": "/images/click-catalog/hot-cocoa-mug-clicker/1.webp"
+          },
+          {
+            "label": "cup",
+            "src": "/images/click-catalog/hot-cocoa-mug-clicker/2.webp"
+          },
+          {
+            "label": "marshmallow",
+            "src": "/images/click-catalog/hot-cocoa-mug-clicker/3.webp"
+          },
+          {
+            "label": "whipped cream",
+            "src": "/images/click-catalog/hot-cocoa-mug-clicker/4.webp"
+          },
+          {
+            "label": "whipped cream with topper",
+            "src": "/images/click-catalog/hot-cocoa-mug-clicker/5.webp"
+          },
+          {
+            "label": "whipped cream with sprikles",
+            "src": "/images/click-catalog/hot-cocoa-mug-clicker/6.webp"
+          },
+          {
+            "label": "whipped cream with gingerbread",
+            "src": "/images/click-catalog/hot-cocoa-mug-clicker/7.webp"
+          },
+          {
+            "label": "cap",
+            "src": "/images/click-catalog/hot-cocoa-mug-clicker/8.webp"
+          },
+          {
+            "label": "base",
+            "src": "/images/click-catalog/hot-cocoa-mug-clicker/9.webp"
+          }
+        ]
+      },
+      {
+        "name": "Ice Cream Clicker",
+        "slug": "ice-cream-clicker",
+        "images": [
+          {
+            "label": "Ice Cream Clicker",
+            "src": "/images/click-catalog/ice-cream-clicker/1.webp"
+          }
+        ]
+      },
+      {
+        "name": "Kawaii Coffee Clicker Toy",
+        "slug": "kawaii-coffee-clicker-toy",
+        "images": [
+          {
+            "label": "Coffee Cup Button Profile",
+            "src": "/images/click-catalog/kawaii-coffee-clicker-toy/1.webp"
+          },
+          {
+            "label": "Coffee Cup Button Style One",
+            "src": "/images/click-catalog/kawaii-coffee-clicker-toy/2.webp"
+          },
+          {
+            "label": "Coffee Cup Button Style Two",
+            "src": "/images/click-catalog/kawaii-coffee-clicker-toy/3.webp"
+          },
+          {
+            "label": "Coffee Cup Button Style Three",
+            "src": "/images/click-catalog/kawaii-coffee-clicker-toy/4.webp"
+          }
+        ]
+      },
+      {
+        "name": "Latte Clickers",
+        "slug": "latte-clickers",
+        "images": [
+          {
+            "label": "Latte Clickers",
+            "src": "/images/click-catalog/latte-clickers/1.webp"
+          },
+          {
+            "label": "Cup",
+            "src": "/images/click-catalog/latte-clickers/2.webp"
+          },
+          {
+            "label": "Coffee Liquid",
+            "src": "/images/click-catalog/latte-clickers/3.webp"
+          },
+          {
+            "label": "EZ Clicker Inserter",
+            "src": "/images/click-catalog/latte-clickers/4.webp"
+          }
+        ]
+      },
+      {
+        "name": "Ludo Avocado Clicker",
+        "slug": "ludo-avocado-clicker",
+        "images": [
+          {
+            "label": "Ludo Avocado Clicker",
+            "src": "/images/click-catalog/ludo-avocado-clicker/1.webp"
+          },
+          {
+            "label": "Seed",
+            "src": "/images/click-catalog/ludo-avocado-clicker/2.webp"
+          },
+          {
+            "label": "Skin",
+            "src": "/images/click-catalog/ludo-avocado-clicker/3.webp"
+          },
+          {
+            "label": "Inside",
+            "src": "/images/click-catalog/ludo-avocado-clicker/4.webp"
+          }
+        ]
+      },
+      {
+        "name": "Macaron Clicker and Keychain",
+        "slug": "macaron-clicker-and-keychain",
+        "images": [
+          {
+            "label": "Macaron Clicker and Keychain",
+            "src": "/images/click-catalog/macaron-clicker-and-keychain/1.webp"
+          },
+          {
+            "label": "Macaron Clicker & Keychain Top",
+            "src": "/images/click-catalog/macaron-clicker-and-keychain/2.webp"
+          },
+          {
+            "label": "Macaron Clicker & Keychain White",
+            "src": "/images/click-catalog/macaron-clicker-and-keychain/3.webp"
+          },
+          {
+            "label": "Macaron Clicker & Keychain Bottom",
+            "src": "/images/click-catalog/macaron-clicker-and-keychain/4.webp"
+          }
+        ]
+      },
+      {
+        "name": "Mate Drink Clicker",
+        "slug": "mate-drink-clicker",
+        "images": [
+          {
+            "label": "Mate Drink Clicker",
+            "src": "/images/click-catalog/mate-drink-clicker/1.webp"
+          }
+        ]
+      },
+      {
+        "name": "Mini Clicker Cat Fidget",
+        "slug": "mini-clicker-cat-fidget",
+        "images": [
+          {
+            "label": "Mini Clicker Cat Fidget",
+            "src": "/images/click-catalog/mini-clicker-cat-fidget/1.webp"
+          },
+          {
+            "label": "Clicker cat mini",
+            "src": "/images/click-catalog/mini-clicker-cat-fidget/2.webp"
+          },
+          {
+            "label": "Clicker cat mini base",
+            "src": "/images/click-catalog/mini-clicker-cat-fidget/3.webp"
+          }
+        ]
+      },
+      {
+        "name": "Pressy Pasta Clickers",
+        "slug": "pressy-pasta-clickers",
+        "images": [
+          {
+            "label": "Pressy Pasta Clickers",
+            "src": "/images/click-catalog/pressy-pasta-clickers/1.webp"
+          },
+          {
+            "label": "Ravioli Clicker",
+            "src": "/images/click-catalog/pressy-pasta-clickers/2.webp"
+          },
+          {
+            "label": "Girasoli Clicke r",
+            "src": "/images/click-catalog/pressy-pasta-clickers/3.webp"
+          },
+          {
+            "label": "Mezzelune Clicker",
+            "src": "/images/click-catalog/pressy-pasta-clickers/4.webp"
+          },
+          {
+            "label": "EZ Clicker Inserter",
+            "src": "/images/click-catalog/pressy-pasta-clickers/5.webp"
+          }
+        ]
+      },
+      {
+        "name": "Smores TicTacToe Clicker",
+        "slug": "smores-tictactoe-clicker",
+        "images": [
+          {
+            "label": "Smores TicTacToe Clicker",
+            "src": "/images/click-catalog/smores-tictactoe-clicker/1.webp"
+          }
+        ]
+      },
+      {
+        "name": "Soup Dumpling Dimsum Clicker",
+        "slug": "soup-dumpling-dimsum-clicker",
+        "images": [
+          {
+            "label": "Soup Dumpling Dimsum Clicker",
+            "src": "/images/click-catalog/soup-dumpling-dimsum-clicker/1.webp"
+          }
+        ]
+      },
+      {
+        "name": "Sundae Fidget Clicker",
+        "slug": "sundae-fidget-clicker",
+        "images": [
+          {
+            "label": "Sundae Fidget Clicker",
+            "src": "/images/click-catalog/sundae-fidget-clicker/1.webp"
+          },
+          {
+            "label": "IceCream 1",
+            "src": "/images/click-catalog/sundae-fidget-clicker/2.webp"
+          },
+          {
+            "label": "IceCream 2",
+            "src": "/images/click-catalog/sundae-fidget-clicker/3.webp"
+          },
+          {
+            "label": "IceCream MultiColorOptimized",
+            "src": "/images/click-catalog/sundae-fidget-clicker/4.webp"
+          },
+          {
+            "label": "Sundae Cup No Inclusions No Keychain",
+            "src": "/images/click-catalog/sundae-fidget-clicker/5.webp"
+          },
+          {
+            "label": "Sundae Cup All Inclusions No Keychain",
+            "src": "/images/click-catalog/sundae-fidget-clicker/6.webp"
+          },
+          {
+            "label": "Sundae Cup No Inclusions With Keychain",
+            "src": "/images/click-catalog/sundae-fidget-clicker/7.webp"
+          },
+          {
+            "label": "Sundae Cup AlL Inclusions With Keychain",
+            "src": "/images/click-catalog/sundae-fidget-clicker/8.webp"
+          }
+        ]
+      },
+      {
+        "name": "Valentines Vintage Cake Clicker",
+        "slug": "valentines-vintage-cake-clicker",
+        "images": [
+          {
+            "label": "Valentines Vintage Cake Clicker",
+            "src": "/images/click-catalog/valentines-vintage-cake-clicker/1.webp"
+          }
+        ]
+      }
+    ]
+  }
+]
