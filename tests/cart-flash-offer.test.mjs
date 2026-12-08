@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { activeCartFlashOffer, flashPrice, parseCartFlashOffer, parseReunionOfferDate, reunionOfferDate } from "../lib/cart-flash-offer.ts";
+import { SHIPPING_PROMO_END, isShippingPromo, shippingPromoSavings, activeCartFlashOffer, flashPrice, parseCartFlashOffer, parseReunionOfferDate, reunionOfferDate } from "../lib/cart-flash-offer.ts";
 import { cartFlashDeadline, createCartFlashCookie } from "../lib/cart-flash-cookie.ts";
 
 const startsAt = parseReunionOfferDate("2026-12-02T10:00");
@@ -45,4 +45,14 @@ test("signed browser claim preserves its deadline and rejects tampering or anoth
     if (prior === undefined) delete process.env.AUTH_SECRET;
     else process.env.AUTH_SECRET = prior;
   }
+});
+
+test("LIVRAISON50 only halves eligible shipping and uses the campaign end in Reunion", () => {
+  assert.equal(isShippingPromo(" livraison50 "), true);
+  assert.equal(isShippingPromo("LIVRAISON500"), false);
+  assert.equal(shippingPromoSavings(590, true), 295);
+  assert.equal(shippingPromoSavings(589, true), 294);
+  assert.equal(shippingPromoSavings(590, false), 0);
+  assert.equal(shippingPromoSavings(0, true), 0);
+  assert.equal(reunionOfferDate(SHIPPING_PROMO_END), "2026-12-09T10:19:00");
 });

@@ -46,3 +46,15 @@ export function parseReunionOfferDate(value: string) {
   const timestamp = Date.parse(local + "+04:00");
   return Number.isFinite(timestamp) && reunionOfferDate(timestamp) === local ? timestamp : NaN;
 }
+
+export const SHIPPING_PROMO_CODE = "LIVRAISON50";
+export const SHIPPING_PROMO_END = Date.parse("2026-12-09T10:19:00+04:00");
+
+export function isShippingPromo(value: string) {
+  return value.trim().toUpperCase() === SHIPPING_PROMO_CODE;
+}
+
+export function shippingPromoSavings(shippingCents: number, eligible: boolean) {
+  if (!eligible || shippingCents <= 0) return 0;
+  return shippingCents - flashPrice(shippingCents, 50);
+}

@@ -18,7 +18,7 @@ import { holderCartShipping, HOLDER_CART_PRODUCT_ID } from "@/lib/holder-cart";
 
 import Link from "next/link";
 import CartRewards from "@/components/cart/CartRewards";
-import { CartFlashBanner, flashProductSavings, useCartFlashOffer } from "@/components/cart/CartFlashOffer";
+import { CartFlashBanner, flashProductSavings, useCartFlashOffer, useShippingPromo } from "@/components/cart/CartFlashOffer";
 import { flashPrice } from "@/lib/cart-flash-offer";
 import { rewardDiscount } from "@/lib/rewards";
 import CartNameGift from "@/components/cart/CartNameGift";
@@ -145,16 +145,17 @@ export default function CheckoutForm({
           : shippingEstimate.priceCents;
   const shippingCents = holderCartShipping(standardShippingCents, holderItems.map(item => item.holderShippingCents ?? 0), holderItems.length < items.length, Boolean(isPickup));
   const flashEligible = items.length > 0 && !holderItems.length;
+  const shippingPromo = useShippingPromo(manualPromoCode, shippingCents, flashEligible && !shippingError && !isPickup);
   const { claim, secondsLeft, dismiss: dismissFlash } = useCartFlashOffer(flashEligible && !shippingError && shippingCents > 0, flashEligible && subtotalCents > 0);
-  const shippingSavings = claim?.target === "shipping" && secondsLeft ? shippingCents - flashPrice(shippingCents, claim.percent) : 0;
-  const productSavings = claim?.target === "products" && secondsLeft ? flashProductSavings(items, claim.percent) : 0;
+  const shippingSavings = !shippingPromo.selected && claim?.target === "shipping" && secondsLeft ? shippingCents - flashPrice(shippingCents, claim.percent) : 0;
+  const productSavings = !shippingPromo.selected && claim?.target === "products" && secondsLeft ? flashProductSavings(items, claim.percent) : 0;
   const flashSavings = shippingSavings + productSavings;
   const promoSubtotalCents = subtotalCents - productSavings;
   const promoCode = manualPromoCode || (rewardDiscount(rewardCode, promoSubtotalCents) ? rewardCode : "");
   const blackFridayGiftEligible = isBlackFridayCode(promoCode) && items.some((item) => item.slug === MONSTER_SLUG);
   const giftEligible = nameGiftEnabled || gtaGiftEligible || blackFridayGiftEligible;
   const rewardDiscountCents = rewardDiscount(promoCode, promoSubtotalCents);
-  const totalCents = promoSubtotalCents + shippingCents - shippingSavings - rewardDiscountCents;
+  const totalCents = promoSubtotalCents + shippingCents - shippingSavings - rewardDiscountCents - shippingPromo.savings;
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -235,7 +236,7 @@ export default function CheckoutForm({
 
   return (
     <form onSubmit={submit} className="mt-10 grid gap-8 lg:grid-cols-[minmax(0,1fr)_400px]">
-      {claim && <div className="lg:col-span-2"><CartFlashBanner claim={claim} secondsLeft={secondsLeft} savings={flashSavings} /></div>}
+      {claim && !shippingPromo.selected && <div className="lg:col-span-2"><CartFlashBanner claim={claim} secondsLeft={secondsLeft} savings={flashSavings} /></div>}
       {giftEligible && <CartNameGift value={giftName} onChange={setGiftName} {...(gtaGiftEligible ? {
         title: "Ton porte-clés GTA 6 + ton prénom offerts !",
         description: "Le porte-clés GTA VI rose et bleu est ajouté gratuitement. Choisis aussi le prénom de ton second porte-clés offert, en police GTA. Une paire par commande.",
@@ -447,7 +448,7 @@ export default function CheckoutForm({
             placeholder="Facultatif"
           />
           <span className="mt-2 block text-xs text-ink-faint">
-            Les codes actifs configurés dans le tableau de bord sont appliqués au paiement.
+            {shippingPromo.selected ? shippingPromo.expired ? "Ce code a expiré." : shippingPromo.savings ? "Code appliqué : −50 % sur la livraison." : "Ce code nécessite une livraison payante éligible." : "Les codes actifs configurés dans le tableau de bord sont appliqués au paiement."}
           </span>
         </label>
       </section>
@@ -577,6 +578,7 @@ export default function CheckoutForm({
               {shippingError ? "À déterminer" : shippingCents === 0 ? "Offerte" : formatPrice(shippingCents)}
             </span>
           </div>
+          {shippingPromo.savings > 0 && <div className="flex justify-between font-semibold"><span>LIVRAISON50 · livraison −50 %</span><span>−{formatPrice(shippingPromo.savings)}</span></div>}
           {flashSavings > 0 && <div className="flex justify-between font-semibold"><span>Offre flash {shippingSavings ? "livraison" : "articles"}</span><span>−{formatPrice(flashSavings)}</span></div>}
           {rewardDiscountCents > 0 && <div className="flex justify-between font-semibold"><span>Récompense</span><span>−{formatPrice(rewardDiscountCents)}</span></div>}
           <div className="flex items-center justify-between border-t border-sand/70 pt-4">

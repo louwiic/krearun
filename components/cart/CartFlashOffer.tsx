@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { flashPrice, type CartFlashClaim } from "@/lib/cart-flash-offer";
+import { isShippingPromo, SHIPPING_PROMO_END, shippingPromoSavings, flashPrice, type CartFlashClaim } from "@/lib/cart-flash-offer";
 import { formatPrice } from "@/lib/format";
 import { cartDiscountQuantity, cartUnitPriceCents } from "@/lib/quantity-discounts";
 import type { CartItem } from "@/lib/types";
@@ -78,4 +78,16 @@ export function CartFlashBanner({ claim, secondsLeft, savings }: {
       <span role="timer" aria-label="Temps restant" className="shrink-0 rounded-lg bg-ink px-2.5 py-1.5 text-sm font-bold tabular-nums text-cream">{remaining}</span>
     </section>
   );
+}
+
+export function useShippingPromo(code: string, shippingCents: number, eligible: boolean) {
+  const [expiresAtReached, setExpiresAtReached] = useState(() => Date.now() >= SHIPPING_PROMO_END);
+  useEffect(() => {
+    if (expiresAtReached) return;
+    const timeout = setTimeout(() => setExpiresAtReached(true), Math.max(0, SHIPPING_PROMO_END - Date.now()));
+    return () => clearTimeout(timeout);
+  }, [expiresAtReached]);
+  const selected = isShippingPromo(code);
+  const savings = selected && !expiresAtReached ? shippingPromoSavings(shippingCents, eligible) : 0;
+  return { selected, savings, expired: expiresAtReached };
 }

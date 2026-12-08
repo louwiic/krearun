@@ -18,7 +18,7 @@ import { isBlackFridayCode } from "@/lib/black-friday";
 import { LEGAL_VERSION } from "@/lib/legal";
 import { NextRequest, NextResponse } from "next/server";
 import { CART_FLASH_COOKIE, cartFlashDeadline } from "@/lib/cart-flash-cookie";
-import { activeCartFlashOffer, flashPrice } from "@/lib/cart-flash-offer";
+import { activeCartFlashOffer, flashPrice, isShippingPromo, SHIPPING_PROMO_CODE, SHIPPING_PROMO_END, shippingPromoSavings } from "@/lib/cart-flash-offer";
 import type Stripe from "stripe";
 import { getProductById, getSettings, getNosLogo, getInventoryColors } from "@/lib/store";
 import { getStripe, stripeConfigured } from "@/lib/stripe";
@@ -454,6 +454,17 @@ async function prepareCheckout(req: NextRequest) {
   }
   if (holderDemo) return NextResponse.json({ simulation: true, subtotalCents, shippingCents, totalCents: subtotalCents + shippingCents });
 
+  const shippingCode = isShippingPromo(promoCode);
+  let shippingCodeSavings = 0;
+  if (shippingCode) {
+    promoCode = SHIPPING_PROMO_CODE;
+    if (requestedAt >= SHIPPING_PROMO_END) return NextResponse.json({ code: "PROMO_INELIGIBLE", error: "Le code LIVRAISON50 a expiré." }, { status: 400 });
+    shippingCodeSavings = shippingPromoSavings(shippingCents, !holderRequests.size && !pickupPoint);
+    if (!shippingCodeSavings) return NextResponse.json({ code: "PROMO_INELIGIBLE", error: "LIVRAISON50 nécessite une livraison payante éligible." }, { status: 400 });
+    flashOfferId = "";
+    shippingCents -= shippingCodeSavings;
+    if (metropolitan) metropolitan = { ...metropolitan, priceCents: shippingCents };
+  }
   const flashOffer = flashOfferId ? activeCartFlashOffer(settings.cart_flash_offer_json, requestedAt) : null;
   if (flashOfferId) {
     const deadline = cartFlashDeadline(req.cookies.get(CART_FLASH_COOKIE)?.value, flashOfferId);
@@ -482,7 +493,7 @@ async function prepareCheckout(req: NextRequest) {
     if (reward) {
       if (!rewardDiscount(promoCode, subtotalCents)) return NextResponse.json({ code: "PROMO_INELIGIBLE", error: `Récompense non applicable : ${reward.condition.toLowerCase()}, hors livraison et après remises automatiques.` }, { status: 400 });
       discounts.push({ coupon: await checkoutRewardCoupon(stripe, reward) });
-    } else if (promoCode) {
+    } else if (promoCode && !shippingCode) {
       const promotionCodes = await stripe.promotionCodes.list({
         code: promoCode,
         active: true,
@@ -512,7 +523,7 @@ async function prepareCheckout(req: NextRequest) {
           shipping_rate_data: {
             type: "fixed_amount",
             fixed_amount: { amount: shippingCents, currency: "eur" },
-            display_name: flashOffer?.target === "shipping" ? `Livraison · Offre flash −${flashOffer.percent} %` : holderRequests.size && !pickupPoint ? (shippingCents === 0 ? "Livraison offerte" : "Livraison groupée") : metropolitan ? (metropolitan.priceCents === 0 ? "Livraison offerte · métropole" : metropolitan.label) : pickupPoint
+            display_name: shippingCode ? "Livraison · LIVRAISON50 −50 %" : flashOffer?.target === "shipping" ? `Livraison · Offre flash −${flashOffer.percent} %` : holderRequests.size && !pickupPoint ? (shippingCents === 0 ? "Livraison offerte" : "Livraison groupée") : metropolitan ? (metropolitan.priceCents === 0 ? "Livraison offerte · métropole" : metropolitan.label) : pickupPoint
               ? `Retrait · ${pickupPoint.name}`
               : freeShipping
                 ? "Envoi offert"
@@ -549,6 +560,7 @@ async function prepareCheckout(req: NextRequest) {
         pickupPointName: pickupPoint?.name ?? "",
         pickupPointAddress: pickupPoint?.address ?? "",
         pickupPointSchedule: pickupPoint?.schedule ?? "",
+        ...(shippingCode ? { shippingPromoSavingsCents: String(shippingCodeSavings) } : {}),
         promoCode,
         orderNote,
         ...(gtaGiftEligible ? { giftOffer: GTA_GIFT_OFFER, ...(giftName ? { giftName } : {}) } : giftName ? { giftName, giftOffer: "name_keychain_v1" } : {}),
