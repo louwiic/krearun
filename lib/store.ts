@@ -1081,6 +1081,7 @@ const DEFAULT_SETTINGS: Settings = {
   express_offer_cta: "Je choisis mon cadeau",
   express_offer_href: "/boutique",
   announcement: "",
+  announcement_speed: "slow",
   categories_json: JSON.stringify(DEFAULT_STORE_CATEGORIES),
   homepage_mode: "single_product",
   homepage_featured_product_slug: "porte-canette-monster",
@@ -1127,10 +1128,10 @@ export async function getSettings(): Promise<Settings> {
 }
 
 export async function saveSettings(patch: Partial<Settings>): Promise<Settings> {
-  const jsonFields = (["homepage_highlight_json", "cart_flash_offer_json"] as const).filter(name => name in patch);
-  if (jsonFields.length) {
+  const textFields = (["homepage_highlight_json", "cart_flash_offer_json", "announcement_speed"] as const).filter(name => name in patch);
+  if (textFields.length) {
     const schema = await pb<{fields:{name:string;[key:string]:unknown}[]}>("/collections/settings");
-    const missing = jsonFields.filter(name => !schema.fields.some(field => field.name === name));
+    const missing = textFields.filter(name => !schema.fields.some(field => field.name === name));
     if (missing.length) await pb("/collections/settings", { method: "PATCH", body: { fields: [...schema.fields, ...missing.map(name => ({ name, type: "text", max: 10000 }))] } });
   }
   if (Object.keys(patch).some(key => key.startsWith("express_offer_") || key === "cart_name_gift_enabled" || key === "cart_email_reminder_enabled" || key === "cart_browser_reminder_enabled")) {

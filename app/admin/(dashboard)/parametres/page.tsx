@@ -1,3 +1,4 @@
+import { announcementSpeed, announcementSpeeds } from "@/lib/announcement";
 import HomeHighlightSettings from "@/components/admin/HomeHighlightSettings";
 import { parseHomeHighlight } from "@/lib/home-highlight";
 import SiteSkinSettings from "@/components/admin/SiteSkinSettings";
@@ -98,6 +99,14 @@ export default async function AdminParametresPage() {
             <label className="sm:col-span-2">
               <span className={label}>Bandeau d’annonce (vide = masqué)</span>
               <input name="announcement" defaultValue={settings.announcement} className={field} placeholder="✿ Livraison offerte dès 60 €" />
+            </label>
+            <label className="sm:col-span-2">
+              <span className={label}>Vitesse de défilement du bandeau</span>
+              <select name="announcement_speed" defaultValue={announcementSpeed(settings.announcement_speed)} className={field}>
+                {Object.entries(announcementSpeeds).map(([value, speed]) => (
+                  <option key={value} value={value}>{speed.label}</option>
+                ))}
+              </select>
             </label>
             <label className="sm:col-span-2">
               <span className={label}>Instagram (URL)</span>

@@ -230,6 +230,7 @@ export interface Settings {
   express_offer_cta: string;
   express_offer_href: string;
   announcement: string;
+  announcement_speed: string;
   categories_json: string;
   homepage_mode: "catalog" | "single_product";
   homepage_featured_product_slug: string;

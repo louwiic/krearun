@@ -1,3 +1,5 @@
+import AnnouncementBar from "@/components/site/AnnouncementBar";
+import { announcementSpeed, announcementSpeeds } from "@/lib/announcement";
 import RewardsLauncher from "@/components/site/RewardsLauncher";
 import CartReturnReminder from "@/components/cart/CartReturnReminder";
 import { ColorAvailabilityProvider } from "@/components/product/ColorAvailabilityProvider";
@@ -39,22 +41,7 @@ export default async function SiteLayout({
         </span>
         🎮 KréaGame — acheter en jouant !
       </Link>
-      {announcement && (
-        <div className="marquee-mask bg-terra py-2 text-ink">
-          <div className="marquee-track text-[11px] font-bold uppercase tracking-[0.18em]">
-            {[0, 1].map((dup) => (
-              <span key={dup} aria-hidden={dup === 1} className="flex shrink-0 items-center">
-                {Array.from({ length: 6 }).map((_, i) => (
-                  <span key={i} className="flex items-center">
-                    <span className="px-6">{announcement}</span>
-                    <span className="text-ink/60">✦</span>
-                  </span>
-                ))}
-              </span>
-            ))}
-          </div>
-        </div>
-      )}
+      {announcement && <AnnouncementBar text={announcement} pixelsPerSecond={announcementSpeeds[announcementSpeed(settings.announcement_speed)].pixelsPerSecond} />}
       <Navbar categories={categories} />
       {settings.cart_browser_reminder_enabled && <CartReturnReminder />}
       {activeSiteSkin(settings) === "halloween" && <SeasonalSkinBanner />}

@@ -1,5 +1,6 @@
 "use server";
 
+import { announcementSpeed } from "@/lib/announcement";
 import { parseHomeHighlight, highlightMediaUrl } from "@/lib/home-highlight";
 import { setAdminNotice } from "@/lib/admin-notice";
 import { parseMetropolitanShipping } from "@/lib/metropolitan-shipping";
@@ -697,6 +698,7 @@ export async function saveSettingsAction(formData: FormData) {
     express_offer_cta: String(formData.get("express_offer_cta") ?? "").trim().slice(0, 60),
     express_offer_href: String(formData.get("express_offer_href") ?? "").trim(),
     store_name: String(formData.get("store_name") ?? "").trim(),
+    ...(formData.has("announcement_speed") && { announcement_speed: announcementSpeed(formData.get("announcement_speed")) }),
     announcement: String(formData.get("announcement") ?? "").trim(),
     homepage_mode:
       formData.get("homepage_mode") === "catalog" ? "catalog" : "single_product",
