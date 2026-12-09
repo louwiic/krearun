@@ -9,6 +9,14 @@ export default function AdminDocumentsPage() {
     <div className="mx-auto max-w-5xl">
       <h1 className="font-display text-3xl font-semibold">Doc</h1>
       <p className="mt-2 text-sm text-ink-soft">Vos cartes de remerciement, votre charte graphique et vos documents de référence.</p>
+      <section id="mediation" className="my-6 rounded-2xl border border-sand bg-cream p-5">
+        <h2 className="text-lg font-semibold">Attestation de médiation de la consommation</h2>
+        <p className="mt-2 text-sm text-ink-soft">Loïc Batonnet EI · 9 décembre 2026 · PDF</p>
+        <div className="mt-4 flex flex-wrap gap-3">
+          <a href="/api/admin/doc/attestation-mediation" target="_blank" rel="noopener noreferrer" className="rounded-full border border-sand px-4 py-2 text-sm font-semibold">Ouvrir le PDF</a>
+          <a href="/api/admin/doc/attestation-mediation?download=1" download className="rounded-full bg-ink px-4 py-2 text-sm font-semibold text-cream">Télécharger</a>
+        </div>
+      </section>
       <ThankYouCardsEditor />
       <div className="mt-8 grid gap-6 lg:grid-cols-2">
         {ADMIN_DOCUMENTS.map((document) => {

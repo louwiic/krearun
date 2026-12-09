@@ -1466,3 +1466,8 @@ export async function downloadPostageDocument(record:import('./postage-labels').
  const filename=record[type];if(!filename)return null;const {token}=await pb<{token:string}>('/files/token',{method:'POST'});
  const response=await fetch(`${PB_URL}/api/files/postage_labels/${record.id}/${encodeURIComponent(filename)}?token=${encodeURIComponent(token)}`,{cache:'no-store'});if(!response.ok)throw Error('Document privé indisponible.');return response;
 }
+
+export async function getMediationCertificate(): Promise<Uint8Array<ArrayBuffer>> {
+  const record = await pb<{ pdf_base64: string }>("/collections/admin_documents/records/mediation261209?fields=pdf_base64");
+  return Uint8Array.from(Buffer.from(record.pdf_base64, "base64"));
+}
