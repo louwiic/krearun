@@ -38,6 +38,7 @@ const additions = [
   { name: "orderedAt", type: "date" },
   { name: "dueDate", type: "date" },
   { name: "urgent", type: "bool" },
+  { name: "needsFollowUp", type: "bool" },
 ];
 for (const addition of additions) {
   const current = fields.find((field) => field.name === addition.name);

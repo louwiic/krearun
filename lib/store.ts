@@ -715,6 +715,7 @@ function mapOrder(r: PbOrder): Order {
     orderedAt: r.orderedAt ? toIso(r.orderedAt) : toIso(r.created),
     dueDate: r.dueDate ? toIso(r.dueDate) : "",
     urgent: r.urgent || false,
+    needsFollowUp: r.needsFollowUp === true,
     createdAt: toIso(r.created),
     updatedAt: toIso(r.updated),
   };

@@ -304,3 +304,17 @@ test("manual photos are saved without changing items or payments, and unsafe add
   assert.match((await f.actions.saveManualOrderAction({}, data)).error, /photo invalide/);
   assert.equal(f.mutations(), before);
 });
+
+test("relancer et traiter une sélection conserve les statuts et ne contacte aucun client", async () => {
+  const { actions, store, records, statusEmails, setAuthorized } = fixture();
+  const order = await store.createOrder({ status: "ready", paymentStatus: "deposit" });
+  setAuthorized(false);
+  await assert.rejects(actions.setOrderFollowUpAction([order.id], true), /login/);
+  setAuthorized(true);
+  for (const flag of [true, true, false]) {
+    const result = await actions.setOrderFollowUpAction([order.id, order.id], flag);
+    assert.ok(result.message);
+    assert.deepEqual(records.get(order.id), { ...order, needsFollowUp: flag });
+  }
+  assert.equal(statusEmails.length, 0);
+});

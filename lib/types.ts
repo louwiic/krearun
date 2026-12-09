@@ -188,6 +188,7 @@ export interface Order {
   orderedAt: string;
   dueDate: string;
   urgent: boolean;
+  needsFollowUp?: boolean;
   createdAt: string;
   updatedAt: string;
 }
@@ -208,6 +209,7 @@ export type OrderManagementFields = Pick<
   | "orderedAt"
   | "dueDate"
   | "urgent"
+  | "needsFollowUp"
 >;
 
 export type CreateOrderInput = Omit<

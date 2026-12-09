@@ -8,10 +8,11 @@ import { orderDateKey } from "@/lib/order-list";
 
 export const dynamic = "force-dynamic";
 
-export default async function AdminCommandesPage() {
+export default async function AdminCommandesPage({ searchParams }: { searchParams: Promise<{ vue?: string }> }) {
   if (!(await isAdmin())) redirect("/admin/login");
   const [orders, products, colors] = await Promise.all([
     getOrders(), getProducts({ includeInactive: true }), getInventoryColors({ includeInactive: true }),
   ]);
-  return <OrdersManager imageProducts={orderImageProducts(products)} orders={orders} colorCatalog={buildOrderColorCatalog(products, colors)} today={orderDateKey(new Date())} />;
+  const followUpOnly = (await searchParams).vue === "relances";
+  return <OrdersManager key={String(followUpOnly)} followUpOnly={followUpOnly} imageProducts={orderImageProducts(products)} orders={orders} colorCatalog={buildOrderColorCatalog(products, colors)} today={orderDateKey(new Date())} />;
 }

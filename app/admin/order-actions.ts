@@ -230,6 +230,27 @@ export async function quickOrderAction(
   }
 }
 
+export async function setOrderFollowUpAction(ids: string[], needsFollowUp: boolean): Promise<OrderActionResult> {
+  await authorize();
+  if (!Array.isArray(ids) || !ids.length || ids.length > 100 || typeof needsFollowUp !== "boolean" ||
+      !ids.every(id => typeof id === "string" && /^[a-z0-9]{15}$/.test(id))) {
+    return { error: "Sélection invalide (maximum 100 commandes)." };
+  }
+  let saved = 0;
+  try {
+    for (const id of new Set(ids)) {
+      const updated = await updateManagedOrder(id, { needsFollowUp });
+      if (updated.needsFollowUp !== needsFollowUp) throw new Error("Le suivi des relances est indisponible.");
+      saved++;
+    }
+    return { message: needsFollowUp ? `${saved} commande(s) à retrouver dans « À relancer ».` : `${saved} relance(s) traitée(s).` };
+  } catch (error) {
+    return { error: `${saved} commande(s) mise(s) à jour. ${safeError(error)}` };
+  } finally {
+    refresh();
+  }
+}
+
 export async function bulkProductionAction(
   ids: string[],
   status: string,

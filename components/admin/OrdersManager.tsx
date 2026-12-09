@@ -17,6 +17,7 @@ import OrdersTableView from "./OrdersTableView";
 import AddressLabelsButton from "./AddressLabelsButton";
 import {
   bulkProductionAction,
+  setOrderFollowUpAction,
   importCrmOrdersAction,
   quickOrderAction,
   type OrderActionResult,
@@ -324,17 +325,19 @@ function ImportPanel() {
 
 export default function OrdersManager({
   imageProducts = [],
+  followUpOnly = false,
   orders,
   today,
   colorCatalog,
 }: {
   orders: Order[];
+  followUpOnly?: boolean;
   today: string;
   imageProducts?: OrderImageProduct[];
   colorCatalog?: OrderColorCatalog;
 }) {
   const [search, setSearch] = useState("");
-  const [statuses, setStatuses] = useState<string[]>([
+  const [statuses, setStatuses] = useState<string[]>(followUpOnly ? [] : [
     "review",
     "pending",
     "preparing",
@@ -343,7 +346,7 @@ export default function OrdersManager({
   const [payments, setPayments] = useState<string[]>([]);
   const [source, setSource] = useState("");
   const [month, setMonth] = useState(today.slice(0, 7));
-  const [dateMode, setDateMode] = useState<OrderDateFilter["mode"]>("range");
+  const [dateMode, setDateMode] = useState<OrderDateFilter["mode"]>(followUpOnly ? "all" : "range");
   const [dateFrom, setDateFrom] = useState(() => recentOrderDateRange(today).from);
   const [dateTo, setDateTo] = useState(today);
   const [page, setPage] = useState(1);
@@ -362,6 +365,7 @@ export default function OrdersManager({
       orders.filter((order) => {
         const haystack = normalize(orderSearchText(order));
         return (
+          (!followUpOnly || order.needsFollowUp) &&
           (!search || haystack.includes(normalize(search))) &&
           matchesSelectedStatus(productionStatus(order.status), statuses) &&
           matchesSelectedStatus(order.paymentStatus, payments) &&
@@ -378,6 +382,7 @@ export default function OrdersManager({
       }),
     [
       orders,
+      followUpOnly,
       search,
       statuses,
       payments,
@@ -686,6 +691,15 @@ export default function OrdersManager({
           </Link>
         </div>
       </div>
+      <nav aria-label="Vues des commandes" className="flex flex-wrap gap-2">
+        {[
+          { href: "/admin/commandes", label: "Commandes", active: !followUpOnly },
+          { href: "/admin/commandes?vue=relances", label: `À relancer (${orders.filter(order => order.needsFollowUp).length})`, active: followUpOnly },
+        ].map(tab => (
+          <Link key={tab.href} href={tab.href} aria-current={tab.active ? "page" : undefined}
+            className={tab.active ? "rounded-full bg-ink px-4 py-2 text-sm font-semibold text-cream" : button}>{tab.label}</Link>
+        ))}
+      </nav>
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
         {stats.map((stat) => (
           <div
@@ -879,7 +893,8 @@ export default function OrdersManager({
               setPayments([]);
               setSource("");
               setMonth(orderDateKey(new Date()).slice(0, 7));
-              showRecentOrders();
+              if (followUpOnly) { setDateMode("all"); resetPage(); }
+              else showRecentOrders();
               setUrgent(false);
               setUnsettled(false);
             }}
@@ -923,6 +938,18 @@ export default function OrdersManager({
           <span className="text-sm font-semibold">
             {selectedVisible.length} sélectionnée(s), toutes pages confondues
           </span>
+          <button type="button" className={button} disabled={pending || selectedVisible.length > 100}
+            onClick={() => startTransition(async () => {
+              try {
+                const result = await setOrderFollowUpAction(selectedVisible.map(order => order.id), !followUpOnly);
+                setNotice(result);
+                if (!result.error) setSelected([]);
+              } catch {
+                setNotice({ error: "Relance non confirmée. Actualise la liste avant de réessayer." });
+              }
+            })}>
+            {followUpOnly ? "Marquer comme traitée" : "Relancer"}
+          </button>
           <select
             aria-label="Statut à appliquer à la sélection"
             value={bulk}
