@@ -1,5 +1,7 @@
 /** Public business details and contractual text. Keep published versions immutable. */
-export const LEGAL_VERSION = "2026-10-20";
+export const LEGAL_VERSION = "2026-12-09";
+export const CGV_DATE = "9 décembre 2026";
+export const MEDIATOR_URL = "https://www.mediateur-consommation-smp.fr/";
 export const LEGAL_DATE = "20 octobre 2026";
 export const BUSINESS = {
   name: "Loïc Batonnet", tradeName: "Kréarun", status: "Entrepreneur individuel",
@@ -52,7 +54,9 @@ export const LEGAL_SECTIONS = [
   ] },
   { title: "11. Réclamations, médiation et droit applicable", paragraphs: [
     `Pour une réclamation, le client peut écrire à ${BUSINESS.email} ou à ${BUSINESS_ADDRESS}. L’atelier vise une réponse sous 48 heures ouvrées. Cette démarche ne suspend ni ne réduit les droits et délais légaux du consommateur.`,
-    "L’adhésion à un dispositif de médiation de la consommation est en cours de finalisation. Les coordonnées du médiateur seront publiées dans cette rubrique dès sa désignation. Le consommateur peut recourir gratuitement à un médiateur de la consommation dans les conditions des articles L. 612-1 et suivants du Code de la consommation, après réclamation écrite préalable auprès du vendeur. Il conserve la possibilité de saisir la juridiction compétente. Les présentes conditions sont soumises au droit français, sans priver le consommateur des dispositions impératives qui lui sont applicables.",
+    "Si sa réclamation écrite auprès de Kréarun reste sans solution, le consommateur peut saisir gratuitement la Société de la Médiation Professionnelle dans un délai d’un an à compter de cette réclamation.",
+    `La demande peut être déposée en ligne sur ${MEDIATOR_URL} ou adressée par courrier à Médiation Professionnelle – Médiateurs Associés, rue Marc Sangnier, 33130 Bègles, France.`,
+    "Le consommateur conserve la possibilité de saisir la juridiction compétente. Les présentes conditions sont soumises au droit français, sans priver le consommateur des dispositions impératives qui lui sont applicables.",
   ] },
 ];
 // Encadré A, annexe à l’article D. 211-2 du Code de la consommation (biens).
