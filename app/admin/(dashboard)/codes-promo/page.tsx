@@ -81,6 +81,13 @@ export default async function PromotionCodesPage({
                   placeholder="BIENVENUE10"
                 />
               </label>
+              <label>
+                <span className={label}>Appliquer la réduction sur</span>
+                <select name="target" className={field} defaultValue="products">
+                  <option value="products">Articles du panier</option>
+                  <option value="shipping">Frais de livraison</option>
+                </select>
+              </label>
               <div className="grid gap-4 sm:grid-cols-2">
                 <label>
                   <span className={label}>Type de réduction</span>
@@ -134,15 +141,9 @@ export default async function PromotionCodesPage({
             ) : (
               <div className="grid gap-4">
                 {codes.map((code) => {
-                  const coupon = promotionCoupon(code);
-                  const discount = coupon?.percent_off
-                    ? `${coupon.percent_off}%`
-                    : coupon?.amount_off
-                      ? formatPrice(coupon.amount_off)
-                      : "Réduction Stripe";
                   const details = promotionDetails(code);
                   const { exhausted, usable, expired } = details;
-                  const couponInvalid = coupon?.valid === false;
+                  const couponInvalid = promotionCoupon(code)?.valid === false;
 
                   return (
                     <article key={code.id} className="rounded-blob bg-cream p-5 shadow-soft sm:p-6">
@@ -154,7 +155,7 @@ export default async function PromotionCodesPage({
                               {usable ? "Actif" : exhausted ? "Épuisé" : expired || couponInvalid ? "Expiré" : "Inactif"}
                             </span>
                           </div>
-                          <p className="mt-2 text-2xl font-bold text-terra">− {discount}</p>
+                          <p className="mt-2 text-2xl font-bold text-terra">− {details.discount}{!details.shippingOnly && " sur les articles"}</p>
                         </div>
                         <form action={togglePromotionCodeAction}>
                           <input type="hidden" name="id" value={code.id} />

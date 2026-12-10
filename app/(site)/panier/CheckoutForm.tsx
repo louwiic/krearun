@@ -145,7 +145,7 @@ export default function CheckoutForm({
           : shippingEstimate.priceCents;
   const shippingCents = holderCartShipping(standardShippingCents, holderItems.map(item => item.holderShippingCents ?? 0), holderItems.length < items.length, Boolean(isPickup));
   const flashEligible = items.length > 0 && !holderItems.length;
-  const shippingPromo = useShippingPromo(manualPromoCode, shippingCents, flashEligible && !shippingError && !isPickup);
+  const shippingPromo = useShippingPromo(manualPromoCode, shippingCents, !shippingError && !isPickup, subtotalCents);
   const { claim, secondsLeft, dismiss: dismissFlash } = useCartFlashOffer(flashEligible && !shippingError && shippingCents > 0, flashEligible && subtotalCents > 0);
   const shippingSavings = !shippingPromo.selected && claim?.target === "shipping" && secondsLeft ? shippingCents - flashPrice(shippingCents, claim.percent) : 0;
   const productSavings = !shippingPromo.selected && claim?.target === "products" && secondsLeft ? flashProductSavings(items, claim.percent) : 0;
@@ -448,7 +448,7 @@ export default function CheckoutForm({
             placeholder="Facultatif"
           />
           <span className="mt-2 block text-xs text-ink-faint">
-            {shippingPromo.selected ? shippingPromo.expired ? "Ce code a expiré." : shippingPromo.savings ? "Code appliqué : −50 % sur la livraison." : "Ce code nécessite une livraison payante éligible." : "Les codes actifs configurés dans le tableau de bord sont appliqués au paiement."}
+            {shippingPromo.selected ? shippingPromo.expired ? "Ce code a expiré." : shippingPromo.savings ? "Réduction appliquée aux frais de livraison." : !shippingPromo.minimumMet ? "Le minimum d’achat pour ce code n’est pas atteint." : "Ce code nécessite une livraison payante éligible." : "Les codes actifs configurés dans le tableau de bord sont appliqués au paiement."}
           </span>
         </label>
       </section>
@@ -578,7 +578,7 @@ export default function CheckoutForm({
               {shippingError ? "À déterminer" : shippingCents === 0 ? "Offerte" : formatPrice(shippingCents)}
             </span>
           </div>
-          {shippingPromo.savings > 0 && <div className="flex justify-between font-semibold"><span>LIVRAISON50 · livraison −50 %</span><span>−{formatPrice(shippingPromo.savings)}</span></div>}
+          {shippingPromo.savings > 0 && <div className="flex justify-between font-semibold"><span>{manualPromoCode.toUpperCase()} · frais de livraison</span><span>−{formatPrice(shippingPromo.savings)}</span></div>}
           {flashSavings > 0 && <div className="flex justify-between font-semibold"><span>Offre flash {shippingSavings ? "livraison" : "articles"}</span><span>−{formatPrice(flashSavings)}</span></div>}
           {rewardDiscountCents > 0 && <div className="flex justify-between font-semibold"><span>Récompense</span><span>−{formatPrice(rewardDiscountCents)}</span></div>}
           <div className="flex items-center justify-between border-t border-sand/70 pt-4">

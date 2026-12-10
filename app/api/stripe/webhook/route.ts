@@ -203,6 +203,7 @@ export async function POST(req: Request) {
       await stopCartReminderAfterPurchase(customer?.email ?? session.customer_details?.email ?? session.customer_email ?? "");
     } catch { console.error("[Cart reminder] Purchase cancellation unavailable"); }
 
+    const shippingLineCents = Number(session.metadata?.shippingLineCents || 0);
     const order = await createOrder({
       email: customer?.email ?? session.customer_details?.email ?? "",
       name,
@@ -212,8 +213,8 @@ export async function POST(req: Request) {
       city: customer?.city ?? address?.city ?? "",
       postalCode: customer?.postalCode ?? address?.postal_code ?? "",
       country: customer?.country ?? address?.country ?? "RE",
-      subtotalCents: session.amount_subtotal ?? 0,
-      shippingCents: session.shipping_cost?.amount_total ?? 0,
+      subtotalCents: (session.amount_subtotal ?? 0) - shippingLineCents,
+      shippingCents: shippingLineCents ? Math.max(0, shippingLineCents - (session.total_details?.amount_discount ?? 0)) : session.shipping_cost?.amount_total ?? 0,
       shippingQuote: readShippingQuote(session.metadata),
       totalCents: session.amount_total ?? 0,
       status: "paid",

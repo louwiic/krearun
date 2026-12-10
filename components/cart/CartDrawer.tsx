@@ -54,7 +54,7 @@ export default function CartDrawer({
   const holderItems = items.filter(item => item.productId === HOLDER_CART_PRODUCT_ID);
   const shippingCents = holderCartShipping(standardShippingCents, holderItems.map(item => item.holderShippingCents ?? 0), holderItems.length < items.length);
   const flashEligible = isOpen && items.length > 0 && !holderItems.length;
-  const shippingPromo = useShippingPromo(manualPromoCode, shippingCents, flashEligible);
+  const shippingPromo = useShippingPromo(manualPromoCode, shippingCents, isOpen, subtotalCents);
   const { claim, secondsLeft } = useCartFlashOffer(flashEligible && shippingCents > 0, flashEligible && subtotalCents > 0);
   const shippingSavings = !shippingPromo.selected && claim?.target === "shipping" && secondsLeft ? shippingCents - flashPrice(shippingCents, claim.percent) : 0;
   const productSavings = !shippingPromo.selected && claim?.target === "products" && secondsLeft ? flashProductSavings(items, claim.percent) : 0;
@@ -270,7 +270,7 @@ export default function CartDrawer({
                   {shippingCents === 0 ? "Offerte" : formatPrice(shippingCents)}
                 </span>
               </div>
-              {shippingPromo.savings > 0 && <div className="flex justify-between font-semibold"><span>LIVRAISON50 · livraison −50 %</span><span>−{formatPrice(shippingPromo.savings)}</span></div>}
+              {shippingPromo.savings > 0 && <div className="flex justify-between font-semibold"><span>{manualPromoCode.toUpperCase()} · frais de livraison</span><span>−{formatPrice(shippingPromo.savings)}</span></div>}
           {flashSavings > 0 && <div className="mb-2 flex justify-between text-sm font-semibold"><span>Offre flash {shippingSavings ? "livraison" : "articles"}</span><span>−{formatPrice(flashSavings)}</span></div>}
               {rewardDiscountCents > 0 && <div className="mb-2 flex justify-between text-sm font-semibold"><span>Récompense</span><span>−{formatPrice(rewardDiscountCents)}</span></div>}
               <p className="mb-3 text-xs text-ink-soft">Vers la métropole : tarif Colissimo calculé selon le poids et votre adresse à l’étape suivante.</p>

@@ -80,7 +80,20 @@ export function CartFlashBanner({ claim, secondsLeft, savings }: {
   );
 }
 
-export function useShippingPromo(code: string, shippingCents: number, eligible: boolean) {
+export function useShippingPromo(code: string, shippingCents: number, eligible: boolean, subtotalCents: number) {
+  const normalized = code.trim().toUpperCase();
+  const [rule, setRule] = useState<{ code: string; percent: number | null; amount: number | null; minimum: number; expiresAt: number | null } | null>(null);
+  useEffect(() => {
+    if (isShippingPromo(normalized) || !/^[A-Z0-9-]{3,50}$/.test(normalized)) return;
+    const controller = new AbortController();
+    const timer = setTimeout(async () => {
+      try {
+        const response = await fetch("/api/promo-livraison?code=" + encodeURIComponent(normalized), { signal: controller.signal, cache: "no-store" });
+        if (response.ok && !controller.signal.aborted) setRule(await response.json());
+      } catch { /* Le paiement vérifie aussi le code auprès de Stripe. */ }
+    }, 350);
+    return () => { clearTimeout(timer); controller.abort(); };
+  }, [normalized]);
   const [expiresAtReached, setExpiresAtReached] = useState(() => Date.now() >= SHIPPING_PROMO_END);
   useEffect(() => {
     if (expiresAtReached) return;
@@ -89,5 +102,11 @@ export function useShippingPromo(code: string, shippingCents: number, eligible: 
   }, [expiresAtReached]);
   const selected = isShippingPromo(code);
   const savings = selected && !expiresAtReached ? shippingPromoSavings(shippingCents, eligible) : 0;
-  return { selected, savings, expired: expiresAtReached };
+  if (rule && rule.code === normalized) {
+    const expired = !!rule.expiresAt && rule.expiresAt * 1000 <= Date.now();
+    const minimumMet = subtotalCents >= rule.minimum;
+    const savings = eligible && minimumMet && !expired ? Math.min(shippingCents, rule.amount ?? Math.round(shippingCents * (rule.percent ?? 0) / 100)) : 0;
+    return { selected: true, savings, expired, minimumMet };
+  }
+  return { selected, savings, expired: expiresAtReached, minimumMet: true };
 }

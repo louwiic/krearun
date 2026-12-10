@@ -469,3 +469,21 @@ test('Classic, Heart and Star variants keep their model through checkout and ret
     assert(sessions[index].line_items[0].price_data.product_data.name.includes(clicker.CLICKER_MODELS[model].label));
   }
 });
+
+test('un code livraison ne cible que la ligne des frais de port', async () => {
+  const promotion = { id: 'promo_ship', code: 'LIVRAISON30', active: true, restrictions: {}, promotion: {
+    coupon: { valid: true, percent_off: 30, metadata: { target: 'shipping' }, applies_to: { products: ['krearun_shipping'] } },
+  } };
+  const submit = request({}, true, {}, { promoCode: promotion.code });
+  const { sessions, post } = checkout('other', 180, {}, {}, [], promotion);
+  assert.equal((await post(submit)).status, 200);
+  const [session] = sessions;
+  assert.equal(session.line_items[0].price_data.unit_amount, 1790);
+  assert.deepEqual(session.line_items.at(-1), { price_data: { product: 'krearun_shipping', currency: 'eur', unit_amount: 577 }, quantity: 1 });
+  assert.equal(session.shipping_options, undefined);
+  assert.deepEqual(session.discounts, [{ promotion_code: promotion.id }]);
+  assert.equal(session.metadata.shippingLineCents, '577');
+  const free = checkout('other', 180, { free_shipping_threshold_cents: 500 }, {}, [], promotion);
+  assert.equal((await free.post(request({}, true, {}, { promoCode: promotion.code }))).status, 400);
+  assert.equal(free.sessions.length, 0);
+});

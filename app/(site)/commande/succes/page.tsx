@@ -1,3 +1,4 @@
+import { SHIPPING_PRODUCT_ID } from "@/lib/promotion-details";
 import Link from "next/link";
 import type { Metadata } from "next";
 import ClearCart from "./ClearCart";
@@ -20,7 +21,7 @@ async function getStripeSessionSummary(sessionId: string) {
       amountTotalCents: session.amount_total ?? 0,
       itemCount:
         session.line_items?.data.reduce(
-          (count, line) => count + (line.quantity ?? 1),
+          (count, line) => count + (session.metadata?.shippingLineCents && line.price?.product === SHIPPING_PRODUCT_ID ? 0 : line.quantity ?? 1),
           0
         ) ?? 0,
       paid: session.payment_status === "paid",

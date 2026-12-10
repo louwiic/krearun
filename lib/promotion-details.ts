@@ -1,5 +1,12 @@
 import type Stripe from "stripe";
 
+export const SHIPPING_PRODUCT_ID = "krearun_shipping";
+
+export function shippingCoupon(code: Stripe.PromotionCode) {
+  const coupon = code.promotion.coupon;
+  return coupon && typeof coupon !== "string" && coupon.metadata?.target === "shipping" ? coupon : null;
+}
+
 export function promotionDetails(code: Stripe.PromotionCode, now = Date.now()) {
   const raw = code.promotion.coupon;
   const coupon = raw && typeof raw !== "string" ? raw : null;
@@ -36,10 +43,12 @@ export function promotionDetails(code: Stripe.PromotionCode, now = Date.now()) {
       : "Nombre d’utilisations du code non limité.",
     "Saisissez ce code dans le panier avant de régler votre commande.",
   ];
-  if (coupon?.applies_to?.products.length) conditions.push("Valable uniquement sur les produits éligibles à cette réduction.");
+  if (shippingCoupon(code)) conditions.push("La réduction porte uniquement sur les frais de livraison payants.");
+  else if (coupon?.applies_to?.products.length) conditions.push("Valable uniquement sur les produits éligibles à cette réduction.");
   if (code.customer) conditions.push("Code réservé au compte client auquel il est associé.");
   return {
-    discount, conditions, expiresAt, expired, exhausted,
+    shippingOnly: Boolean(shippingCoupon(code)),
+    discount: shippingCoupon(code) ? discount + " sur la livraison" : discount, conditions, expiresAt, expired, exhausted,
     usable: Boolean(code.active && coupon?.valid && !expired && !exhausted),
   };
 }

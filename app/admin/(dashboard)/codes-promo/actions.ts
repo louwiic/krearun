@@ -95,6 +95,7 @@ export async function createPromotionCodeAction(formData: FormData) {
   try {
     await createPromotionCode({
       code,
+      target: formData.get("target") === "shipping" ? "shipping" : "products",
       discountType,
       value,
       expiresAt,
