@@ -64,7 +64,7 @@ export default async function HomePage() {
     {categoryCards.length > 0 && <section className="editorial-section" aria-labelledby="home-categories-title">
       <div className="editorial-section-heading"><div><p className="editorial-eyebrow mb-3">Des idées pour chaque envie</p><h2 id="home-categories-title">Découvrez nos créations.</h2></div><Link href="/boutique">Toute la boutique ↗</Link></div>
       <div className="grid grid-cols-1 items-stretch gap-4 sm:grid-cols-2 xl:grid-cols-4">
-      <Link id="bandeau-clicker-studio" href="/clicker-studio" className="group col-span-full grid scroll-mt-24 items-center gap-4 rounded-3xl border-2 border-ink bg-[#fff0bf] p-3 text-ink shadow-soft focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink sm:grid-cols-[1fr_auto] sm:gap-6 sm:p-4 xl:order-1 xl:px-4 xl:py-2">
+      <Link id="bandeau-clicker-studio" href="/clicker-studio" className="group col-span-full grid grid-cols-[minmax(0,1fr)_auto] scroll-mt-24 items-center gap-4 rounded-3xl border-2 border-ink bg-[#fff0bf] p-3 text-ink shadow-soft focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink sm:gap-6 sm:p-4 xl:order-1 xl:px-4 xl:py-2">
         <div className="px-2 pt-2 sm:px-5 sm:pt-0">
           <h3 className="flex flex-wrap items-baseline gap-x-2 gap-y-1 font-display text-[clamp(1.7rem,4vw,3.75rem)] font-extrabold leading-tight tracking-tight xl:text-4xl">
             <span className="text-[#243890]">CLICKER</span>
@@ -72,9 +72,14 @@ export default async function HomePage() {
           </h3>
           <span className="mt-3 inline-flex items-center gap-2 text-sm font-bold underline decoration-2 underline-offset-4">Créer mon clicker <span aria-hidden="true">↗</span></span>
         </div>
-        <div className="overflow-hidden rounded-2xl bg-[#e6c6a3] sm:w-[min(42vw,24rem)] xl:w-[min(35vw,25rem)]">
-          <img src="/images/clicker-studio-switchs.webp" width={1186} height={664} loading="lazy" alt="Les trois types de clic : mécanique, Creamy et silencieux." className="block h-auto w-full motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.02]" />
-        </div>
+        <video
+          aria-label="Démonstration d’un clicker personnalisé"
+          width={432} height={768} autoPlay muted loop playsInline preload="none"
+          poster="/images/clicker-studio-bandeau.jpg"
+          className="block h-auto w-[clamp(5.5rem,24vw,9rem)] rounded-2xl"
+        >
+          <source src="/videos/clicker-studio-bandeau.mp4" type="video/mp4" media="(prefers-reduced-motion: no-preference)" />
+        </video>
       </Link>
         {categoryCards.map((category, index) => {
           const colors = ["#d9eaf4", "#f9dfcf", "#efe2f5", "#e7efd9", "#fbe4a6", "#dcefed", "#f8dde2", "#e4e6f8"];
