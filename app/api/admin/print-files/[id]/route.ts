@@ -1,3 +1,4 @@
+import { issuePrintFileTicket, validPrintFileTicket } from "@/lib/print-file-ticket";
 import { isAdmin } from "@/lib/auth";
 import { downloadProductPrintFile } from "@/lib/store";
 import { printFileDisposition } from "@/lib/print-files";
@@ -6,9 +7,18 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 const headers = { "Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff" };
 
-export async function GET(_request: Request, { params }: { params: Promise<{ id: string }> }) {
-  if (!await isAdmin()) return new Response("Accès réservé à l’administration.", { status: 401, headers });
+export async function POST(_request: Request, { params }: { params: Promise<{ id: string }> }) {
+  if (!await isAdmin()) return new Response(null, { status: 401, headers });
   const { id } = await params;
+  if (!/^[a-z0-9]{15}$/.test(id)) return new Response(null, { status: 400, headers });
+  return Response.json({ ticket: await issuePrintFileTicket(id) }, { headers });
+}
+
+export async function GET(request: Request, { params }: { params: Promise<{ id: string }> }) {
+  const id = (await params).id.replace(/\.3mf$/, "");
+  const ticket = new URL(request.url).searchParams.get("ticket");
+  if (!(ticket ? await validPrintFileTicket(ticket, id) : await isAdmin()))
+    return new Response("Accès réservé à l’administration.", { status: 401, headers });
   try {
     const result = await downloadProductPrintFile(id);
     if (!result) return new Response("Fichier introuvable.", { status: 404, headers });

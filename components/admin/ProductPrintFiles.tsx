@@ -9,6 +9,26 @@ export default function ProductPrintFiles({ productId, files, noelKit = false }:
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState(false);
+  async function openInSlicer(id: string, app: "bambu" | "orca" | "snapmaker") {
+    setMessage("");
+    try {
+      const endpoint = `/api/admin/print-files/${id}`;
+      const response = await fetch(endpoint, { method: "POST" });
+      if (!response.ok) throw new Error("Impossible de préparer le lien. Vérifie ta session administrateur.");
+      const { ticket } = await response.json();
+      const url = new URL(endpoint + ".3mf", window.location.origin);
+      url.searchParams.set("ticket", ticket);
+      const mac = /Mac/.test(navigator.platform);
+      const file = encodeURIComponent(url.href);
+      window.location.assign(app === "bambu" && mac
+        ? `bambustudioopen://${file}`
+        : `${{ bambu: "bambustudio", orca: "orcaslicer", snapmaker: "snapmaker-orca" }[app]}://open?file=${file}`);
+    } catch (e) {
+      setError(true);
+      setMessage(e instanceof Error ? e.message : "Ouverture indisponible.");
+    }
+  }
+
   async function upload(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
@@ -23,14 +43,19 @@ export default function ProductPrintFiles({ productId, files, noelKit = false }:
   }
   return <section id="impression" className="mb-8 rounded-2xl border border-sand bg-cream p-6">
     <h2 className="font-display text-2xl font-semibold">Fichiers d’impression 3MF</h2>
-    <p className="mt-2 text-sm text-ink-soft">Réservés à l’admin. Télécharge le projet, ouvre-le dans Bambu Studio, puis vérifie les plateaux et le filament avant de lancer l’impression.</p>
+    <p className="mt-2 text-sm text-ink-soft">Réservés à l’admin. Choisis le logiciel installé sur ton ordinateur pour ouvrir le projet.</p>
     {noelKit && <p className="mt-3 rounded-xl bg-linen p-3 text-sm leading-6"><strong>Kit avec plusieurs décorations :</strong> répète les plateaux des pièces et connecteurs pour chaque décoration du kit. Imprime un seul jeu de moules par kit complet commandé, quelle que soit la quantité de décorations choisie.</p>}
     <ul className="my-5 space-y-4">
       {files.map(file => <li key={file.id} className="min-w-0 rounded-xl border border-sand bg-white p-4">
         <p className="break-words font-semibold">{file.originalName.replaceAll("+", " ")}</p>
         <p className="mt-1 text-sm text-ink-soft">{(file.sizeBytes / 1024 / 1024).toLocaleString("fr-FR", { maximumFractionDigits: 1 })} Mo · Empreinte SHA-256 : {file.sha256.slice(0, 12)}…</p>
         {file.notes && <p className="my-3 whitespace-pre-line text-sm">{file.notes}</p>}
-        <a href={`/api/admin/print-files/${file.id}`} className="mt-3 inline-block rounded-full bg-ink px-5 py-3 font-semibold text-white">Télécharger le 3MF pour Bambu Studio</a>
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          {([["bambu", "Bambu Studio"], ["orca", "OrcaSlicer"], ["snapmaker", "Snapmaker Orca"]] as const).map(([app, label]) =>
+            <button type="button" key={app} onClick={() => openInSlicer(file.id, app)} className="rounded-full border border-sand px-4 py-2 text-sm font-semibold">Ouvrir dans {label}</button>
+          )}
+          <a href={`/api/admin/print-files/${file.id}`} className="px-2 py-2 text-sm underline">Télécharger le 3MF</a>
+        </div>
         {/^https:\/\/makerworld\.com\//.test(file.sourceUrl) && <a href={file.sourceUrl} target="_blank" rel="noreferrer" className="ml-4 inline-block py-3 text-sm underline">Fiche du créateur ↗</a>}
       </li>)}
     </ul>
