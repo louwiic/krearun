@@ -101,7 +101,7 @@ Pour ne plus les recevoir, écrivez-nous à <a href="mailto:stdcreativ974@gmail.
 }
 
 export async function sendNewsletterBroadcast(recipients: string[], subject: string, html: string) {
-  const key = process.env.RESEND_API_KEY;
+  const key = process.env.RESEND_NEWSLETTER_API_KEY?.trim() || process.env.RESEND_API_KEY;
   if (!key) throw new Error("La clé API Resend pour les campagnes est manquante.");
   return sendResendBroadcast(key, { recipients, from: FROM, subject, html: newsletterHtml(normalizeNewsletterUrls(html), true) });
 }
