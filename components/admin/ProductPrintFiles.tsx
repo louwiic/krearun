@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import type { ProductPrintFile } from "@/lib/print-files";
 
-export default function ProductPrintFiles({ productId, files, noelKit = false }: { productId: string; files: ProductPrintFile[]; noelKit?: boolean }) {
+export default function ProductPrintFiles({ productId, productName, productPhoto, files, noelKit = false }: { productId: string; productName: string; productPhoto: string; files: ProductPrintFile[]; noelKit?: boolean }) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
@@ -45,9 +45,18 @@ export default function ProductPrintFiles({ productId, files, noelKit = false }:
     <p className="mt-2 text-sm text-ink-soft">Réservés à l’admin. Choisis le logiciel installé sur ton ordinateur pour ouvrir le projet.</p>
     {noelKit && <p className="mt-3 rounded-xl bg-linen p-3 text-sm leading-6"><strong>Kit avec plusieurs décorations :</strong> répète les plateaux des pièces et connecteurs pour chaque décoration du kit. Imprime un seul jeu de moules par kit complet commandé, quelle que soit la quantité de décorations choisie.</p>}
     <ul className="my-5 space-y-4">
-      {files.map(file => <li key={file.id} className="min-w-0 rounded-xl border border-sand bg-white p-4">
-        <p className="break-words font-semibold">{file.originalName.replaceAll("+", " ")}</p>
-        <p className="mt-1 text-sm text-ink-soft">{(file.sizeBytes / 1024 / 1024).toLocaleString("fr-FR", { maximumFractionDigits: 1 })} Mo · Empreinte SHA-256 : {file.sha256.slice(0, 12)}…</p>
+      {files.map(file => {
+        const pictured = file.expand?.picturedProduct;
+        const photo = pictured ? pictured.images?.[0] : productPhoto;
+        return <li key={file.id} className="min-w-0 rounded-xl border border-sand bg-white p-4">
+        <div className="flex items-center gap-3">
+          {photo && <img src={photo} alt={pictured?.name || productName} loading="lazy" width={80} height={80}
+            className="h-16 w-16 shrink-0 rounded-xl bg-cream object-contain sm:h-20 sm:w-20" />}
+          <div className="min-w-0">
+            <p className="break-words font-semibold">{file.originalName.replaceAll("+", " ")}</p>
+            <p className="mt-1 break-words text-sm text-ink-soft">{(file.sizeBytes / 1024 / 1024).toLocaleString("fr-FR", { maximumFractionDigits: 1 })} Mo · Empreinte SHA-256 : {file.sha256.slice(0, 12)}…</p>
+          </div>
+        </div>
         {file.notes && <p className="my-3 whitespace-pre-line text-sm">{file.notes}</p>}
         <div className="mt-3 flex flex-wrap items-center gap-2">
           {([["bambu", "Bambu Studio"], ["orca", "OrcaSlicer"], ["snapmaker", "Snapmaker Orca"]] as const).map(([app, label]) =>
@@ -56,7 +65,8 @@ export default function ProductPrintFiles({ productId, files, noelKit = false }:
           <a href={`/api/admin/print-files/${file.id}`} className="px-2 py-2 text-sm underline">Télécharger le 3MF</a>
         </div>
         {/^https:\/\/makerworld\.com\//.test(file.sourceUrl) && <a href={file.sourceUrl} target="_blank" rel="noreferrer" className="ml-4 inline-block py-3 text-sm underline">Fiche du créateur ↗</a>}
-      </li>)}
+      </li>;
+      })}
     </ul>
     {!files.length && <p className="my-4 text-sm">Aucun fichier joint pour le moment.</p>}
     <form onSubmit={upload} className="space-y-3 border-t border-sand pt-4">

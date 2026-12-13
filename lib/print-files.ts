@@ -10,6 +10,7 @@ export type ProductPrintFile = {
   sizeBytes: number;
   notes: string;
   sourceUrl: string;
+  expand?: { picturedProduct?: { name: string; images: string[] | null } };
 };
 
 // Inspect the ZIP directory without inflating the potentially large model data.

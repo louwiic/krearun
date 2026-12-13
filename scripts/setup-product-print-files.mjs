@@ -28,4 +28,9 @@ const schema = list.items[0] ?? api("/collections", "POST", {
   ], indexes: ["CREATE UNIQUE INDEX idx_product_print_sha ON product_print_files (productId, sha256)"],
 }, token);
 if (["listRule", "viewRule", "createRule", "updateRule", "deleteRule"].some(key => schema[key] !== null) || !schema.fields.find(f => f.name === "file")?.protected) throw new Error("Unsafe print-file collection rules");
+if (!schema.fields.some(field => field.name === "picturedProduct")) {
+  api(`/collections/${schema.id}`, "PATCH", { fields: [...schema.fields, {
+    name: "picturedProduct", type: "relation", collectionId: products.id, maxSelect: 1, cascadeDelete: false,
+  }] }, token);
+}
 console.log("Protected product_print_files collection ready; all access rules locked.");

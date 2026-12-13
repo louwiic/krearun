@@ -112,7 +112,7 @@ export async function assistantFindOrders(query: string): Promise<Order[]> {
 // Manufacturing originals are protected PocketBase files, never public media.
 export async function getProductPrintFiles(productId: string): Promise<ProductPrintFile[]> {
   if (!/^[a-z0-9]{15}$/.test(productId)) return [];
-  const result = await pb<ListResult<ProductPrintFile>>(`/collections/product_print_files/records?perPage=500&sort=originalName&filter=${encodeURIComponent(`productId='${productId}'`)}`);
+  const result = await pb<ListResult<ProductPrintFile>>(`/collections/product_print_files/records?perPage=500&sort=originalName&expand=picturedProduct&fields=id,productId,file,originalName,sha256,sizeBytes,notes,sourceUrl,expand.picturedProduct.name,expand.picturedProduct.images&filter=${encodeURIComponent(`productId='${productId}'`)}`);
   return result.items;
 }
 
