@@ -16,13 +16,12 @@ export default function ProductPrintFiles({ productId, files, noelKit = false }:
       const response = await fetch(endpoint, { method: "POST" });
       if (!response.ok) throw new Error("Impossible de préparer le lien. Vérifie ta session administrateur.");
       const { ticket } = await response.json();
-      const url = new URL(endpoint + ".3mf", window.location.origin);
-      url.searchParams.set("ticket", ticket);
+      const url = new URL(`/api/admin/print-files/${ticket}.3mf`, window.location.origin);
       const mac = /Mac/.test(navigator.platform);
       const file = encodeURIComponent(url.href);
       window.location.assign(app === "bambu" && mac
         ? `bambustudioopen://${file}`
-        : `${{ bambu: "bambustudio", orca: "orcaslicer", snapmaker: "snapmaker-orca" }[app]}://open?file=${file}`);
+        : `${{ bambu: "bambustudio", orca: "orcaslicer", snapmaker: "snapmaker-orca" }[app]}://open?file=${url.href}`);
     } catch (e) {
       setError(true);
       setMessage(e instanceof Error ? e.message : "Ouverture indisponible.");

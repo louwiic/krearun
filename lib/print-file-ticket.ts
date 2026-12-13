@@ -11,11 +11,11 @@ export async function issuePrintFileTicket(id: string) {
     .setSubject(id).setIssuedAt().setExpirationTime("5m").sign(key());
 }
 
-export async function validPrintFileTicket(ticket: string, id: string) {
+export async function readPrintFileTicket(ticket: string) {
   try {
-    await jwtVerify(ticket, key(), { algorithms: ["HS256"], audience, subject: id, requiredClaims: ["exp"] });
-    return true;
+    const { payload } = await jwtVerify(ticket, key(), { algorithms: ["HS256"], audience, requiredClaims: ["exp"] });
+    return typeof payload.sub === "string" && /^[a-z0-9]{15}$/.test(payload.sub) ? payload.sub : null;
   } catch {
-    return false;
+    return null;
   }
 }

@@ -1,4 +1,4 @@
-import { issuePrintFileTicket, validPrintFileTicket } from "@/lib/print-file-ticket";
+import { issuePrintFileTicket, readPrintFileTicket } from "@/lib/print-file-ticket";
 import { isAdmin } from "@/lib/auth";
 import { downloadProductPrintFile } from "@/lib/store";
 import { printFileDisposition } from "@/lib/print-files";
@@ -14,10 +14,11 @@ export async function POST(_request: Request, { params }: { params: Promise<{ id
   return Response.json({ ticket: await issuePrintFileTicket(id) }, { headers });
 }
 
-export async function GET(request: Request, { params }: { params: Promise<{ id: string }> }) {
-  const id = (await params).id.replace(/\.3mf$/, "");
-  const ticket = new URL(request.url).searchParams.get("ticket");
-  if (!(ticket ? await validPrintFileTicket(ticket, id) : await isAdmin()))
+export async function GET(_request: Request, { params }: { params: Promise<{ id: string }> }) {
+  const { id: segment } = await params;
+  const signed = segment.endsWith(".3mf");
+  const id = signed ? await readPrintFileTicket(segment.slice(0, -4)) : segment;
+  if (!id || (!signed && !await isAdmin()))
     return new Response("Accès réservé à l’administration.", { status: 401, headers });
   try {
     const result = await downloadProductPrintFile(id);
