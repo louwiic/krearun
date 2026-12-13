@@ -41,6 +41,11 @@ export default async function HomePage() {
     products: [...(category.value === "personnalisation" ? [clicker] : []), ...visible.filter(product => product.category === category.value && product.images.length)]
       .sort((a, b) => Number(b.slug === "porte-canette-monster") - Number(a.slug === "porte-canette-monster")).slice(0, 4),
   })).filter(category => category.products.length > 0);
+  const deskIndex = categoryCards.findIndex(category => category.value === "bureau");
+  const fidgetIndex = categoryCards.findIndex(category => category.value === "mignonerie");
+  if (deskIndex >= 0 && fidgetIndex > deskIndex) {
+    [categoryCards[deskIndex], categoryCards[fidgetIndex]] = [categoryCards[fidgetIndex], categoryCards[deskIndex]];
+  }
   const newArrivals = visible.filter(product => product.isNew && product.images.length).slice(0, 12).map(product => {
     const prices = product.variants.filter(variant => variant.active).map(variant => variant.priceCents || product.priceCents);
     return { id: product.id, slug: product.slug, name: product.name, image: product.images[0], priceCents: prices.length ? Math.min(...prices) : product.priceCents, fromPrice: prices.length > 1, freeShipping: hasFreeShipping(product.slug) };

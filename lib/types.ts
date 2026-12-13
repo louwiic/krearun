@@ -13,7 +13,7 @@ export const CATEGORIES: { value: Category; label: string }[] = [
   { value: "deco", label: "Décoration" },
   { value: "porte-boisson", label: "Porte-boisson" },
   { value: "porte-cles", label: "Porte-clés" },
-  { value: "mignonerie", label: "Mignonerie" },
+  { value: "mignonerie", label: "Fidget & jouet" },
   { value: "lunette", label: "Lunette" },
   { value: "noel", label: "Noël" },
   { value: "personnalisation", label: "Personnalisation" },
