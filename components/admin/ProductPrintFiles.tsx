@@ -47,7 +47,10 @@ export default function ProductPrintFiles({ productId, productName, productPhoto
     <ul className="my-5 space-y-4">
       {files.map(file => {
         const pictured = file.expand?.picturedProduct;
-        const photo = (pictured ? pictured.images?.[0] : productPhoto) || (file.previewWebp && `data:image/webp;base64,${file.previewWebp}`);
+        const cataloguePhoto = pictured ? pictured.images?.[0] : productPhoto;
+        const photo = cataloguePhoto && /^(?:https?:\/\/|\/)/.test(cataloguePhoto)
+          ? cataloguePhoto
+          : file.previewWebp && `data:image/webp;base64,${file.previewWebp}`;
         return <li key={file.id} className="min-w-0 rounded-xl border border-sand bg-white p-4">
         <div className="flex items-center gap-3">
           {photo && <img src={photo} alt={pictured?.name || productName} loading="lazy" width={80} height={80}
