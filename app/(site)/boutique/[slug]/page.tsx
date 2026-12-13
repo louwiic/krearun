@@ -13,6 +13,7 @@ import { NOS_SLUG, NOS_COLORS } from "@/lib/nos";
 import Gallery from "@/components/product/Gallery";
 import AddToCart from "@/components/product/AddToCart";
 import ProductCard from "@/components/product/ProductCard";
+import FidgetPackOffer from "@/components/product/FidgetPackOffer";
 import ProductQuestion from "@/components/product/ProductQuestion";
 import { withSolidProductPhotos } from "@/lib/solid-product-photos";
 import { getInventoryColors, getApprovedReviews, getProductBySlug, getProducts, getSettings } from "@/lib/store";
@@ -23,6 +24,11 @@ import { formatWeight } from "@/lib/shipping";
 import { getVisibleCategories } from "@/lib/categories";
 import { HOLDER_SLUG } from "@/lib/custom-holder";
 import CustomHolderProduct from "@/components/custom-holder/CustomHolderProduct";
+
+const fidgetSlugs = new Set([
+  "baguette-au-poulpe-tournant", "cone-en-spirale", "mini-oeuf-de-dragon-articule",
+  "etoile-a-dix-pointes", "cube-infini-articule",
+]);
 
 export const dynamic = "force-dynamic";
 
@@ -75,6 +81,13 @@ export default async function ProductPage({
     getProducts(),
     product.privateSale ? Promise.resolve([]) : getApprovedReviews(product.id),
   ]);
+  const pack = fidgetSlugs.has(slug)
+    ? all.find((item) => item.slug === "pack-decouverte-5-fidgets" && (item.stock > 0 || item.preorder) && categories.some((c) => c.value === item.category))
+    : undefined;
+  const members = pack ? all.filter((item) => fidgetSlugs.has(item.slug)) : [];
+  const savings = pack && members.length === fidgetSlugs.size
+    ? members.reduce((sum, item) => sum + item.priceCents, 0) - pack.priceCents
+    : 0;
   const related = all
     .filter((p) => p.category === product.category && p.id !== product.id)
     .slice(0, 3).map(withSolidProductPhotos);
@@ -203,6 +216,7 @@ export default async function ProductPage({
         </div>
       </div>
 
+      {pack && savings > 0 && <FidgetPackOffer key={slug} slug={pack.slug} price={pack.priceCents} savings={savings} />}
       {related.length > 0 && (
         <section className="mt-16 sm:mt-24">
           <h2 className="mb-5 font-display text-2xl font-semibold sm:mb-8">
