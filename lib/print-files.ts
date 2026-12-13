@@ -10,6 +10,7 @@ export type ProductPrintFile = {
   sizeBytes: number;
   notes: string;
   sourceUrl: string;
+  previewWebp?: string;
   expand?: { picturedProduct?: { name: string; images: string[] | null } };
 };
 
