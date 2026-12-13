@@ -9,6 +9,7 @@ export interface NewArrival {
   slug: string;
   name: string;
   image: string;
+  videoUrl?: string;
   priceCents: number;
   fromPrice: boolean;
   freeShipping: boolean;
@@ -58,8 +59,11 @@ export default function NewArrivalsCarousel({ items }: { items: NewArrival[] }) 
       }} className="flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain rounded-xl pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terra">
         {items.map(item => <li key={item.id} className="min-w-0 basis-[72%] shrink-0 snap-start sm:basis-[calc((100%-2rem)/3)] lg:basis-[calc((100%-3rem)/4)]">
           <Link href={`/boutique/${item.slug}`} data-product-impression={item.id} data-product-click={item.id} className="group flex h-full flex-col overflow-hidden rounded-xl bg-white text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
-            {/* eslint-disable-next-line @next/next/no-img-element -- Existing catalog photos and media endpoint. */}
-            <img src={item.image} alt="" width={600} height={600} loading="lazy" className="aspect-square w-full bg-[#f5f5f5] object-contain" />
+            {item.videoUrl ? <video src={item.videoUrl} poster={item.image} aria-label={`Vidéo de ${item.name}`}
+              muted loop autoPlay playsInline preload="none" className="aspect-square w-full bg-[#f5f5f5] object-contain" /> : (
+              // eslint-disable-next-line @next/next/no-img-element -- Existing catalog photos and media endpoint.
+              <img src={item.image} alt="" width={600} height={600} loading="lazy" className="aspect-square w-full bg-[#f5f5f5] object-contain" />
+            )}
             <div className="flex min-w-0 flex-1 flex-col items-start p-4">
               <span className="text-[9px] font-bold uppercase tracking-widest text-terra">Nouveau</span>
               <h3 className="mt-1 line-clamp-2 min-h-[2.5em] font-display text-base font-bold leading-tight sm:text-lg">{item.name}</h3>

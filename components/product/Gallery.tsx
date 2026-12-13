@@ -7,22 +7,25 @@ export default function Gallery({
   videoUrl = "",
   name,
   imageFit = "contain",
+  videoFirst = false,
 }: {
   images: string[];
   videoUrl?: string;
+  videoFirst?: boolean;
   name: string;
   imageFit?: "cover" | "contain";
 }) {
   const [active, setActive] = useState(0);
   const media = useMemo(
     () => [
+      ...(videoUrl && videoFirst ? [{ type: "video" as const, src: videoUrl }] : []),
       ...(images.length > 0 ? images : ["/products/hero.svg"]).map((src) => ({
         type: "image" as const,
         src,
       })),
-      ...(videoUrl ? [{ type: "video" as const, src: videoUrl }] : []),
+      ...(videoUrl && !videoFirst ? [{ type: "video" as const, src: videoUrl }] : []),
     ],
-    [images, videoUrl]
+    [images, videoUrl, videoFirst]
   );
   const activeMedia = media[active] ?? media[0];
 
@@ -43,6 +46,8 @@ export default function Gallery({
           <video
             src={activeMedia.src}
             className="absolute inset-0 h-full w-full object-contain object-center"
+            autoPlay={videoFirst}
+            loop={videoFirst}
             controls
             muted
             playsInline
@@ -63,7 +68,7 @@ export default function Gallery({
               key={item.src}
               onClick={() => setActive(i)}
               aria-pressed={active === i}
-              aria-label={item.type === "video" ? "Vidéo produit" : `Photo ${i + 1}`}
+              aria-label={item.type === "video" ? "Vidéo produit" : `Photo ${videoFirst && videoUrl ? i : i + 1}`}
               className={`relative shrink-0 overflow-hidden rounded-2xl border-2 transition-all ${
                 active === i ? "border-terra" : "border-transparent opacity-70 hover:opacity-100"
               }`}
