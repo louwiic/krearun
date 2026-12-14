@@ -48,6 +48,7 @@ export interface NoticeDraft {
   evidence: string;
   reviewer: string;
   checks?: string;
+  edited?: boolean;
 }
 export interface NoticeRow {
   id: string;
@@ -101,6 +102,7 @@ export function suggestBlocks(
     (category === "deco" && slug.startsWith("personnalisation-mural"))
   )
     return ["B0", "D1"];
+  if (category === "mignonerie") return ["B0", "F1"];
   return [];
 }
 export function newDraft(

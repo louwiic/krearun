@@ -105,6 +105,7 @@ export async function updateNotice(
       return "Complétez catégorie du filtre, conduite, notice, déclaration et source fournisseur.";
   }
   const row = (await getNoticeRows(id)).find((r) => r.variantKey === variant);
+  draft.edited = true;
   draft.checks =
     row?.draft.checks ??
     newDraft(product.slug, product.category, variant).checks;

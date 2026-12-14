@@ -23,9 +23,21 @@ export default async function Page({
   const base = rows.find((r) => r.variantKey === "base");
   const suggestion = newDraft(product.slug, product.category, variant);
   const initial = row?.draft ?? suggestion;
-  if (!row && base && variant !== "base") {
+  // Imported, untouched variants may start from the common model information.
+  // Never overwrite a variant that the editor has already saved.
+  const pristine = !row?.draft.edited;
+  if (pristine && base && variant !== "base") {
     initial.values = { ...base.draft.values, ...initial.values };
-    initial.blocks = { ...base.draft.blocks, ...initial.blocks };
+    const source = newDraft(product.slug, product.category, "base");
+    const additions = Object.entries(suggestion.blocks).filter(
+      ([key]) => !(key in source.blocks),
+    );
+    initial.blocks = { ...base.draft.blocks, ...Object.fromEntries(additions) };
+    for (const key of Object.keys(
+      source.blocks,
+    ) as (keyof typeof source.blocks)[]) {
+      if (!(key in suggestion.blocks)) delete initial.blocks[key];
+    }
   }
   return (
     <main className="mx-auto max-w-3xl">
