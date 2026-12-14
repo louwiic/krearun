@@ -1,4 +1,6 @@
 "use client";
+import type {PublishedNotice} from "@/lib/product-notices";
+import {NoticeDetails,NoticeWarning} from "@/components/notices/Notice";
 
 import TermsAcceptance from "@/components/legal/TermsAcceptance";
 import { LEGAL_VERSION } from "@/lib/legal";
@@ -22,7 +24,7 @@ function save(data: Uint8Array, filename: string, type = "application/zip") {
   setTimeout(() => URL.revokeObjectURL(url), 10_000);
 }
 
-export default function LetterConfigurator({ isAdmin = false }: { isAdmin?: boolean }) {
+export default function LetterConfigurator({ isAdmin = false,notice }: { isAdmin?: boolean;notice?:PublishedNotice }) {
   const [options, setOptions] = useState<LetterOptions>(DEFAULT_LETTER);
   const [fonts, setFonts] = useState<[Font, Font] | null>(null);
   const [fontAttempt, setFontAttempt] = useState(0);
@@ -169,6 +171,7 @@ export default function LetterConfigurator({ isAdmin = false }: { isAdmin?: bool
               <button type="button" disabled={!layout || pending || !fonts || busy} onClick={() => exportPieces("stl")} className="w-full rounded-lg border border-ink px-4 py-3 text-sm font-bold disabled:opacity-50">Télécharger les deux pièces (STL)</button>
             </> : <>
               <TermsAcceptance checked={termsAccepted} onChange={setTermsAccepted} personalized />
+              <NoticeWarning notice={notice}/><NoticeDetails notice={notice}/>
               <button type="button" disabled={!layout || pending || !fonts || busy || !termsAccepted} onClick={pay} className="w-full rounded-lg bg-ink px-4 py-4 text-sm font-bold text-white disabled:opacity-50">{busy ? "Préparation…" : `Payer ${formatPrice(CUSTOM_LETTER_PRICE_CENTS)}`}</button>
               <p className="text-xs text-ink-soft">Hors frais de livraison, calculés au paiement.</p>
             </>}

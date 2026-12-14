@@ -1,4 +1,6 @@
 "use client";
+import type {NoticeMap} from "@/lib/product-notices";
+import {NoticeDetails,NoticeWarning} from "@/components/notices/Notice";
 
 import { useState } from "react";
 import { useCart } from "@/components/cart/CartContext";
@@ -8,7 +10,7 @@ import CoffretLivePreview, { CoffretFontSample, type CoffretView } from "./Coffr
 import { COFFRET_FONTS } from "@/lib/coffret-lettering";
 import styles from "./coffrets.module.css";
 
-export default function CoffretConfigurator() {
+export default function CoffretConfigurator({notices={}}:{notices?:NoticeMap}) {
   const { addItem } = useCart();
   const [formule,setFormule] = useState<CoffretConfiguration["formule"]>("coffret_avec_poissons");
   const [format,setFormat] = useState<CoffretSize>("petit");
@@ -58,6 +60,7 @@ export default function CoffretConfigurator() {
         <div className={styles.summary} style={{borderTopColor:fish ? "#145b63" : chosenColor.hex}}><h3>Votre sélection</h3><dl>{coffretDetails(c).map(d=><div key={d.label}><dt>{d.label}</dt><dd>{d.value}</dd></div>)}</dl></div>
         <div className={styles.purchase}><label htmlFor="coffret-quantity">Quantité<input id="coffret-quantity" type="number" min="1" max="20" step="1" value={quantity} onChange={e=>setQuantity(e.target.value)}/></label><div aria-live="polite"><strong>{price && validQuantity ? formatPrice(price*q) : "Tarif à venir"}</strong><span>{price ? `${formatPrice(price)} par ensemble` : "Les tarifs Kréarun seront annoncés prochainement."}</span></div></div>
         {!validQuantity && <p role="alert">Choisissez une quantité entière de 1 à 20.</p>}
+<><NoticeWarning notice={notices[formule]??notices.base}/><NoticeDetails notice={notices[formule]??notices.base}/></>
         <button className={styles.add} type="button" disabled={!orderable} onClick={add}>{orderable ? "Ajouter au panier" : "Bientôt disponible"}</button>
         <p role="status" className={styles.note}>{message || (orderable ? "Prix du coffret complet avec ses deux supports à bijoux, hors livraison." : "Le tarif de cette formule sera annoncé prochainement.")}</p>
       </section>

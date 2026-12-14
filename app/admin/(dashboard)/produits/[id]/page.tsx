@@ -40,6 +40,7 @@ export default async function EditProduitPage({
       </h1>
       {product.privateSale && <PrivateSaleShare slug={product.slug} active={product.active} />}
       <Link href={`/admin/produits/statistiques?produit=${product.id}`} className="mb-6 inline-block text-sm font-semibold underline">Voir les impressions, clics et vues de ce produit ↗</Link>
+      <p className="mb-6"><Link className="underline" href={`/admin/produits/notices/${id}`}>Modifier les notices et les précautions</Link></p>
       <ProductPrintFiles productId={id} productName={product.name} productPhoto={product.images[0] || product.variants.find(variant => variant.image)?.image || ""} files={printFiles} noelKit={product.slug.startsWith("noel-thermoforme-")} />
       <ProductForm product={product} inventoryColors={inventoryColors} />
       <div className="mt-10 border-t border-sand/70 pt-6">

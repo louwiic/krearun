@@ -1,5 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- Original customer-supplied style photos. */
 "use client";
+import type {PublishedNotice} from "@/lib/product-notices";
+import {NoticeDetails,NoticeWarning} from "@/components/notices/Notice";
 import dynamic from "next/dynamic";
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -8,7 +10,7 @@ import { availableInventoryPalette, type ColorAvailability } from "@/lib/color-a
 import { colorSwatchStyle } from "@/lib/color-swatches";
 import { useCart } from "@/components/cart/CartContext";
 const Preview=dynamic(()=>import("./KeychainPreview"),{ssr:false,loading:()=> <div className="grid min-h-72 place-items-center rounded-2xl bg-cream text-sm">Préparation de l’aperçu…</div>});
-export default function KeychainConfigurator({inventory,admin=false}:{inventory:ColorAvailability[];admin?:boolean}){
+export default function KeychainConfigurator({inventory,admin=false,notice}:{inventory:ColorAvailability[];admin?:boolean;notice?:PublishedNotice}){
   const colors=useMemo(()=>availableInventoryPalette(inventory),[inventory]);
   const [name,setName]=useState("Léa"),[font,setFont]=useState("chewy"),[style,setStyle]=useState("relief");
   const [borderWidthMm,setBorderWidthMm]=useState<number|undefined>();
@@ -49,6 +51,7 @@ export default function KeychainConfigurator({inventory,admin=false}:{inventory:
     {palette("base")}{style==="relief"&&palette("text")}
     {!colors.length&&<p className="mt-5 text-sm text-terra-deep">Aucun coloris disponible à l’atelier pour le moment.</p>}
     <p className="mt-6 text-sm text-ink-soft">Anneau inclus · fabriqué à La Réunion · prêt en 2 à 4 jours de préparation</p>
+    <NoticeWarning notice={notice}/><NoticeDetails notice={notice}/>
     {result.error&&<p role="alert" className="mt-4 text-sm text-terra-deep">{result.error}</p>}{error&&<p role="alert" className="mt-4 text-sm text-terra-deep">{error}</p>}
     {admin?<><button type="button" disabled={!result.configuration||!ready||busy} onClick={()=>generate("3mf")} className="mt-6 w-full rounded-full bg-terra px-5 py-4 text-sm font-bold text-white disabled:opacity-50">{busy?"Génération…":"Générer et enregistrer le 3MF"}</button><button type="button" disabled={!result.configuration||!ready||busy} onClick={()=>generate("stl")} className="mt-3 w-full rounded-full border border-ink px-5 py-3 text-sm font-bold disabled:opacity-50">Télécharger les STL séparés</button>{fileUrl&&<a href={fileUrl} className="mt-4 inline-block font-bold text-terra underline">Télécharger le 3MF enregistré</a>}</>:<button type="button" disabled={!result.configuration||!ready} onClick={()=>{
       const config=result.configuration;if(!config)return;

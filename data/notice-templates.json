@@ -1,0 +1,62 @@
+{
+  "B0": {
+    "label": "Entretien des pièces imprimées",
+    "text": "Nettoyer avec un chiffon doux légèrement humide, puis sécher. Ne pas mettre au lave-vaisselle, au micro-ondes ou dans l’eau bouillante. Éloigner des flammes, des appareils chauffants et des fortes chaleurs, notamment dans un véhicule au soleil. Cesser l’utilisation si l’objet est fissuré, cassé ou présente une pièce détachée."
+  },
+  "F1": {
+    "label": "Fidgets, clickers et animaux articulés",
+    "text": "Manipuler les articulations et mécanismes sans forcer. Ne pas démonter, mordre ou porter à la bouche. Tenir hors de portée des jeunes enfants. Vérifier régulièrement l’état des articulations, des fixations et des accessoires. Cesser l’utilisation si une pièce se détache ou si le produit est endommagé."
+  },
+  "F2": {
+    "label": "Compléments selon le mécanisme",
+    "text": "Petits éléments : risque d’ingestion ou d’étouffement. Ne pas forcer au-delà de la course naturelle des articulations et ne pas introduire les doigts dans les zones de fermeture."
+  },
+  "F3": {
+    "label": "Complément pour les clickers",
+    "text": "Appuyer sur les touches sans les arracher et ne pas extraire le mécanisme. Cesser l’utilisation si une touche, le mécanisme ou une fixation se desserre."
+  },
+  "K1": {
+    "label": "Porte-clés et attaches",
+    "text": "Accessoire destiné à être accroché à des clés ou à un sac. Ne pas porter à la bouche. Tenir les petits éléments et anneaux hors de portée des jeunes enfants. Ne pas utiliser l’anneau, la chaînette ou le mousqueton pour l’escalade, la sécurité des personnes ou le maintien d’une charge lourde. Vérifier régulièrement les fixations."
+  },
+  "A1": {
+    "label": "Porte-boissons et porte-verres",
+    "text": "Utiliser uniquement avec le format de canette, bouteille ou verre indiqué sur la fiche. Vérifier le maintien du contenant et, le cas échéant, le vissage des pièces avant utilisation. Le support ne constitue pas un récipient : ne pas verser de boisson directement à l’intérieur. Ne pas utiliser avec un contenant chaud. Poser l’ensemble sur une surface stable."
+  },
+  "A2": {
+    "label": "Décapsuleurs",
+    "text": "Utiliser uniquement sur les capsules et formats de bouteilles prévus. Maintenir fermement la bouteille sur une surface stable et éloigner les doigts de la zone de levier. Ne pas diriger la capsule vers une personne. Arrêter si l’outil se déforme ou se fissure. Tenir hors de portée des enfants."
+  },
+  "A3": {
+    "label": "Supports téléphone",
+    "text": "Installer sur une surface plane et stable. Vérifier le maintien du téléphone avant de le lâcher. Régler le support sans forcer et retirer le téléphone avant de déplacer l’ensemble. Ne pas utiliser dans une situation où une chute de l’appareil pourrait provoquer une blessure."
+  },
+  "D1": {
+    "label": "Décorations et lettres de naissance",
+    "text": "Objet destiné à la décoration. Installer de manière stable, hors de portée des jeunes enfants. Ne pas placer dans un lit de bébé ou à un endroit où l’objet pourrait tomber sur une personne. Vérifier les fixations et le maintien des petits éléments. Éloigner des flammes et sources de chaleur."
+  },
+  "D2": {
+    "label": "Coffrets et rangements",
+    "text": "Destiné au rangement de petits objets. Manipuler le couvercle sans forcer et veiller à ne pas coincer les doigts. Tenir le coffret et son contenu hors de portée des jeunes enfants si des petits éléments y sont conservés. Ne pas utiliser pour conserver des aliments."
+  },
+  "D3": {
+    "label": "Décorations thermoformées",
+    "text": "Installer hors de portée des jeunes enfants. Les cordons et petits connecteurs doivent rester inaccessibles. Tenir éloigné des flammes et sources de chaleur. Ne pas utiliser comme contenant alimentaire."
+  },
+  "D4": {
+    "label": "Kit à mettre en forme",
+    "text": "Mise en forme à chaud à réaliser par un adulte, en suivant le tutoriel fourni. Risque de brûlure : les pièces et l’air du sèche-cheveux peuvent devenir chauds. Travailler sur une surface adaptée à la chaleur et respecter les consignes du sèche-cheveux. Ne pas utiliser de flamme. Laisser refroidir complètement avant manipulation et tenir les enfants à distance pendant la fabrication."
+  },
+  "L1": {
+    "label": "Base pour un modèle intérieur au sec",
+    "text": "Utiliser à l’intérieur, dans un endroit sec, sur une surface stable. Ne pas couvrir et ne pas placer sous du linge ou une couverture. Tenir les câbles hors de portée des jeunes enfants et ne pas placer la lampe dans un lit de bébé. Ne pas utiliser si le câble, l’interrupteur ou le boîtier est endommagé. Débrancher avant tout nettoyage et ne jamais immerger. Ne pas modifier le montage électrique."
+  },
+  "L2": {
+    "label": "À adapter au montage validé",
+    "text": "Débrancher l’alimentation et laisser refroidir avant tout remplacement. Utiliser uniquement le type d’ampoule et la puissance maximale indiqués dans la notice."
+  },
+  "V1": {
+    "label": "Base de précautions pour lunettes de soleil",
+    "text": "Ne pas utiliser pour observer directement le soleil ou une éclipse, ni pour se protéger de sources UV artificielles. Ne constitue pas une protection contre les chocs. Nettoyer conformément aux instructions du fabricant et remplacer les lunettes si elles sont endommagées."
+  }
+}

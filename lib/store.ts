@@ -1472,3 +1472,30 @@ export async function getMediationCertificate(): Promise<Uint8Array<ArrayBuffer>
   const record = await pb<{ pdf_base64: string }>("/collections/admin_documents/records/mediation261209?fields=pdf_base64");
   return Uint8Array.from(Buffer.from(record.pdf_base64, "base64"));
 }
+
+import type { NoticeRow, NoticeMap } from "./product-notices";
+import { fidgetParts, packSlug } from "./product-notices";
+
+export async function getNoticeRows(productKey:string) {
+  const filter=encodeURIComponent(`productKey='${escapeFilter(productKey)}'`);
+  return (await pb<ListResult<NoticeRow>>(`/collections/product_notices/records?perPage=500&filter=${filter}`)).items;
+}
+export async function saveNoticeRow(record:Omit<NoticeRow,"id">, id?:string) {
+  return pb<NoticeRow>("/collections/product_notices/records"+(id?"/"+id:""),{method:id?"PATCH":"POST",body:record});
+}
+export async function getPublishedNotices(id:string,slug=""):Promise<NoticeMap>{
+  const filter=encodeURIComponent(`productKey='${escapeFilter(id)}' && status='Validé'`);
+  const {items:rows}=await pb<ListResult<Pick<NoticeRow,"variantKey"|"published">>>(
+    `/collections/product_notices/records?fields=variantKey,published&perPage=500&filter=${filter}`
+  );
+  const notices:NoticeMap={};
+  for(const r of rows) if(r.published) notices[r.variantKey]=r.published;
+  if(slug===packSlug && notices.base){
+    const members=await Promise.all(fidgetParts.map(getProductBySlug));
+    const parts=await Promise.all(members.map(async p=>p?(await getNoticeRows(p.id)).find(r=>r.variantKey==="base")?.published:null));
+    if(parts.some(n=>!n)) return {};
+    notices.base.paragraphs=[...new Set([...notices.base.paragraphs,...parts.flatMap(n=>n?.paragraphs??[])])];
+    notices.base.values.warning=[...new Set([notices.base.values.warning,...parts.map(n=>n?.values.warning)].filter(Boolean))].join(" ");
+  }
+  return notices;
+}

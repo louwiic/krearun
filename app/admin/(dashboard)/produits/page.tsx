@@ -20,6 +20,7 @@ export default async function AdminProduitsPage() {
           </p>
         </div>
         <div className="flex flex-wrap gap-3">
+        <Link className="rounded-full border border-ink px-6 py-3 text-sm font-bold" href="/admin/produits/notices">Notices et sécurité</Link>
         <Link href="/admin/produits/statistiques" className="rounded-full border border-ink px-6 py-3 text-sm font-bold hover:bg-sand">Statistiques des produits</Link>
         <Link href="/admin/produits/sur-mesure" className="rounded-full border border-ink px-6 py-3 text-sm font-bold hover:bg-sand">+ Offre sur mesure</Link>
         <Link

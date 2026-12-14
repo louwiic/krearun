@@ -1,4 +1,5 @@
 "use client";
+import {SelectedNotice,useNoticeSelection} from "@/components/notices/VariantNotice";
 
 import { publicProductReferences } from "@/lib/public-copy";
 import { colorSwatchStyle } from "@/lib/color-swatches";
@@ -30,7 +31,8 @@ export default function AddToCart({ product }: { product: Product }) {
   const isColorAvailable = useColorAvailability(product.category === "lunette");
   const { colors: productColors, required: inventoryPalette } = useProductColors(product);
   const activeVariants = product.variants.filter((variant) => variant.active);
-  const [variantId, setVariantId] = useState(activeVariants[0]?.id ?? "");
+  const {setVariant}=useNoticeSelection();
+  const [variantId, setLocalVariantId] = useState(activeVariants[0]?.id ?? "");
   const [monsterColors,setMonsterColors]=useState<MonsterColors|undefined>();
   const [requestedColor, setColor] = useState(productColors.find(isColorAvailable)?.name ?? "");
   const [addPersonalization, setAddPersonalization] = useState(false);
@@ -41,6 +43,7 @@ export default function AddToCart({ product }: { product: Product }) {
   const [lamp, setLamp] = useState({ initial: "", text: "", secondName: "", motif: "Étoiles", otherMotif: "", hearts: "2", inscription: "" });
   const lampDetails = birthLetter ? buildBirthLetter(birth) : buildLampPersonalization(product.slug, lamp);
   const [quantity, setQuantity] = useState(1);
+  function setVariantId(id:string){setLocalVariantId(id);setVariant(id);}
   const selectedVariant = activeVariants.find((variant) => variant.id === variantId);
   const availableColors = !inventoryPalette && selectedVariant?.colors?.length ? selectedVariant.colors : productColors;
   const selectedColor = availableColors.find((item) => item.name === requestedColor && isColorAvailable(item)) ?? availableColors.find(isColorAvailable);
@@ -285,6 +288,7 @@ export default function AddToCart({ product }: { product: Product }) {
       )}
 
       {kitCount && <p className="text-sm font-semibold">Nombre de kits complets à commander — chaque kit comprend son jeu de moules.</p>}
+      <SelectedNotice summary/>
       <div className="grid gap-3 sm:flex sm:items-center sm:gap-4">
         <div className="flex w-max items-center rounded-full border border-sand bg-cream">
           <button

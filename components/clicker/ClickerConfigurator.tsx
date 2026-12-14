@@ -1,4 +1,6 @@
 "use client";
+import type {NoticeMap} from "@/lib/product-notices";
+import {NoticeDetails,NoticeWarning} from "@/components/notices/Notice";
 
 import { colorSwatchStyle } from "@/lib/color-swatches";
 import dynamic from "next/dynamic";
@@ -162,7 +164,7 @@ function SymbolPicker({ value, onChange, atCapacity }: { value: string; onChange
   );
 }
 
-export default function ClickerConfigurator({ colors: inventoryColors }: { colors: InventoryColor[] }) {
+export default function ClickerConfigurator({ colors: inventoryColors,notices={} }: { colors: InventoryColor[];notices?:NoticeMap }) {
   const { addItem } = useCart();
   const colors = inventoryColors.length > 0 ? inventoryColors : FALLBACK_COLORS;
   const [stage, setStage] = useState<Stage>("intro");
@@ -378,6 +380,7 @@ export default function ClickerConfigurator({ colors: inventoryColors }: { color
                   <ColorPicker label={`Coloris · ${publicColorName(colorStep.value.name)}`} colors={colors} value={colorStep.value} onChange={colorStep.setValue} />
                 </div>
               )}
+{step===4 && <><NoticeWarning notice={notices[model]??notices.base}/><NoticeDetails notice={notices[model]??notices.base}/></>}
               <div className="mt-6 flex items-center gap-4">
                 <button type="button" onClick={() => goTo(step === 1 ? "model" : (step - 1) as Stage, true)} className="min-h-11 shrink-0 text-sm font-bold underline underline-offset-4">← Retour</button>
                 {step < 4 ? (

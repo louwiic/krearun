@@ -1,3 +1,4 @@
+import {getPublishedNotices} from "@/lib/store";
 import LetterConfigurator from "@/components/custom-letter/LetterConfigurator";
 import { isAdmin } from "@/lib/auth";
 
@@ -8,5 +9,5 @@ export const metadata = {
 };
 
 export default async function Page() {
-  return <LetterConfigurator isAdmin={await isAdmin()} />;
+  return <LetterConfigurator notice={(await getPublishedNotices("lettre-personnalisee")).base} isAdmin={await isAdmin()} />;
 }

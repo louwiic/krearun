@@ -1,3 +1,5 @@
+import {getPublishedNotices} from "@/lib/store";
+import {SelectedNotice,VariantNoticeProvider} from "@/components/notices/VariantNotice";
 import KeychainConfigurator from "@/components/keychains/KeychainConfigurator";
 import { KEYCHAIN_SLUG } from "@/lib/name-keychain";
 import Link from "next/link";
@@ -73,9 +75,10 @@ export default async function ProductPage({
     (!product.privateSale && !categories.some((category) => category.value === product.category))
   ) notFound();
 
-  if (slug === KEYCHAIN_SLUG) return <div className="mx-auto max-w-6xl px-5 py-10 sm:px-8"><Link href="/boutique" className="text-sm underline">Retour à la boutique</Link><h1 className="mt-6 font-display text-3xl font-bold sm:text-4xl">Porte-clés prénom personnalisé</h1><p className="mb-8 mt-3 max-w-2xl text-ink-soft">Chewy, lettres épaisses ou écriture cursive : choisissez votre style et les coloris disponibles à l’atelier.</p><KeychainConfigurator inventory={await getInventoryColors({ includeInactive: true })}/><ProductQuestion slug={product.slug} name={product.name}/></div>;
+  const notices=await getPublishedNotices(product.id,slug);
+  if (slug === KEYCHAIN_SLUG) return <div className="mx-auto max-w-6xl px-5 py-10 sm:px-8"><Link href="/boutique" className="text-sm underline">Retour à la boutique</Link><h1 className="mt-6 font-display text-3xl font-bold sm:text-4xl">Porte-clés prénom personnalisé</h1><p className="mb-8 mt-3 max-w-2xl text-ink-soft">Chewy, lettres épaisses ou écriture cursive : choisissez votre style et les coloris disponibles à l’atelier.</p><KeychainConfigurator notice={notices.base} inventory={await getInventoryColors({ includeInactive: true })}/><ProductQuestion slug={product.slug} name={product.name}/></div>;
 
-  if (slug === HOLDER_SLUG) return <><div data-product-view={product.id} aria-hidden className="h-px"/><CustomHolderProduct /><div className="mx-auto max-w-5xl px-4 pb-10 sm:px-6"><ProductQuestion slug={product.slug} name={product.name}/></div></>;
+  if (slug === HOLDER_SLUG) return <><div data-product-view={product.id} aria-hidden className="h-px"/><CustomHolderProduct notice={notices.base}/><div className="mx-auto max-w-5xl px-4 pb-10 sm:px-6"><ProductQuestion slug={product.slug} name={product.name}/></div></>;
 
   const [all, reviews] = await Promise.all([
     getProducts(),
@@ -100,7 +103,7 @@ export default async function ProductPage({
   const jsonLd = [productStructuredData(product, categoryLabel, reviews), productBreadcrumb(product, categoryLabel)];
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10">
+    <VariantNoticeProvider notices={notices} initial={activeVariants[0]?.id??"base"}><div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10">
       {!product.privateSale && <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }}
@@ -193,6 +196,7 @@ export default async function ProductPage({
             ))}
           </div>
 
+          <SelectedNotice/>
           <div className="mt-8 grid gap-3 rounded-blob bg-cream p-5 text-sm shadow-soft sm:p-6">
             {[
               [
@@ -266,6 +270,6 @@ export default async function ProductPage({
             </p>
           )}
       </section>}
-    </div>
+    </div></VariantNoticeProvider>
   );
 }
