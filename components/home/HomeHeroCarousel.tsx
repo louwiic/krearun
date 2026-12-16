@@ -6,22 +6,17 @@ import { MONSTER_SLUG } from "@/lib/monster-preview";
 import { BLACK_FRIDAY_CODE as promoCode } from "@/lib/black-friday";
 
 /* eslint-disable @next/next/no-img-element -- The two banners are preoptimized WebP files. */
-const slides = ["Black Friday", "Kréarun"];
+
 
 export default function HomeHeroCarousel({ campaignActive }: { campaignActive: boolean }) {
   const [active, setActive] = useState(0);
   const slideId = useId();
-  const promotion = active === 0;
-
-  if (!campaignActive) return (
-    <section className="border-b-2 border-ink bg-[#f5f3eb]">
-      <img src="/brand/krearun-hero.webp" alt="Kréarun — La personnalisation à fond ! Tes idées. Tes couleurs. Ton style." width={2017} height={780} fetchPriority="high" className="mx-auto block h-auto max-h-[min(42svh,420px)] w-full object-contain" />
-    </section>
-  );
+  const slides = campaignActive ? ["Black Friday", "Cadre pour chien", "Kréarun"] : ["Cadre pour chien", "Kréarun"];
+  const promotion = slides[active] === "Black Friday";
 
   return (
     <section aria-label="À la une" aria-roledescription="carrousel" className="border-b-2 border-ink bg-linen">
-      <div id={slideId} role="group" aria-roledescription="diapositive" aria-label={`${active + 1} sur ${slides.length} · ${slides[active]}`} className="aspect-[4/5] sm:aspect-[2017/780]">
+      <div id={slideId} role="group" aria-roledescription="diapositive" aria-label={`${active + 1} sur ${slides.length} · ${slides[active]}`} className="h-[390px] sm:h-[clamp(270px,32vw,420px)]">
         {promotion ? (
           <Link href={`/boutique/${MONSTER_SLUG}`} aria-label={`Black Friday Griffe, −20 % et un porte-clé prénom offert. Code promo ${promoCode}. Découvrir le porte-boisson`} className="group flex h-full w-full flex-col items-center justify-center bg-[#101010] text-[#fff5df] focus-visible:outline-2 focus-visible:-outline-offset-4 sm:flex-row">
             <div aria-hidden="true" className="hidden w-1/2 flex-col items-start justify-center pl-[7vw] sm:flex">
@@ -33,6 +28,15 @@ export default function HomeHeroCarousel({ campaignActive }: { campaignActive: b
             </div>
             <img src="/brand/black-friday-monster.webp" alt="" width={1122} height={1402} fetchPriority="high" className="min-h-0 w-full flex-1 object-contain sm:h-full sm:w-1/2 sm:flex-none" />
             <p aria-hidden="true" className="m-2 shrink-0 rounded border border-[#fff5df]/50 px-4 py-1.5 text-sm sm:hidden">Code promo <strong className="ml-1 tracking-wide">{promoCode}</strong></p>
+          </Link>
+        ) : slides[active] === "Cadre pour chien" ? (
+          <Link href="/personnaliser/cadre-chien" className="group grid h-full grid-rows-[1fr_auto] overflow-hidden bg-[#ffe3ca] text-[#3d291f] sm:grid-cols-2 sm:grid-rows-1">
+            <div className="order-2 flex flex-col items-start justify-center gap-3 px-6 py-5 sm:order-1 sm:pl-[9vw]">
+              <h2 className="max-w-lg font-display text-3xl font-bold leading-tight sm:text-5xl">Son portrait en relief</h2>
+              <p>Un cadre personnalisé à partir des photos de votre chien.</p>
+              <span className="rounded-full bg-ink px-5 py-2 text-sm font-bold text-white group-hover:underline">Créer mon cadre →</span>
+            </div>
+            <img src="/brand/cadre-chien.webp" alt="Illustration d’un portrait de golden retriever dans un cadre ovale ivoire" width={1200} height={800} fetchPriority="high" className="order-1 h-full min-h-0 w-full bg-[#f6c39d] object-contain sm:order-2" />
           </Link>
         ) : (
           <img src="/brand/krearun-hero.webp" alt="Kréarun — La personnalisation à fond ! Tes idées. Tes couleurs. Ton style. Porte-boisson et porte-clés personnalisés." width={2017} height={780} className="h-full w-full bg-[#f5f3eb] object-contain" />

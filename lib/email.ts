@@ -415,3 +415,19 @@ export async function sendCartReminderEmail(email: string, mode: "confirm" | "re
     "List-Unsubscribe": `<${urls.oneClick}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
   });
 }
+
+export async function sendDogFrameQuote(to: string, replyTo: string, details: string, photos: Buffer[]) {
+  const subject = "Demande de devis · Cadre portrait pour chien";
+  const attachments = photos.map((content, index) => ({ filename: `chien-${index + 1}.jpg`, content }));
+  if (process.env.RESEND_API_KEY) {
+    const result = await sendResend(process.env.RESEND_API_KEY, {
+      from: FROM, to: [to], reply_to: replyTo, subject, html: `<pre>${escapeHtml(details)}</pre>`,
+      attachments: attachments.map(file => ({ filename: file.filename, content: file.content.toString("base64") })),
+    });
+    return result.accepted;
+  }
+  const smtp = getTransporter();
+  if (!smtp) return false;
+  await smtp.sendMail({ from: FROM, to, replyTo, subject, text: details, attachments });
+  return true;
+}
