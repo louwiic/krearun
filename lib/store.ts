@@ -1499,3 +1499,24 @@ export async function getPublishedNotices(id:string,slug=""):Promise<NoticeMap>{
   }
   return notices;
 }
+
+type DogFrameRecord = {id: string; configuration: import("./dog-frame").DogFrameDesign; photos: string};
+export async function saveDogFrame(configuration: DogFrameRecord["configuration"], archive: Uint8Array) {
+  const form = new FormData();
+  form.set("configuration", JSON.stringify(configuration));
+  form.set("photos", new Blob([new Uint8Array(archive)], {type:"application/zip"}), "photos.zip");
+  const response = await fetch(`${PB_URL}/api/collections/dog_frame_designs/records`, {method:"POST", headers:{Authorization:await getToken()}, body:form, cache:"no-store"});
+  if (!response.ok) throw new Error("Impossible d’enregistrer le cadre.");
+  return (await response.json() as DogFrameRecord).id;
+}
+export async function getDogFrame(id: string) {
+  if (!/^[a-z0-9]{15}$/.test(id)) return null;
+  return pb<DogFrameRecord>(`/collections/dog_frame_designs/records/${id}`).catch(() => null);
+}
+export async function downloadDogFramePhotos(id: string) {
+  const design = await getDogFrame(id);
+  if (!design) return null;
+  const { token } = await pb<{token:string}>("/files/token", {method:"POST"});
+  const response = await fetch(`${PB_URL}/api/files/dog_frame_designs/${id}/${encodeURIComponent(design.photos)}?token=${encodeURIComponent(token)}`, {cache:"no-store"});
+  return response.ok ? response.body : null;
+}

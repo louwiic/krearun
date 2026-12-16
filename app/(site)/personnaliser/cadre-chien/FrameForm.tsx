@@ -1,23 +1,29 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { backgroundMaterials, framePalettes, framePhotoLimit, frameShapes } from "@/lib/dog-frame";
+import { dogFramePrices, type DogFrameColor, type DogFrameSize, framePhotoLimit, frameShapes } from "@/lib/dog-frame";
 
+import { useRouter } from "next/navigation";
+import { useCart } from "@/components/cart/CartContext";
+import { formatPrice } from "@/lib/format";
 import FinishChoice from "./FinishChoice";
 
 const field = "mt-2 block w-full rounded-xl border border-ink/25 bg-white px-3 py-2 font-normal";
-export default function FrameForm() {
+export default function FrameForm({colors}: {colors: DogFrameColor[]}) {
+  const {addItem,closeCart} = useCart();
+  const router = useRouter();
+  const initial = colors.find(c=>c.available);
   const [shape, setShape] = useState("crown_heart");
   const [configured, setConfigured] = useState(false);
-  const [frame, setFrame] = useState({material:"PLA Silk+",color:"Blanc"});
-  const [background, setBackground] = useState({material:"PLA Mat",color:"Ivoire"});
-  const [size, setSize] = useState("130");
+  const [frame, setFrame] = useState(initial);
+  const [background, setBackground] = useState(initial);
+  const [size, setSize] = useState<DogFrameSize>("130");
   const [quantity, setQuantity] = useState(1);
   const art = "/frames/fr_" + shape;
   const [photos, setPhotos] = useState<File[]>([]);
   const imageRef = useRef<HTMLImageElement>(null);
   const [busy, setBusy] = useState(false);
-  const [sent, setSent] = useState(false);
+
   const [error, setError] = useState("");
   const photoInput = useRef<HTMLInputElement>(null);
   useEffect(() => {
@@ -30,6 +36,8 @@ export default function FrameForm() {
     event.preventDefault();
     if (busy) return;
     if (!photos.length) { setError("Ajoutez une photo de face de votre chien."); photoInput.current?.focus(); return; }
+    const action = ((event.nativeEvent as SubmitEvent).submitter as HTMLButtonElement | null)?.value;
+    const form = event.currentTarget;
     const data = new FormData(event.currentTarget);
     for (const photo of photos) data.append("photos", photo);
     setError("");
@@ -37,21 +45,26 @@ export default function FrameForm() {
     try {
       const response = await fetch("/api/cadre-chien", { method: "POST", body: data });
       const result = await response.json();
-      if (!response.ok || !result.ok) throw new Error(result.error || "Envoi impossible.");
-      setSent(true);
+      if (!response.ok || !result.item) throw new Error(result.error || "Envoi impossible.");
+      addItem(result.item, quantity);
+      if (action === "buy") { closeCart(); router.push("/panier"); }
+      if (action === "another") {
+        closeCart(); form.reset(); setPhotos([]); setQuantity(1); setConfigured(false);
+        setSize("130"); setShape("crown_heart"); setFrame(initial); setBackground(initial);
+        photoInput.current?.focus();
+      }
     } catch (problem) {
       setError(problem instanceof Error && !(problem instanceof SyntaxError) ? problem.message : "Envoi impossible. Réessayez dans un moment.");
     } finally { setBusy(false); }
   }
 
-  if (sent) return <p role="status" className="rounded-2xl bg-cream p-7">Votre demande et vos photos ont été envoyées à l’atelier. Vous recevrez votre devis par e-mail. <button className="block mt-4 underline" onClick={()=>window.location.reload()}>Créer un cadre pour un autre chien</button></p>;
   return <div className="grid items-start gap-8 md:grid-cols-2">
     <figure className="overflow-hidden rounded-3xl border border-sand bg-cream md:sticky md:top-5">
       {/* eslint-disable @next/next/no-img-element -- Local artwork and browser photo previews. */}
       {configured || photos.length > 0 ? <div className="relative isolate aspect-square">
         <img src={art+".webp"} alt={frameShapes[shape]} className="h-full w-full"/>
-        <div className="absolute inset-0 mix-blend-multiply" style={{backgroundColor:framePalettes[frame.material][frame.color],maskImage:`url(${art}-rim.png)`,maskSize:"100% 100%"}}/>
-        <div className="absolute inset-0 grid place-items-center" style={{backgroundColor:framePalettes[background.material][background.color],maskImage:`url(${art}-opening.png)`,maskSize:"100% 100%"}}>
+        <div className="absolute inset-0 mix-blend-multiply" style={{backgroundColor:frame?.hex,maskImage:`url(${art}-rim.png)`,maskSize:"100% 100%"}}/>
+        <div className="absolute inset-0 grid place-items-center" style={{backgroundColor:background?.hex,maskImage:`url(${art}-opening.png)`,maskSize:"100% 100%"}}>
           {photos.length>0 && <img ref={imageRef} alt="Votre photo de face" className="h-[63%] w-[63%] object-contain"/>}
         </div>
       </div> : <img src="/frames/collection.webp" alt="Les onze styles de cadres en relief" width={1100} height={1100}/>}
@@ -77,16 +90,18 @@ export default function FrameForm() {
           <input type="hidden" name="shape" value={shape}/>
           <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">{Object.entries(frameShapes).map(([id,label]) => <button key={id} type="button" aria-pressed={id===shape} onClick={() => {setShape(id);setConfigured(true);}} className="overflow-hidden rounded-xl border border-sand bg-white p-1.5 text-center text-xs aria-pressed:border-ink aria-pressed:ring-1"><img src={"/frames/fr_"+id+".webp"} alt="" className="mb-1 aspect-square w-full rounded-lg"/>{label}</button>)}</div>
         </fieldset>
-        <fieldset><legend className="mb-2 font-bold">Taille</legend><div className="flex gap-2">{["130","180"].map(mm => <label key={mm} className="flex-1 rounded-xl border border-sand p-3 has-checked:border-ink"><input type="radio" name="size" value={mm} checked={size===mm} onChange={()=>setSize(mm)}/> {mm==="130"?"Petit (S)":"Moyen (M)"}<span className="block text-sm">{mm} mm</span></label>)}</div></fieldset>
-        <FinishChoice title="1. Cadre" name="frame" materials={Object.keys(framePalettes)} value={frame} change={v=>{setFrame(v);setConfigured(true);}}/>
-        <FinishChoice title="2. Fond" name="background" materials={backgroundMaterials} value={background} change={v=>{setBackground(v);setConfigured(true);}}/>
+        <fieldset><legend className="mb-2 font-bold">Taille</legend><div className="flex gap-2">{(["130","180"] as const).map(mm => <label key={mm} className="flex-1 rounded-xl border border-sand p-3 has-checked:border-ink"><input type="radio" name="size" value={mm} checked={size===mm} onChange={()=>setSize(mm)}/> {mm==="130"?"Small (S)":"Medium (M)"} · {formatPrice(dogFramePrices[mm])}<span className="block text-sm">{mm} mm</span></label>)}</div></fieldset>
+        <FinishChoice title="Coloris du cadre" name="frame" colors={colors} value={frame} change={v=>{setFrame(v);setConfigured(true);}}/>
+        <FinishChoice title="Coloris du fond" name="background" colors={colors} value={background} change={v=>{setBackground(v);setConfigured(true);}}/>
         <label className="font-semibold">Nom du chien (facultatif)<input className={field} name="petName" maxLength={60}/></label>
         <label className="font-semibold">Quantité<input className={field} name="quantity" type="number" min={1} max={99} required value={quantity || ""} onChange={e=>setQuantity(Number(e.target.value))}/></label>
-        <label className="font-semibold">Votre e-mail<input className={field} type="email" name="email" autoComplete="email" required maxLength={254}/></label>
         <label className="font-semibold">Un détail à reproduire ? <span className="text-sm font-normal">(facultatif)</span><textarea className={field} name="note" maxLength={1200} rows={2}/></label>
       </fieldset>
       {error && <p role="alert" className="text-sm text-red-800">{error}</p>}
-      <button disabled={busy} className="rounded-full bg-ink px-5 py-3 font-bold text-white disabled:opacity-70">{busy ? "Envoi en cours…" : "Demander mon devis"}</button>
+      <p className="font-bold" aria-live="polite">Total TTC · {formatPrice(dogFramePrices[size]*quantity)}</p>
+      <button value="cart" disabled={busy || !frame || !background} className="rounded-full bg-ink px-5 py-3 font-bold text-white disabled:opacity-70">{busy ? "Enregistrement…" : "Ajouter au panier"}</button>
+      <button value="buy" disabled={busy || !frame || !background} className="rounded-full border-2 border-ink bg-cream px-5 py-3 font-bold">Acheter maintenant</button>
+      <button value="another" disabled={busy || !frame || !background} className="rounded-full border border-dashed border-ink px-4 py-2">Ajouter et créer un autre cadre</button>
     </form>
   </div>;
 }

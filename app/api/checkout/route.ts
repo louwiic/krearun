@@ -245,6 +245,22 @@ async function prepareCheckout(req: NextRequest) {
       metadataItems.push({ p: cart.productId, v: holder.id, q: cart.quantity, c: cart.color, u: cart.priceCents });
       continue;
     }
+    if (item.productId === "cadre-chien") {
+      const { getDogFrame, getInventoryColors } = await import("@/lib/store");
+      const { dogFrameItem } = await import("@/lib/dog-frame");
+      const design = await getDogFrame(item.variantId ?? "");
+      if (!design || !Number.isInteger(item.quantity) || item.quantity < 1 || item.quantity > 99)
+        return NextResponse.json({error:"Le cadre ou sa quantité est invalide."},{status:400});
+      const colors = await getInventoryColors();
+      if (![design.configuration.frameId,design.configuration.backgroundId].every(id=>colors.some(c=>c.id===id && c.stockGrams>0)))
+        return NextResponse.json({error:"Un coloris de votre cadre est en rupture de stock."},{status:409});
+      const cart = dogFrameItem(design.id,design.configuration);
+      subtotalCents += cart.priceCents * item.quantity;
+      missingBillableWeight = true;
+      lineItems.push({price_data:{currency:"eur",unit_amount:cart.priceCents,product_data:{name:cart.name,description:cart.variantName+" · "+cart.color}},quantity:item.quantity});
+      metadataItems.push({p:cart.productId,v:design.id,q:item.quantity,c:cart.color,u:cart.priceCents});
+      continue;
+    }
     if (item.productId === "coffrets-bijoux") {
       try {
         const { coffretQuote, coffretLineId, coffretLabel, coffretDetails } = await import("@/lib/coffrets");

@@ -1,8 +1,9 @@
 import sharp from "sharp";
 import { boundedFormData } from "@/lib/custom-holder-http";
-import { backgroundMaterials, framePalettes, framePhotoLimit, frameShapes } from "@/lib/dog-frame";
-import { sendDogFrameQuote } from "@/lib/email";
-import { getSettings } from "@/lib/store";
+import { dogFrameItem, dogFramePrices, type DogFrameSize, framePhotoLimit, frameShapes } from "@/lib/dog-frame";
+import { zipSync } from "fflate";
+import { publicColorName } from "@/lib/colors";
+import { getInventoryColors, saveDogFrame } from "@/lib/store";
 
 const attempts = new Map<string, { count: number; until: number }>();
 const invalid = (error: string, status = 400) => Response.json({ error }, { status });
@@ -22,20 +23,14 @@ export async function POST(request: Request) {
     return invalid("Vérifiez la taille des photos puis réessayez.");
   }
   const value = (key: string) => String(form.get(key) ?? "").trim();
-  const email = value("email");
   const shape = value("shape");
-  const frame = value("frame");
-  const background = value("background");
-  const frameMaterial = value("frameMaterial");
-  const backgroundMaterial = value("backgroundMaterial");
-  const size = value("size");
+  const size = value("size") as DogFrameSize;
   const quantity = Number(value("quantity"));
-  const validColor = (material: string, color: string) => Object.hasOwn(framePalettes, material) && Object.hasOwn(framePalettes[material], color);
-  if (!["130","180"].includes(size) || !Number.isInteger(quantity) || quantity < 1 || quantity > 99 || value("petName").length > 60) return invalid("Vérifiez la taille, le nom et la quantité.");
-  if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
-      !Object.hasOwn(frameShapes, shape) || !validColor(frameMaterial, frame) || !backgroundMaterials.includes(backgroundMaterial) || !validColor(backgroundMaterial, background)) {
-    return invalid("Vérifiez votre adresse e-mail et les options du cadre.");
-  }
+  if (!Object.hasOwn(dogFramePrices,size) || !Object.hasOwn(frameShapes,shape) || !Number.isInteger(quantity) || quantity < 1 || quantity > 99 || value("petName").length > 60) return invalid("Vérifiez la forme, la taille, le nom et la quantité.");
+  const inventory = await getInventoryColors();
+  const frame = inventory.find(c=>c.id === value("frame") && c.stockGrams>0);
+  const background = inventory.find(c=>c.id === value("background") && c.stockGrams>0);
+  if (!frame || !background) return invalid("Choisissez des coloris disponibles.");
   const files = form.getAll("photos");
   if (!files.length || files.length > 6) return invalid("Choisissez entre une et six photos.");
   const photos: Buffer[] = [];
@@ -50,10 +45,10 @@ export async function POST(request: Request) {
   } catch {
     return invalid("Une photo est illisible. Essayez une autre image.");
   }
-  const details = [`Contact : ${email}`, `Forme : ${frameShapes[shape]}`, `Taille : ${size} mm`, `Quantité : ${quantity}`, `Nom du chien : ${value("petName")}`, `Cadre : ${frameMaterial} · ${frame}`, `Fond : ${backgroundMaterial} · ${background}`, value("note").slice(0, 1200)].join("\n");
+  const configuration = {shape,size,frameId:frame.id,backgroundId:background.id,frame:publicColorName(frame.name),background:publicColorName(background.name),petName:value("petName"),note:value("note").slice(0,1200)};
   try {
-    const settings = await getSettings();
-    if (await sendDogFrameQuote(settings.contact_email, email, details, photos)) return Response.json({ ok: true });
-  } catch { console.error("[Cadre chien] Échec de transmission du devis"); }
-  return invalid("L’envoi a échoué. Vos choix sont conservés sur cette page, vous pouvez réessayer.", 503);
+    const archive = zipSync(Object.fromEntries(photos.map((photo,i)=>[i===0?"01-face.jpg":`0${i+1}-vue.jpg`,photo])), {level:0});
+    const id = await saveDogFrame(configuration, archive);
+    return Response.json({item:dogFrameItem(id,configuration)}, {headers:{"Cache-Control":"no-store"}});
+  } catch { return invalid("Impossible d’enregistrer vos photos. Réessayez.",503); }
 }

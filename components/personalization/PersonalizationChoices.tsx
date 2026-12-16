@@ -12,7 +12,7 @@ const HolderPreview = dynamic(() => import("@/components/custom-holder/HolderPre
 const LetterExample = dynamic(() => import("./LetterExample"), { ssr: false, loading: LoadingPreview });
 
 const choices = [
-  { id: "dog", name: "Cadre portrait pour chien", detail: "Sur devis", description: "Envoyez les photos de votre chien et choisissez la forme et les couleurs de son cadre.", href: "/personnaliser/cadre-chien", action: "Créer mon cadre" },
+  { id: "dog", name: "Cadre portrait pour chien", detail: "Dès 65 € TTC", description: "Envoyez les photos de votre chien et choisissez la forme et les couleurs de son cadre.", href: "/personnaliser/cadre-chien", action: "Créer mon cadre" },
   { id: "clicker", name: "Clicker Studio", detail: "Prénom, symbole et couleurs au choix", description: "Composez votre clicker avec un texte, un symbole et les couleurs qui vous plaisent.", href: "/clicker-studio", action: "Personnaliser mon clicker" },
   {id:"birth",name:"Lettre de naissance",detail:"30 € · personnalisation incluse",description:"Une grande initiale, le prénom, les informations de naissance et les petits éléments de votre choix.",href:"/boutique/lettre-de-naissance-personnalisee",action:"Créer ma lettre de naissance"},
   { id: "keychain", name: "Porte-clés prénom", detail: "12 € · livraison incluse", description: "Votre prénom en relief bicolore, lettres épaisses ou écriture cursive, avec les couleurs de l’atelier.", href: "/boutique/porte-cles-prenom", action: "Créer mon porte-clés" },

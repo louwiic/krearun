@@ -124,6 +124,15 @@ export async function POST(req: Request) {
         }
         continue;
       }
+      if (it.p === "cadre-chien") {
+        const { getDogFrame } = await import("@/lib/store");
+        const { dogFrameItem } = await import("@/lib/dog-frame");
+        const design = await getDogFrame(it.v ?? "");
+        if (!design) return NextResponse.json({error:"Cadre introuvable."},{status:500});
+        const item = dogFrameItem(design.id,design.configuration);
+        items.push({...item,priceCents:it.u!,quantity:it.q,customName:[item.customName,design.configuration.note].filter(Boolean).join(" · ")});
+        continue;
+      }
       if (it.p === "coffrets-bijoux" && it.b) {
         const { coffretLabel, coffretImage } = await import("@/lib/coffrets");
         // The server-validated configuration in signed Stripe metadata is the workshop snapshot.
@@ -229,7 +238,7 @@ export async function POST(req: Request) {
     });
 
     await decrementStock(
-      (sharedCart ? sharedLines.filter(line => line.p !== "shared-custom") : parsed.filter(it => it.p !== "coffrets-bijoux" && it.p !== "custom-holder"))
+      (sharedCart ? sharedLines.filter(line => line.p !== "shared-custom") : parsed.filter(it => it.p !== "cadre-chien" && it.p !== "coffrets-bijoux" && it.p !== "custom-holder"))
         .map((it) => ({ productId: it.p, quantity: it.q, variantId: it.v }))
     );
     if (mixedHolders) await (await import("@/lib/holder-cart-fulfillment")).linkHolderCartOrder(order);
