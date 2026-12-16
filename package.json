@@ -20,6 +20,8 @@
     "@tanstack/react-table": "8.21.3",
     "@xmldom/xmldom": "^0.9.12",
     "clipper-lib": "^6.4.2",
+    "embla-carousel-autoplay": "8.6.0",
+    "embla-carousel-react": "8.6.0",
     "fflate": "^0.8.3",
     "imapflow": "^2.0.8",
     "jose": "^6.2.3",
