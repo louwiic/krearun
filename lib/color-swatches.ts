@@ -2,8 +2,12 @@ import type { CSSProperties } from "react";
 import type { ProductColor } from "./types";
 
 /** Keep material swatches distinct from product photography (`image`). */
-export function colorSwatchStyle(color: Pick<ProductColor,"hex"|"swatchImage">): CSSProperties {
+export function colorSwatchStyle(color: Pick<ProductColor,"hex"|"swatchImage"> & {name?: string}): CSSProperties {
   const fallback: CSSProperties = { backgroundColor: color.hex };
+  const name = (color.name ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  if (/\b(?:cuivre[es]?|bronze|or|dore[es]?|argent(?:e[es]?)?|chrome|metal(?:li(?:que|se)[es]?)?|champagne|silk)\b/.test(name)) {
+    return { ...fallback, backgroundImage: "linear-gradient(130deg, transparent 12%, rgb(255 255 255 / 28%) 32%, rgb(255 255 255 / 88%) 49%, rgb(255 255 255 / 30%) 66%, transparent 88%)" };
+  }
   if (!color.swatchImage) return fallback;
   let url: string;
   try {
