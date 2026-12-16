@@ -1,22 +1,19 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { frameColors, framePhotoLimit, frameShapes } from "@/lib/dog-frame";
+import { backgroundMaterials, framePalettes, framePhotoLimit, frameShapes } from "@/lib/dog-frame";
+
+import FinishChoice from "./FinishChoice";
 
 const field = "mt-2 block w-full rounded-xl border border-ink/25 bg-white px-3 py-2 font-normal";
-const options = Object.keys(frameColors);
-function ColorChoice({ label, name, value, change }: {label: string; name: string; value: string; change: (value: string) => void}) {
-  return <label className="font-semibold">{label}
-    <select name={name} value={value} onChange={event => change(event.target.value)} className={field}>
-      {options.map(color => <option key={color}>{color}</option>)}
-    </select>
-  </label>;
-}
-
 export default function FrameForm() {
-  const [shape, setShape] = useState<string>(frameShapes[0]);
-  const [frame, setFrame] = useState("Ivoire");
-  const [background, setBackground] = useState("Sauge");
+  const [shape, setShape] = useState("crown_heart");
+  const [configured, setConfigured] = useState(false);
+  const [frame, setFrame] = useState({material:"PLA Silk+",color:"Blanc"});
+  const [background, setBackground] = useState({material:"PLA Mat",color:"Ivoire"});
+  const [size, setSize] = useState("130");
+  const [quantity, setQuantity] = useState(1);
+  const art = "/frames/fr_" + shape;
   const [photos, setPhotos] = useState<File[]>([]);
   const imageRef = useRef<HTMLImageElement>(null);
   const [busy, setBusy] = useState(false);
@@ -47,28 +44,26 @@ export default function FrameForm() {
     } finally { setBusy(false); }
   }
 
-  if (sent) return <p role="status" className="rounded-2xl bg-cream p-7">Votre demande et vos photos ont été envoyées à l’atelier. Vous recevrez votre devis par e-mail.</p>;
+  if (sent) return <p role="status" className="rounded-2xl bg-cream p-7">Votre demande et vos photos ont été envoyées à l’atelier. Vous recevrez votre devis par e-mail. <button className="block mt-4 underline" onClick={()=>window.location.reload()}>Créer un cadre pour un autre chien</button></p>;
   return <div className="grid items-start gap-8 md:grid-cols-2">
     <figure className="overflow-hidden rounded-3xl border border-sand bg-cream md:sticky md:top-5">
-      {/* eslint-disable-next-line @next/next/no-img-element -- Local artwork and browser photo previews. */}
-      <img src="/brand/cadre-chien.webp" alt="Exemple illustré de portrait en relief dans un cadre ivoire" width={1200} height={800} className="w-full"/>
-      <figcaption className="p-3 text-center text-xs">Illustration du portrait en relief</figcaption>
-      <div className="flex items-center justify-center bg-[#efe8dc] p-5">
-        <div aria-label={`Maquette du cadre ${shape}, ${frame}, fond ${background}`} className="grid place-items-center overflow-hidden border-[14px] shadow-lg" style={{width: shape === "Rond" ? 144 : 176, height: 144, borderRadius: shape === "Rectangle" ? 8 : "50%", borderColor: frameColors[frame], backgroundColor: frameColors[background]}}>
-          {/* eslint-disable-next-line @next/next/no-img-element -- Local photo selected by the customer. */}
-          {photos.length > 0 && <img ref={imageRef} alt="Votre photo de face" className="h-[80%] w-[75%] rounded-lg object-contain"/>}
+      {/* eslint-disable @next/next/no-img-element -- Local artwork and browser photo previews. */}
+      {configured || photos.length > 0 ? <div className="relative isolate aspect-square">
+        <img src={art+".webp"} alt={frameShapes[shape]} className="h-full w-full"/>
+        <div className="absolute inset-0 mix-blend-multiply" style={{backgroundColor:framePalettes[frame.material][frame.color],maskImage:`url(${art}-rim.png)`,maskSize:"100% 100%"}}/>
+        <div className="absolute inset-0 grid place-items-center" style={{backgroundColor:framePalettes[background.material][background.color],maskImage:`url(${art}-opening.png)`,maskSize:"100% 100%"}}>
+          {photos.length>0 && <img ref={imageRef} alt="Votre photo de face" className="h-[63%] w-[63%] object-contain"/>}
         </div>
-      </div>
-      <p className="p-3 text-center text-xs">Maquette de vos choix · {shape}, {frame.toLowerCase()} et fond {background.toLowerCase()}</p>
+      </div> : <img src="/frames/collection.webp" alt="Les onze styles de cadres en relief" width={1100} height={1100}/>}
+      <figcaption className="p-3 text-center text-sm">{configured || photos.length ? `Maquette · ${frameShapes[shape]} · ${size} mm` : "Choisissez un cadre pour prévisualiser vos couleurs."}</figcaption>
     </figure>
     <form onSubmit={submit} className="grid gap-5 rounded-3xl border border-sand bg-cream p-5 sm:p-7">
       <fieldset disabled={busy} className="grid gap-5">
-        <legend className="mb-3 font-display text-2xl font-bold">Votre cadre</legend>
-        <label className="font-semibold">Forme<select name="shape" className={field} value={shape} onChange={e => setShape(e.target.value)}>{frameShapes.map(item => <option key={item}>{item}</option>)}</select></label>
-        <div className="grid grid-cols-2 gap-3"><ColorChoice label="Couleur du cadre" name="frame" value={frame} change={setFrame}/><ColorChoice label="Couleur du fond" name="background" value={background} change={setBackground}/></div>
-        <label className="font-semibold">Photos du chien
+        <legend className="mb-3 font-display text-2xl font-bold">Personnalisez votre cadre</legend>
+        <label className="relative rounded-2xl border-2 border-dashed border-sand bg-linen p-4 font-semibold focus-within:ring-2">Photos du chien
           <span className="mt-1 block text-sm font-normal text-ink-soft">Commencez par une photo de face, puis ajoutez des vues de profil si vous le souhaitez. Jusqu’à 6 photos JPG, PNG ou WebP de 5 Mo chacune.</span>
-          <input ref={photoInput} type="file" multiple accept="image/jpeg,image/png,image/webp" className={field} onChange={e => {
+          <span className="mt-4 grid min-h-20 place-content-center rounded-xl border-2 border-dashed border-ink/25 text-center"><span aria-hidden="true" className="text-xl">+</span>Choisir les photos</span>
+          <input ref={photoInput} type="file" multiple accept="image/jpeg,image/png,image/webp" className="absolute inset-0 h-full w-full cursor-pointer opacity-0" onChange={e => {
             const added = Array.from(e.target.files || []);
             e.target.value = "";
             if (added.length + photos.length > 6 || added.some(f => f.size > framePhotoLimit || !["image/jpeg","image/png","image/webp"].includes(f.type))) {
@@ -78,6 +73,15 @@ export default function FrameForm() {
           }}/>
         </label>
         {photos.length > 0 && <ul className="grid gap-2 text-sm">{photos.map((photo, i) => <li key={i} className="flex items-center justify-between gap-3"><span className="truncate">{i === 0 ? "De face · " : ""}{photo.name}</span><button type="button" className="underline" onClick={() => setPhotos(photos.filter((_, n) => n !== i))} aria-label={`Retirer ${photo.name}`}>Retirer</button></li>)}</ul>}
+        <fieldset><legend className="mb-2 font-bold">Forme du cadre</legend>
+          <input type="hidden" name="shape" value={shape}/>
+          <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">{Object.entries(frameShapes).map(([id,label]) => <button key={id} type="button" aria-pressed={id===shape} onClick={() => {setShape(id);setConfigured(true);}} className="overflow-hidden rounded-xl border border-sand bg-white p-1.5 text-center text-xs aria-pressed:border-ink aria-pressed:ring-1"><img src={"/frames/fr_"+id+".webp"} alt="" className="mb-1 aspect-square w-full rounded-lg"/>{label}</button>)}</div>
+        </fieldset>
+        <fieldset><legend className="mb-2 font-bold">Taille</legend><div className="flex gap-2">{["130","180"].map(mm => <label key={mm} className="flex-1 rounded-xl border border-sand p-3 has-checked:border-ink"><input type="radio" name="size" value={mm} checked={size===mm} onChange={()=>setSize(mm)}/> {mm==="130"?"Petit (S)":"Moyen (M)"}<span className="block text-sm">{mm} mm</span></label>)}</div></fieldset>
+        <FinishChoice title="1. Cadre" name="frame" materials={Object.keys(framePalettes)} value={frame} change={v=>{setFrame(v);setConfigured(true);}}/>
+        <FinishChoice title="2. Fond" name="background" materials={backgroundMaterials} value={background} change={v=>{setBackground(v);setConfigured(true);}}/>
+        <label className="font-semibold">Nom du chien (facultatif)<input className={field} name="petName" maxLength={60}/></label>
+        <label className="font-semibold">Quantité<input className={field} name="quantity" type="number" min={1} max={99} required value={quantity || ""} onChange={e=>setQuantity(Number(e.target.value))}/></label>
         <label className="font-semibold">Votre e-mail<input className={field} type="email" name="email" autoComplete="email" required maxLength={254}/></label>
         <label className="font-semibold">Un détail à reproduire ? <span className="text-sm font-normal">(facultatif)</span><textarea className={field} name="note" maxLength={1200} rows={2}/></label>
       </fieldset>

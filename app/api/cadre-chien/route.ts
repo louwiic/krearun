@@ -1,6 +1,6 @@
 import sharp from "sharp";
 import { boundedFormData } from "@/lib/custom-holder-http";
-import { frameColors, framePhotoLimit, frameShapes } from "@/lib/dog-frame";
+import { backgroundMaterials, framePalettes, framePhotoLimit, frameShapes } from "@/lib/dog-frame";
 import { sendDogFrameQuote } from "@/lib/email";
 import { getSettings } from "@/lib/store";
 
@@ -26,8 +26,14 @@ export async function POST(request: Request) {
   const shape = value("shape");
   const frame = value("frame");
   const background = value("background");
+  const frameMaterial = value("frameMaterial");
+  const backgroundMaterial = value("backgroundMaterial");
+  const size = value("size");
+  const quantity = Number(value("quantity"));
+  const validColor = (material: string, color: string) => Object.hasOwn(framePalettes, material) && Object.hasOwn(framePalettes[material], color);
+  if (!["130","180"].includes(size) || !Number.isInteger(quantity) || quantity < 1 || quantity > 99 || value("petName").length > 60) return invalid("Vérifiez la taille, le nom et la quantité.");
   if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
-      !frameShapes.some(option => option === shape) || !Object.hasOwn(frameColors, frame) || !Object.hasOwn(frameColors, background)) {
+      !Object.hasOwn(frameShapes, shape) || !validColor(frameMaterial, frame) || !backgroundMaterials.includes(backgroundMaterial) || !validColor(backgroundMaterial, background)) {
     return invalid("Vérifiez votre adresse e-mail et les options du cadre.");
   }
   const files = form.getAll("photos");
@@ -44,7 +50,7 @@ export async function POST(request: Request) {
   } catch {
     return invalid("Une photo est illisible. Essayez une autre image.");
   }
-  const details = [`Contact : ${email}`, `Forme : ${shape}`, `Cadre : ${frame}`, `Fond : ${background}`, value("note").slice(0, 1200)].join("\n");
+  const details = [`Contact : ${email}`, `Forme : ${frameShapes[shape]}`, `Taille : ${size} mm`, `Quantité : ${quantity}`, `Nom du chien : ${value("petName")}`, `Cadre : ${frameMaterial} · ${frame}`, `Fond : ${backgroundMaterial} · ${background}`, value("note").slice(0, 1200)].join("\n");
   try {
     const settings = await getSettings();
     if (await sendDogFrameQuote(settings.contact_email, email, details, photos)) return Response.json({ ok: true });
