@@ -51,11 +51,11 @@ export default async function AdminReviewsPage() {
                     </span>
                   </div>
                   <p className="mt-1 text-sm text-ink-faint">
-                    {review.productName} · {review.email} · {formatDate(review.createdAt)}
+                    {[review.productName || "Avis boutique", review.email, formatDate(review.createdAt)].filter(Boolean).join(" · ")}
                   </p>
                 </div>
                 <div className="text-terra" aria-label={`${review.rating} sur 5`}>
-                  {"✿ ".repeat(review.rating).trim()}
+                  {"★ ".repeat(review.rating).trim()}
                 </div>
               </div>
 

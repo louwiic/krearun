@@ -117,10 +117,10 @@ const collections = [
     name: "reviews",
     type: "base",
     fields: [
-      { name: "productId", type: "text", required: true },
-      { name: "productName", type: "text", required: true },
+      { name: "productId", type: "text", required: false },
+      { name: "productName", type: "text", required: false },
       { name: "authorName", type: "text", required: true },
-      { name: "email", type: "text", required: true },
+      { name: "email", type: "text", required: false },
       { name: "rating", type: "number", onlyInt: true, required: true },
       { name: "message", type: "text", max: 5000, required: true },
       { name: "imageUrl", type: "text" },

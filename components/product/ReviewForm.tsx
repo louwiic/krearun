@@ -3,13 +3,8 @@
 import type { FormEvent } from "react";
 import { useState } from "react";
 
-export default function ReviewForm({
-  productId,
-  productName,
-}: {
-  productId: string;
-  productName: string;
-}) {
+export default function ReviewForm() {
+  const [rating, setRating] = useState(0);
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [error, setError] = useState("");
 
@@ -22,8 +17,6 @@ export default function ReviewForm({
       setStatus("error");
       return;
     }
-    formData.set("productId", productId);
-    formData.set("productName", productName);
     setStatus("sending");
     setError("");
     try {
@@ -51,54 +44,24 @@ export default function ReviewForm({
 
   return (
     <form onSubmit={submit} className="grid min-w-0 gap-4 rounded-blob bg-cream p-5 shadow-soft sm:p-6">
-      <div>
-        <h3 className="font-display text-xl font-semibold">Laisser un avis</h3>
-        <p className="mt-1 text-sm text-ink-soft">
-          Votre avis sera publié après validation.
-        </p>
-      </div>
-
-      <div className="grid gap-3 sm:grid-cols-2">
-        <label className="grid min-w-0 gap-1.5 text-sm font-semibold text-ink-soft">
-          Prénom
-          <input
-            name="authorName"
-            required
-            className="min-w-0 w-full max-w-full rounded-2xl border border-sand bg-linen px-4 py-3 font-normal text-ink outline-none focus:border-terra"
-          />
-        </label>
-        <label className="grid min-w-0 gap-1.5 text-sm font-semibold text-ink-soft">
-          E-mail
-          <input
-            name="email"
-            type="email"
-            required
-            className="min-w-0 w-full max-w-full rounded-2xl border border-sand bg-linen px-4 py-3 font-normal text-ink outline-none focus:border-terra"
-          />
-        </label>
-      </div>
-
-      <label className="grid min-w-0 gap-1.5 text-sm font-semibold text-ink-soft">
-        Note
-        <select
-          name="rating"
-          defaultValue="5"
-          className="min-w-0 w-full max-w-full rounded-2xl border border-sand bg-linen px-4 py-3 font-normal text-ink outline-none focus:border-terra"
-        >
-          <option value="5">5 / 5</option>
-          <option value="4">4 / 5</option>
-          <option value="3">3 / 5</option>
-          <option value="2">2 / 5</option>
-          <option value="1">1 / 5</option>
-        </select>
-      </label>
+      <fieldset>
+        <legend className="text-sm font-semibold text-ink-soft">Votre note</legend>
+        <div className="mt-1 flex">
+          {[1, 2, 3, 4, 5].map(value => (
+            <label key={value} className="cursor-pointer">
+              <input type="radio" name="rating" value={value} checked={rating === value} onChange={() => setRating(value)} required className="peer sr-only" aria-label={`${value} étoile${value > 1 ? "s" : ""} sur 5`}/>
+              <span aria-hidden="true" className="grid h-11 w-11 place-items-center rounded text-3xl text-terra-deep peer-focus-visible:outline-2">{rating >= value ? "★" : "☆"}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
 
       <label className="grid min-w-0 gap-1.5 text-sm font-semibold text-ink-soft">
         Votre avis
         <textarea
           name="message"
           required
-          minLength={20}
+          maxLength={5000}
           rows={4}
           className="min-w-0 w-full max-w-full resize-none rounded-2xl border border-sand bg-linen px-4 py-3 font-normal text-ink outline-none focus:border-terra"
         />
@@ -110,7 +73,7 @@ export default function ReviewForm({
         <span className="text-xs font-normal text-ink-faint">Une photo JPEG, PNG ou WebP, 5 Mo maximum.</span>
       </label>
 
-      {error && <p className="text-sm font-semibold text-terra">{error}</p>}
+      {error && <p role="alert" className="text-sm font-semibold text-terra">{error}</p>}
 
       <button
         type="submit"

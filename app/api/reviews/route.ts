@@ -8,21 +8,17 @@ export async function POST(req: Request) {
   try {
     const body = await req.formData();
     const productId = String(body.get("productId") ?? "").trim();
-    const productName = String(body.get("productName") ?? "").trim();
     const authorName = String(body.get("authorName") ?? "").trim();
     const email = String(body.get("email") ?? "").trim().toLowerCase();
     const message = String(body.get("message") ?? "").trim();
-    const rating = Number(body.get("rating") ?? 5);
+    const rating = Number(body.get("rating"));
     const photos = body.getAll("photo").filter((value): value is File => value instanceof File && value.size > 0);
 
-    if (!productId || !productName || !authorName || !email || !message) {
+    if (!message) {
       return NextResponse.json({ error: "Champs manquants." }, { status: 400 });
     }
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+    if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
       return NextResponse.json({ error: "E-mail invalide." }, { status: 400 });
-    }
-    if (message.length < 20) {
-      return NextResponse.json({ error: "Avis trop court." }, { status: 400 });
     }
     if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
       return NextResponse.json({ error: "Note invalide." }, { status: 400 });
@@ -34,8 +30,8 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Ajoutez une seule photo JPEG, PNG ou WebP de moins de 5 Mo." }, { status: 400 });
     }
 
-    const product = await getProductById(productId);
-    if (!product || product.privateSale || product.name !== productName) {
+    const product = productId ? await getProductById(productId) : null;
+    if (productId && (!product || product.privateSale)) {
       return NextResponse.json({ error: "Produit introuvable." }, { status: 404 });
     }
 
@@ -56,8 +52,8 @@ export async function POST(req: Request) {
 
     const review = await createReview({
       productId,
-      productName,
-      authorName,
+      productName: product?.name ?? "",
+      authorName: authorName || "Anonyme",
       email,
       rating,
       message,

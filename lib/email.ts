@@ -142,8 +142,8 @@ export async function sendNewReviewNotification(review: Review): Promise<boolean
     "stdcreativ974@gmail.com",
     `Nouvel avis client · ${review.rating}/5 — Kréarun`,
     layout(`<h1 style="font-size:22px;margin:0 0 16px;">Un nouvel avis attend votre validation</h1>
-<p><strong>Produit :</strong> ${escapeHtml(review.productName)}</p>
-<p><strong>Client :</strong> ${escapeHtml(review.authorName)}<br/><strong>E-mail :</strong> ${escapeHtml(review.email)}</p>
+${review.productName ? `<p><strong>Produit :</strong> ${escapeHtml(review.productName)}</p>` : "<p>Avis sur la boutique</p>"}
+<p><strong>Client :</strong> ${escapeHtml(review.authorName)}${review.email ? `<br/><strong>E-mail :</strong> ${escapeHtml(review.email)}` : ""}</p>
 <p><strong>Note :</strong> ${review.rating}/5</p>
 <blockquote style="margin:20px 0;padding:16px;border-left:3px solid #e97843;background:#faf6ef;white-space:pre-wrap;">${escapeHtml(review.message)}</blockquote>
 ${review.imageUrl ? "<p>Une photo accompagne cet avis. Elle est consultable dans l’administration.</p>" : ""}
