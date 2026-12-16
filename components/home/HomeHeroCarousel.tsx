@@ -36,7 +36,7 @@ export default function HomeHeroCarousel({ campaignActive }: { campaignActive: b
               <p>Un cadre personnalisé à partir des photos de votre chien.</p>
               <span className="rounded-full bg-ink px-5 py-2 text-sm font-bold text-white group-hover:underline">Créer mon cadre →</span>
             </div>
-            <img src="/brand/cadre-chien.webp" alt="Illustration d’un portrait de golden retriever dans un cadre ovale ivoire" width={1200} height={800} fetchPriority="high" className="order-1 h-full min-h-0 w-full bg-[#f6c39d] object-contain sm:order-2" />
+            <img src="/brand/cadre-chien-coeur.webp" alt="Golden retriever dans un cadre ivoire orné en forme de cœur" width={216} height={240} fetchPriority="high" className="order-1 h-full min-h-0 w-full bg-[#dfc7b7] object-contain sm:order-2" />
           </Link>
         ) : (
           <img src="/brand/krearun-hero.webp" alt="Kréarun — La personnalisation à fond ! Tes idées. Tes couleurs. Ton style. Porte-boisson et porte-clés personnalisés." width={2017} height={780} className="h-full w-full bg-[#f5f3eb] object-contain" />
