@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useId, useState } from "react";
+import { useEffect, useState } from "react";
 import { MONSTER_SLUG } from "@/lib/monster-preview";
 import { BLACK_FRIDAY_CODE as promoCode } from "@/lib/black-friday";
 
@@ -10,8 +10,7 @@ import { BLACK_FRIDAY_CODE as promoCode } from "@/lib/black-friday";
 
 export default function HomeHeroCarousel({ campaignActive }: { campaignActive: boolean }) {
   const [active, setActive] = useState(0);
-  const [play, setPlay] = useState<boolean | null>(null);
-  const slideId = useId();
+  const [focused, setFocused] = useState(false);
   const slides = campaignActive ? ["Black Friday", "Cadre pour chien", "Kréarun"] : ["Cadre pour chien", "Kréarun"];
   const count = slides.length;
   useEffect(() => {
@@ -19,7 +18,7 @@ export default function HomeHeroCarousel({ campaignActive }: { campaignActive: b
     let timer: number | undefined;
     function schedule() {
       window.clearInterval(timer);
-      if (!document.hidden && (play ?? !preference.matches)) {
+      if (!document.hidden && !focused && !preference.matches) {
         timer = window.setInterval(() => setActive(index => (index + 1) % count), 6000);
       }
     }
@@ -31,12 +30,12 @@ export default function HomeHeroCarousel({ campaignActive }: { campaignActive: b
       preference.removeEventListener("change", schedule);
       document.removeEventListener("visibilitychange", schedule);
     };
-  }, [count, play]);
+  }, [count, focused]);
   const promotion = slides[active] === "Black Friday";
 
   return (
-    <section aria-label="À la une" aria-roledescription="carrousel" className="border-b-2 border-ink bg-linen">
-      <div id={slideId} role="group" aria-roledescription="diapositive" aria-label={`${active + 1} sur ${slides.length} · ${slides[active]}`} className="h-[390px] sm:h-[clamp(270px,32vw,420px)]">
+    <section onFocusCapture={() => setFocused(true)} onBlurCapture={() => setFocused(false)} aria-label="À la une" aria-roledescription="carrousel" className="border-b-2 border-ink bg-linen">
+      <div role="group" aria-roledescription="diapositive" aria-label={`${active + 1} sur ${slides.length} · ${slides[active]}`} className="h-[390px] sm:h-[clamp(270px,32vw,420px)]">
         {promotion ? (
           <Link href={`/boutique/${MONSTER_SLUG}`} aria-label={`Black Friday Griffe, −20 % et un porte-clé prénom offert. Code promo ${promoCode}. Découvrir le porte-boisson`} className="group flex h-full w-full flex-col items-center justify-center bg-[#101010] text-[#fff5df] focus-visible:outline-2 focus-visible:-outline-offset-4 sm:flex-row">
             <div aria-hidden="true" className="hidden w-1/2 flex-col items-start justify-center pl-[7vw] sm:flex">
@@ -61,16 +60,6 @@ export default function HomeHeroCarousel({ campaignActive }: { campaignActive: b
         ) : (
           <img src="/brand/krearun-hero.webp" alt="Kréarun — La personnalisation à fond ! Tes idées. Tes couleurs. Ton style. Porte-boisson et porte-clés personnalisés." width={2017} height={780} className="h-full w-full bg-[#f5f3eb] object-contain" />
         )}
-      </div>
-      <div className="flex flex-wrap items-center justify-center gap-2 px-3 py-2">
-        <button type="button" aria-controls={slideId} onClick={() => setPlay(!(play ?? !window.matchMedia("(prefers-reduced-motion: reduce)").matches))} className="min-h-10 rounded-full border border-ink/20 px-4 text-xs font-bold">
-          {play === null ? <><span className="motion-reduce:hidden">Pause</span><span className="hidden motion-reduce:inline">Lecture</span></> : play ? "Pause" : "Lecture"}
-        </button>
-        {slides.map((slide, index) => (
-          <button key={slide} type="button" aria-controls={slideId} aria-pressed={index === active} onClick={() => { setActive(index); setPlay(false); }} className="min-h-10 rounded-full border border-ink/20 px-4 text-xs font-bold text-ink transition-colors hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 aria-pressed:bg-ink aria-pressed:text-white">
-            {slide}
-          </button>
-        ))}
       </div>
     </section>
   );
