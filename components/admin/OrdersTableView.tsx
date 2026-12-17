@@ -76,6 +76,12 @@ export default function OrdersTableView({
             #{order.number}
           </Link>
         );
+      case "priority":
+        return (
+          <span className={`inline-block rounded-full px-2 py-1 text-xs font-bold ${order.urgent ? "bg-blush text-terra-deep" : "bg-sand/50 text-ink-soft"}`}>
+            {order.urgent ? "Haute" : "Basse"}
+          </span>
+        );
       case "photo": {
         const images = orderImages(order, imageProducts);
         return <Link href={`/admin/commandes/${order.id}`} aria-label={`Photos de la commande ${order.number}`} className="flex items-center gap-1">{images.length ? images.slice(0, 3).map(image => <OrderPhoto key={image.src} src={image.src} name={image.name} />) : <OrderPhoto name="Photo de commande" />}{images.length > 3 && <span className="text-xs font-bold">+{images.length - 3}</span>}</Link>;
@@ -119,11 +125,6 @@ export default function OrdersTableView({
               <p className="text-xs font-semibold">
                 Quantité : {order.quantityText}
               </p>
-            )}
-            {order.urgent && (
-              <span className="inline-block rounded-full bg-blush px-2 py-1 text-xs font-bold">
-                Priorité haute
-              </span>
             )}
             {order.dueDate && (
               <p className="text-xs text-terra-deep">

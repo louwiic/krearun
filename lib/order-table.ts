@@ -37,6 +37,13 @@ export const ORDER_TABLE_COLUMNS: ColumnDef<Order>[] = [
   { id: "number", header: "N°", accessorKey: "number", sortingFn: "basic" },
   { id: "photo", header: "Photo", enableSorting: false },
   {
+    id: "priority",
+    header: "Priorité",
+    accessorFn: (order) => order.urgent ? 1 : 0,
+    sortingFn: "basic",
+    sortDescFirst: true,
+  },
+  {
     id: "orderedAt",
     header: "Date",
     accessorFn: (order) => dateValue(order.orderedAt),
