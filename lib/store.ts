@@ -304,6 +304,8 @@ interface PbProduct {
   active: boolean;
   isNew: boolean;
   preorder: boolean;
+  deliveryPriority?: "high" | "low" | "";
+  deliveryDays?: number;
   partnerShared: boolean;
   privateSale?: boolean;
   namePersonalizationEnabled: boolean;
@@ -333,6 +335,8 @@ function mapProduct(r: PbProduct): Product {
     active: Boolean(r.active),
     isNew: Boolean(r.isNew),
     preorder: Boolean(r.preorder),
+    deliveryPriority: r.deliveryPriority ?? "",
+    deliveryDays: r.deliveryDays ?? 0,
     partnerShared: Boolean(r.partnerShared),
     privateSale: Boolean(r.privateSale),
     namePersonalizationEnabled: Boolean(r.namePersonalizationEnabled),

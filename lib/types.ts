@@ -86,6 +86,8 @@ export interface Product {
   active: boolean;
   isNew: boolean;
   preorder: boolean;
+  deliveryPriority?: "high" | "low" | "";
+  deliveryDays?: number;
   partnerShared: boolean;
   privateSale?: boolean;
   namePersonalizationEnabled: boolean;

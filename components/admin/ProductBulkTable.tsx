@@ -15,6 +15,7 @@ interface ProductBulkTableProps {
 
 export function ProductBulkTable({ products, audience }: ProductBulkTableProps) {
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
+  const [bulkAction, setBulkAction] = useState("");
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("");
   const [status, setStatus] = useState("");
@@ -66,12 +67,20 @@ export function ProductBulkTable({ products, audience }: ProductBulkTableProps) 
         <select
           name="bulk_action"
           aria-label="Action groupée"
-          defaultValue=""
+          value={bulkAction}
+          onChange={event => setBulkAction(event.target.value)}
           disabled={selectedIds.size === 0}
           required
           className="min-w-56 flex-1 rounded-xl border border-sand bg-white px-4 py-2.5 text-sm font-semibold text-ink outline-none focus:border-terra disabled:cursor-not-allowed disabled:opacity-50"
         >
           <option value="" disabled>Choisir une action</option>
+          <optgroup label="Priorité et livraison">
+            <option value="priority_high">Définir la priorité haute</option>
+            <option value="priority_low">Définir la priorité basse</option>
+            <option value="priority_clear">Retirer la priorité</option>
+            <option value="delivery_days">Définir le délai de livraison</option>
+            <option value="delay_clear">Effacer le délai de livraison</option>
+          </optgroup>
           <option value="publish">Mettre en ligne</option>
           <option value="hide">Masquer</option>
           <option value="new_on">Ajouter le badge NEW</option>
@@ -83,6 +92,11 @@ export function ProductBulkTable({ products, audience }: ProductBulkTableProps) 
           <option value="partner_on">Partager aux partenaires</option>
           <option value="partner_off">Ne plus partager aux partenaires</option>
         </select>
+        {bulkAction === "delivery_days" && (
+          <label className="text-sm font-semibold">Délai en jours ouvrés
+            <input name="delivery_days" type="number" min="1" step="1" required disabled={!selectedIds.size} className="ml-2 w-20 rounded-xl border border-sand bg-white px-3 py-2" />
+          </label>
+        )}
         <button
           type="submit"
           disabled={selectedIds.size === 0}
@@ -119,6 +133,8 @@ export function ProductBulkTable({ products, audience }: ProductBulkTableProps) 
               <th className="hidden px-5 py-4 font-bold sm:table-cell">Catégorie</th>
               <th className="px-5 py-4 font-bold">Prix</th>
               <th className="px-5 py-4 font-bold">Stock</th>
+              <th className="px-4 py-4 font-bold">Priorité</th>
+              <th className="px-4 py-4 font-bold">Délai de livraison</th>
               {["Impressions","Clics","Vues fiche"].map(label=><th key={label} className="px-4 py-4 text-right font-bold">{label}</th>)}
               <th className="hidden px-5 py-4 font-bold md:table-cell">Statut</th>
             </tr>
@@ -172,6 +188,12 @@ export function ProductBulkTable({ products, audience }: ProductBulkTableProps) 
                       {product.slug === "lettre-de-naissance-personnalisee" ? "Sur commande" : product.stock}
                     </span>
                   </td>
+                  <td className="px-4 py-3">{product.deliveryPriority ? (
+                    <span className={`rounded-full px-2.5 py-1 text-xs font-bold ${product.deliveryPriority === "high" ? "bg-blush text-terra-deep" : "bg-sand/60 text-ink-soft"}`}>
+                      {product.deliveryPriority === "high" ? "Haute" : "Basse"}
+                    </span>
+                  ) : "—"}</td>
+                  <td className="whitespace-nowrap px-4 py-3">{product.deliveryDays ? `${product.deliveryDays} ${product.deliveryDays === 1 ? "jour ouvré" : "jours ouvrés"}` : "—"}</td>
                   {(["impressions","clicks","views"] as const).map(key=><td key={key} className="px-4 py-3 text-right"><Link href={`/admin/produits/statistiques?produit=${product.id}`} className="hover:underline">{audience===null||audience===undefined?"—":(audience[product.id]?.[key]||0).toLocaleString("fr-FR")}</Link></td>)}
                   <td className="hidden px-5 py-3 md:table-cell">
                     {product.active ? (
@@ -186,7 +208,7 @@ export function ProductBulkTable({ products, audience }: ProductBulkTableProps) 
                 </tr>
               );
             })}
-            {visible.length === 0 && <tr><td colSpan={9} className="px-5 py-12 text-center text-ink-soft">Aucun produit trouvé. Essayez un autre nom ou effacez les filtres.</td></tr>}
+            {visible.length === 0 && <tr><td colSpan={11} className="px-5 py-12 text-center text-ink-soft">Aucun produit trouvé. Essayez un autre nom ou effacez les filtres.</td></tr>}
           </tbody>
         </table>
       </div>

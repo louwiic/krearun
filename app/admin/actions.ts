@@ -333,11 +333,22 @@ export async function bulkUpdateProductsAction(formData: FormData) {
     .slice(0, 200);
   const action = String(formData.get("bulk_action") ?? "");
 
-  let patch: Partial<
-    Pick<Product, "active" | "isNew" | "preorder" | "featured" | "partnerShared">
-  > | null = null;
+  let patch: Partial<Product> | null = null;
 
   switch (action) {
+    case "priority_high": patch = { deliveryPriority: "high" }; break;
+    case "priority_low": patch = { deliveryPriority: "low" }; break;
+    case "priority_clear": patch = { deliveryPriority: "" }; break;
+    case "delay_clear": patch = { deliveryDays: 0 }; break;
+    case "delivery_days": {
+      const days = Number(formData.get("delivery_days"));
+      if (!Number.isSafeInteger(days) || days < 1) {
+        await setAdminNotice("error", "Indiquez un nombre entier positif de jours ouvrés.");
+        redirect("/admin/produits");
+      }
+      patch = { deliveryDays: days };
+      break;
+    }
     case "publish": patch = { active: true }; break;
     case "hide": patch = { active: false }; break;
     case "new_on": patch = { isNew: true }; break;
@@ -350,16 +361,19 @@ export async function bulkUpdateProductsAction(formData: FormData) {
     case "partner_off": patch = { partnerShared: false }; break;
   }
 
-  if (ids.length > 0 && patch) {
-    await Promise.all(ids.map(async (id) => {
-      if (await getProductById(id)) await updateProduct(id, patch);
-    }));
+  if (!patch || !ids.length || formData.getAll("ids").length > 200) {
+    await setAdminNotice("error", "Choisissez une action et sélectionnez entre 1 et 200 produits.");
+    redirect("/admin/produits");
   }
+  const changes = patch;
+  const results = await Promise.all(ids.map(id => updateProduct(id, changes)));
+  const failures = results.filter(result => !result).length;
 
   revalidatePath("/", "layout");
   revalidatePath("/admin/produits");
   revalidatePath("/api/partenaires/produits");
-  await setAdminNotice("success", "Mise à jour des produits terminée.");
+  if (failures) await setAdminNotice("error", `Échec de la mise à jour pour ${failures} produit(s) sur ${ids.length}. Vous pouvez réessayer.`);
+  else await setAdminNotice("success", "Mise à jour des produits terminée.");
   redirect("/admin/produits");
 }
 

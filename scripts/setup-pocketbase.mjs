@@ -69,6 +69,8 @@ const collections = [
       { name: "active", type: "bool" },
       { name: "isNew", type: "bool" },
       { name: "preorder", type: "bool" },
+      { name: "deliveryPriority", type: "select", maxSelect: 1, values: ["high", "low"] },
+      { name: "deliveryDays", type: "number", onlyInt: true, min: 0 },
       { name: "partnerShared", type: "bool" },
       { name: "namePersonalizationEnabled", type: "bool" },
       { name: "namePersonalizationPriceCents", type: "number", onlyInt: true },
