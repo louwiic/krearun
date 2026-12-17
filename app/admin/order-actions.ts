@@ -251,6 +251,33 @@ export async function setOrderFollowUpAction(ids: string[], needsFollowUp: boole
   }
 }
 
+export async function setOrderPriorityAction(ids: string[], high: boolean, date: string): Promise<OrderActionResult> {
+  await authorize();
+  if (!Array.isArray(ids) || !ids.length || ids.length > 100 || typeof high !== "boolean" ||
+      !ids.every(id => typeof id === "string" && /^[a-z0-9]{15}$/.test(id))) {
+    return { error: "Sélection invalide (maximum 100 commandes)." };
+  }
+  const dueDate = isoDate(date);
+  if (typeof date !== "string" || (date && (!/^\d{4}-\d{2}-\d{2}$/.test(date) || dueDate.slice(0, 10) !== date))) {
+    return { error: "Date de livraison invalide." };
+  }
+  let saved = 0;
+  try {
+    for (const id of new Set(ids)) {
+      const updated = await updateManagedOrder(id, {urgent: high, ...(dueDate ? {dueDate} : {})});
+      if (updated.urgent !== high || (date && updated.dueDate.slice(0,10) !== date)) {
+        throw new Error("Modification non enregistrée.");
+      }
+      saved++;
+    }
+    return {message: `Priorité ${high ? "haute" : "basse"} enregistrée pour ${saved} commande(s).`};
+  } catch (error) {
+    return {error: `${saved} commande(s) mise(s) à jour. ${safeError(error)}`};
+  } finally {
+    refresh();
+  }
+}
+
 export async function bulkProductionAction(
   ids: string[],
   status: string,

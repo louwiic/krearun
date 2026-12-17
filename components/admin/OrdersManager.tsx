@@ -18,6 +18,7 @@ import AddressLabelsButton from "./AddressLabelsButton";
 import {
   bulkProductionAction,
   setOrderFollowUpAction,
+  setOrderPriorityAction,
   importCrmOrdersAction,
   quickOrderAction,
   type OrderActionResult,
@@ -354,6 +355,7 @@ export default function OrdersManager({
   const [urgent, setUrgent] = useState(false);
   const [unsettled, setUnsettled] = useState(false);
   const [selected, setSelected] = useState<string[]>([]);
+  const [priorityDate, setPriorityDate] = useState("");
   const [bulk, setBulk] = useState("ready");
   const [notice, setNotice] = useState<OrderActionResult>();
   const [statusChange, setStatusChange] = useState<StatusChangeRequest | null>(
@@ -873,7 +875,7 @@ export default function OrdersManager({
                 resetPage();
               }}
             />{" "}
-            Urgentes
+            Priorité haute
           </label>
           <label className="flex items-center gap-2">
             <input
@@ -950,6 +952,23 @@ export default function OrdersManager({
             })}>
             {followUpOnly ? "Marquer comme traitée" : "Relancer"}
           </button>
+          <div className="flex flex-wrap items-center gap-2 rounded-xl border border-sand bg-cream p-2">
+            <label className="grid gap-1 text-xs font-semibold">Livraison prévue (facultatif)
+              <input type="date" value={priorityDate} onChange={event=>setPriorityDate(event.target.value)} className={statusField}/>
+            </label>
+            {[true, false].map(high => (
+              <button key={String(high)} type="button" className={button} disabled={pending || selectedVisible.length > 100}
+                onClick={() => startTransition(async () => {
+                  try {
+                    const result = await setOrderPriorityAction(selectedVisible.map(order => order.id), high, priorityDate);
+                    setNotice(result);
+                    if (!result.error) { setSelected([]); setPriorityDate(""); }
+                  } catch { setNotice({error:"Priorité non confirmée. Actualise la liste avant de réessayer."}); }
+                })}>
+                {high ? "Priorité haute" : "Priorité basse"}
+              </button>
+            ))}
+          </div>
           <select
             aria-label="Statut à appliquer à la sélection"
             value={bulk}

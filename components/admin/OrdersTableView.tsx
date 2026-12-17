@@ -122,12 +122,12 @@ export default function OrdersTableView({
             )}
             {order.urgent && (
               <span className="inline-block rounded-full bg-blush px-2 py-1 text-xs font-bold">
-                Urgent
+                Priorité haute
               </span>
             )}
             {order.dueDate && (
               <p className="text-xs text-terra-deep">
-                À prévoir : {formatOrderDate(order.dueDate)}
+                Livraison prévue : {formatOrderDate(order.dueDate)}
               </p>
             )}
             {!!order.tags.length && (
