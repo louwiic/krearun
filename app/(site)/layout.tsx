@@ -14,7 +14,7 @@ import PrivacyPreferences from "@/components/site/PrivacyPreferences";
 import Navbar from "@/components/site/Navbar";
 import Footer from "@/components/site/Footer";
 import CartDrawer from "@/components/cart/CartDrawer";
-import NewPhoneStandPopup from "@/components/site/NewPhoneStandPopup";
+import DeliveryNoticePopup from "@/components/site/DeliveryNoticePopup";
 import { getSettings, getInventoryColors } from "@/lib/store";
 import { getVisibleCategories } from "@/lib/categories";
 
@@ -56,7 +56,7 @@ export default async function SiteLayout({
         shippingFlatCents={settings.shipping_flat_cents}
         shippingRatesJson={settings.shipping_rates_json}
       />
-      <NewPhoneStandPopup image={process.env.LOCAL_PREVIEW === "1" ? "/products/fonds-unis/porte-cles-bleu.webp" : undefined} />
+      <DeliveryNoticePopup />
     <RewardsLauncher />
     <PrivacyPreferences />
     <ProductTracking /><PurchaseTracking /><PresenceTracking />
