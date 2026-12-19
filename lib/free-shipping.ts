@@ -16,6 +16,7 @@ const FREE_SHIPPING_SLUGS = new Set([
   "porte-cles-etui-anneaux",
   "porte-cles-etui-coeurs",
   "decapsuleur-a-levier",
+  "decapsuleur-biere-dodo",
   "lunettes-ecaille-bourbon",
   "lunettes-retro-moka",
   "lunettes-ecaille-sunset",

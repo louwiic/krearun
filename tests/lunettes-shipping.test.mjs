@@ -22,6 +22,7 @@ test("a mixed basket still charges for the other products and existing free prod
   assert.equal(billableProductWeight(vase, 2), 500);
   assert.equal(hasFreeShipping("porte-cle-coupe-du-monde-fifa"), true);
   assert.equal(hasFreeShipping("decapsuleur-a-levier"), true);
+  assert.equal(hasFreeShipping("decapsuleur-biere-dodo"), true);
   assert.equal(hasFreeShipping("lunettes-inconnues"), false);
   assert.equal(hasMissingBillableWeight([glasses, { ...vase, weightGrams: 0 }]), true);
 });
