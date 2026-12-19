@@ -138,6 +138,7 @@ export const ORDER_STATUSES: { value: OrderStatus; label: string }[] = [
 ];
 
 export interface OrderItem {
+  ready?: boolean;
   coffretConfiguration?: import("./coffrets").CoffretConfiguration;
   holderRequestId?: string;
   letterConfiguration?: LetterConfiguration;

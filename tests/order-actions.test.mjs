@@ -16,6 +16,8 @@ function fixture() {
     emailAccepted = true;
   const statusEmails = [];
   const store = {
+    getProducts: async () => [],
+    getInventoryColors: async () => [],
     ensureOrderManagementSchema: async () => {},
     getOrderById: async (id) => records.get(id) || null,
     getOrderBySourceId: async (source, sourceId) =>
@@ -317,4 +319,22 @@ test("relancer et traiter une sélection conserve les statuts et ne contacte auc
     assert.deepEqual(records.get(order.id), { ...order, needsFollowUp: flag });
   }
   assert.equal(statusEmails.length, 0);
+});
+
+test("editing readiness marks and unmarks individual lines of the same product", async () => {
+  const f = fixture();
+  const item = { productId: "cube", name: "Cube", quantity: 1, color: "Vert" };
+  const order = await f.store.createOrder({ source: "web", status: "pending", paymentStatus: "paid",
+    orderedAt: "2026-12-19", totalCents: 1000, amountPaidCents: 1000, items: [item, item] });
+  const data = new FormData();
+  for (const [key, value] of Object.entries({ id: order.id, updatedAt: order.updatedAt, name: "Test",
+    status: order.status, orderedAt: order.orderedAt, editReady_0: "1", editReady_1: "1", ready_1: "on" })) data.set(key, value);
+  for (const ready of [true, false]) {
+    if (!ready) data.delete("ready_1");
+    await assert.rejects(() => f.actions.saveManualOrderAction({}, data), /NEXT_REDIRECT/);
+    const saved = f.records.get(order.id);
+    assert.equal(saved.items[0].ready, false);
+    assert.equal(saved.items[1].ready, ready);
+    assert.equal(saved.status, "pending");
+  }
 });

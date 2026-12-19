@@ -117,8 +117,11 @@ export async function saveManualOrderAction(
     const rawImage = data.has("productImage") ? text(data, "productImage", 2000) : previous?.productImage || "";
     const productImage = orderImageUrl(rawImage);
     if (rawImage && !productImage) throw new Error("Adresse de photo invalide : utilisez une URL http(s) ou une image du site.");
-    const items = previous?.items.length ? updateOrderItemColors(previous.items, data,
+    const coloredItems = previous?.items.length ? updateOrderItemColors(previous.items, data,
       buildOrderColorCatalog(...await Promise.all([getProducts({ includeInactive: true }), getInventoryColors()]))) : previous?.items ?? [];
+    const items = coloredItems.map((item, index) =>
+      data.has(`editReady_${index}`) ? { ...item, ready: data.get(`ready_${index}`) === "on" } : item
+    );
     const input: CreateOrderInput = {
       name,
       email,

@@ -1,3 +1,4 @@
+import OrderItemReadyBadge from "@/components/admin/OrderItemReadyBadge";
 import { nosLogoId } from "@/lib/nos";
 import { monsterGiftLabel } from "@/lib/monster-gift";
 import Link from "next/link";
@@ -67,7 +68,7 @@ export default async function CommandeDetailPage({
                     <img src={item.image} alt="" className="h-14 w-14 rounded-xl object-cover" />
                   )}
                   <div className="flex-1">
-                    <p className="text-sm font-bold">{item.name}</p>
+                    <p className="text-sm font-bold">{item.name}{item.ready === true && <OrderItemReadyBadge />}</p>
                     {item.keychainConfiguration && <div className="mt-2 space-y-1 text-xs"><p>Fond : {item.keychainConfiguration.baseColorName} · Lettres : {item.keychainConfiguration.textColorName}</p>{keychainFiles.find(file=>file.itemIndex===i)?<a href={`/api/admin/keychains/${keychainFiles.find(file=>file.itemIndex===i)!.id}`} className="inline-block font-bold text-terra underline">Télécharger le 3MF de ce prénom</a>:<Link href="/admin/porte-cles" className="inline-block font-bold text-terra underline">Fichier en préparation — ouvrir le générateur</Link>}</div>}
                     {item.holderRequestId&&<Link href={`/admin/personnalisations#${item.holderRequestId}`} className="mt-2 inline-flex text-xs font-bold text-terra">Voir le logo et la personnalisation validée ↗</Link>}
                     {item.variantName && <p className="text-xs text-ink-soft">Modèle : {item.variantName}</p>}

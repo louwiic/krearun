@@ -132,14 +132,24 @@ export default function ManualOrderForm({ order, products = [], colorCatalog }: 
             </h2>
             <OrderImagePicker initialImage={order?.productImage} products={products} />
             {order?.items.map((item, index) => (
-              <label key={index} className="mt-4 block text-sm font-semibold">
-                Couleur — {item.name}{item.variantName ? ` · ${item.variantName}` : ""}
-                <select name={`itemColor_${index}`} defaultValue={item.color} className={field}>
-                  {orderItemColorChoices(item, colorCatalog).map(color => (
-                    <option key={color} value={color}>{color || "Sans coloris"}</option>
-                  ))}
-                </select>
-              </label>
+              <fieldset key={index} className="mt-4 rounded-xl border border-sand p-3">
+                <legend className="px-1 text-sm font-semibold">
+                  {item.quantity} × {item.name}{item.variantName ? ` · ${item.variantName}` : ""}{item.customName ? ` · ${item.customName}` : ""}
+                </legend>
+                <label className="block text-sm font-semibold">
+                  Couleur
+                  <select name={`itemColor_${index}`} defaultValue={item.color} className={field}>
+                    {orderItemColorChoices(item, colorCatalog).map(color => (
+                      <option key={color} value={color}>{color || "Sans coloris"}</option>
+                    ))}
+                  </select>
+                </label>
+                <input type="hidden" name={`editReady_${index}`} value="1" />
+                <label className="mt-3 flex items-center gap-2 text-sm font-semibold">
+                  <input type="checkbox" name={`ready_${index}`} defaultChecked={item.ready === true} />
+                  Article prêt
+                </label>
+              </fieldset>
             ))}
             <label className="block text-sm font-semibold">
               Produits et détails de la commande

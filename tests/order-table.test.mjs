@@ -248,6 +248,7 @@ const sharedMocks = {
   "@/lib/order-status-style": style,
   "next/link": ({ children, ...props }) => createElement("a", props, children),
 };
+sharedMocks["./OrderItemReadyBadge"] = load("../components/admin/OrderItemReadyBadge.tsx", sharedMocks);
 sharedMocks["./OrderColorName"] = load("../components/admin/OrderColorName.tsx", sharedMocks);
 sharedMocks["./OrderPhoto"] = load("../components/admin/OrderPhoto.tsx", sharedMocks).default;
 const itemsModule = load("../components/admin/OrderItems.tsx", sharedMocks);
@@ -427,4 +428,12 @@ test("a photo column beside the number displays checkout snapshots and manual se
   assert.match(markup, /src="\/products\/checkout.webp"/);
   const ids = ORDER_TABLE_COLUMNS.map(column => column.id);
   assert.equal(ids.indexOf("photo"), ids.indexOf("number") + 1);
+});
+
+test("only ready lines have a badge beside the product name", () => {
+  const markup = renderOrdersTable([order("id1", {
+    items: [{ ...item, ready: true }, { ...item, name: "Deuxième article" }],
+  })]);
+  assert.match(markup, /Porte-canette<span[^>]*>Prêt<\/span>/);
+  assert.match(markup, /Deuxième article<\/p>/);
 });

@@ -1,3 +1,4 @@
+import OrderItemReadyBadge from "./OrderItemReadyBadge";
 import type { OrderItem } from "@/lib/types";
 import { orderItemDetails } from "@/lib/order-details";
 import { formatPrice } from "@/lib/format";
@@ -19,7 +20,7 @@ export default function OrderItems({
       {items.map((item, index) => (
         <li key={`${item.productId}-${index}`} className="min-w-0 break-words">
           <p className="font-semibold">
-            {item.quantity} × {item.name}
+            {item.quantity} × {item.name}{item.ready === true && <OrderItemReadyBadge />}
           </p>
           <dl className="mt-1 space-y-1 text-xs text-ink-soft">
             {orderItemDetails(item).map((detail) => (
