@@ -1,22 +1,19 @@
 import type { Metadata } from "next";
 import { siteOrigin } from "@/lib/seo";
-import { Bricolage_Grotesque, Manrope, Archivo, Space_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { CartProvider } from "@/components/cart/CartContext";
 import "./globals.css";
 
-const bricolage = Bricolage_Grotesque({
-  variable: "--font-bricolage",
-  subsets: ["latin"],
-  weight: ["700", "800"],
+const bricolage = localFont({ src: "./fonts/BricolageGrotesque.ttf", weight: "700 800", variable: "--font-bricolage" });
+const manrope = localFont({ src: "./fonts/Manrope.ttf", weight: "200 800", variable: "--font-manrope" });
+const archivo = localFont({ src: "./fonts/Archivo.ttf", weight: "100 900", variable: "--font-archivo" });
+const spaceMono = localFont({
+  src: [
+    { path: "./fonts/SpaceMono-Regular.ttf", weight: "400" },
+    { path: "./fonts/SpaceMono-Bold.ttf", weight: "700" },
+  ],
+  variable: "--font-space-mono",
 });
-
-const manrope = Manrope({
-  variable: "--font-manrope",
-  subsets: ["latin"],
-});
-
-const archivo = Archivo({ variable: "--font-archivo", subsets: ["latin"], weight: ["400", "600", "700", "800"] });
-const spaceMono = Space_Mono({ variable: "--font-space-mono", subsets: ["latin"], weight: ["400", "700"] });
 
 const siteUrl = siteOrigin();
 
