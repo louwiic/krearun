@@ -21,7 +21,7 @@ export default function HomeHeroCarousel({ campaignActive }: { campaignActive: b
     loop: true,
     breakpoints: { "(prefers-reduced-motion: reduce)": { duration: 0 } },
   }, [autoplay]);
-  const slides = campaignActive ? ["Black Friday", "Cadre pour chien", "Kréarun"] : ["Cadre pour chien", "Kréarun"];
+  const slides = [...(campaignActive ? ["Black Friday"] : []), "Voiture miniature", "Cadre pour chien", "Kréarun"];
 
   useEffect(() => {
     if (!carousel) return;
@@ -47,6 +47,15 @@ export default function HomeHeroCarousel({ campaignActive }: { campaignActive: b
                   </div>
                   <img src="/brand/black-friday-monster.webp" alt="" width={1122} height={1402} fetchPriority="high" className="min-h-0 w-full flex-1 object-contain sm:h-full sm:w-1/2 sm:flex-none" />
                   <p aria-hidden="true" className="m-2 shrink-0 rounded border border-[#fff5df]/50 px-4 py-1.5 text-sm sm:hidden">Code promo <strong className="ml-1 tracking-wide">{promoCode}</strong></p>
+                </Link>
+              ) : slide === "Voiture miniature" ? (
+                <Link href="/boutique/creer-ta-voiture-en-miniature" className="group grid h-full grid-rows-[minmax(0,1fr)_auto] overflow-hidden bg-[#fbf4e9] text-ink sm:grid-cols-2 sm:grid-rows-1">
+                  <div className="order-2 flex flex-col items-start justify-center gap-3 px-6 pb-5 sm:order-1 sm:py-5 sm:pl-[9vw]">
+                    <h2 className="max-w-lg font-display text-3xl font-bold leading-tight sm:text-5xl">Votre voiture en miniature</h2>
+                    <p>Votre modèle imprimé en 3D à partir de votre photo · 70 €</p>
+                    <span className="rounded-full bg-ink px-5 py-2 text-sm font-bold text-white group-hover:underline">Créer ma miniature →</span>
+                  </div>
+                  <img src="/products/voiture-miniature/avant.webp" alt="Miniature rouge de trois quarts avant" width={1400} height={700} fetchPriority={index === 0 ? "high" : "auto"} className="order-1 h-full min-h-0 w-full object-contain mix-blend-multiply sm:order-2" />
                 </Link>
               ) : slide === "Cadre pour chien" ? (
                 <Link href="/personnaliser/cadre-chien" className="group grid h-full grid-rows-[1fr_auto] overflow-hidden bg-[#ffe3ca] text-[#3d291f] sm:grid-cols-2 sm:grid-rows-1">
