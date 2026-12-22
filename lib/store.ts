@@ -1524,3 +1524,9 @@ export async function downloadDogFramePhotos(id: string) {
   const response = await fetch(`${PB_URL}/api/files/dog_frame_designs/${id}/${encodeURIComponent(design.photos)}?token=${encodeURIComponent(token)}`, {cache:"no-store"});
   return response.ok ? response.body : null;
 }
+
+export async function getOrderByNumber(number: number): Promise<Order | null> {
+  if (!Number.isSafeInteger(number) || number < 1) return null;
+  const result = await pb<ListResult<PbOrder>>(`/collections/orders/records?perPage=1&filter=number%3D${number}`);
+  return result.items[0] ? mapOrder(result.items[0]) : null;
+}

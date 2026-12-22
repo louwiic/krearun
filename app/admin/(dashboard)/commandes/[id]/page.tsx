@@ -48,6 +48,7 @@ export default async function CommandeDetailPage({
           Commande #{order.number}
         </h1>
         <StatusBadge status={order.status} />
+        <Link href={`/admin/sav?commande=${order.number}`} className="rounded-full border border-sand px-4 py-2 text-sm font-semibold">Ouvrir un dossier SAV</Link>
         <Link href={`/admin/commandes/${order.id}/modifier`} className="ml-auto rounded-full border border-sand px-4 py-2 text-sm font-semibold hover:bg-cream">Modifier la commande</Link>
       </div>
 
