@@ -245,6 +245,20 @@ async function prepareCheckout(req: NextRequest) {
       metadataItems.push({ p: cart.productId, v: holder.id, q: cart.quantity, c: cart.color, u: cart.priceCents });
       continue;
     }
+    if (item.productId === "voiture-miniature") {
+      const { payableMiniature } = await import("@/lib/miniature-requests");
+      const { miniatureCartItem } = await import("@/lib/miniature-product");
+      const id = item.variantId ?? "";
+      const design = payableMiniature(id);
+      if (!design || item.quantity !== 1 || metadataItems.some(line => line.p === item.productId && line.v === id))
+        return NextResponse.json({error:"Cette demande de miniature est indisponible ou déjà ajoutée."},{status:409});
+      const cart = miniatureCartItem(id,design.model);
+      subtotalCents += cart.priceCents;
+      missingBillableWeight = true;
+      lineItems.push({price_data:{currency:"eur",unit_amount:cart.priceCents,product_data:{name:cart.name,description:design.model}},quantity:1});
+      metadataItems.push({p:cart.productId,v:id,n:design.model,q:1,c:"",u:cart.priceCents});
+      continue;
+    }
     if (item.productId === "cadre-chien") {
       const { getDogFrame, getInventoryColors } = await import("@/lib/store");
       const { dogFrameItem } = await import("@/lib/dog-frame");

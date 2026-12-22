@@ -30,6 +30,8 @@ const require=createRequire(import.meta.url);
 function checkout(slug='porte-canette-monster',weightGrams=180, settings={}, productOverrides={}, inventory=[], promotion=null, failures={}) {
  const sessions=[];
  const mocks={
+  "@/lib/miniature-product":loadTs(new URL("../lib/miniature-product.ts",import.meta.url)),
+  "@/lib/miniature-requests":{payableMiniature:id=>id==="test-miniature"?{model:"Modèle test"}:undefined},
   "@/lib/coffrets":{...coffrets,coffretQuote:(v,q)=>coffrets.coffretQuote(v,q,failures.coffretTariffs)},
   "@/lib/gta-gift":loadTs(new URL("../lib/gta-gift.ts",import.meta.url)),
   "@/lib/rewards":rewards,
@@ -486,4 +488,17 @@ test('un code livraison ne cible que la ligne des frais de port', async () => {
   const free = checkout('other', 180, { free_shipping_threshold_cents: 500 }, {}, [], promotion);
   assert.equal((await free.post(request({}, true, {}, { promoCode: promotion.code }))).status, 400);
   assert.equal(free.sessions.length, 0);
+});
+
+test("la miniature utilise le prix serveur de 60 euros et la demande photo correspondante",async()=>{
+ const {sessions,post}=checkout();
+ const line={productId:"voiture-miniature",variantId:"test-miniature",quantity:1,priceCents:1};
+ assert.equal((await post(request(line))).status,200);
+ assert.equal(sessions[0].line_items[0].price_data.unit_amount,6000);
+ const [saved]=JSON.parse(metadata.readCheckoutItems(sessions[0].metadata));
+ assert.equal(saved.v,line.variantId);
+ assert.equal(saved.n,"Modèle test");
+ assert.equal((await post(request({...line,variantId:"indisponible"}))).status,409);
+ assert.equal((await post(request({...line,quantity:2}))).status,409);
+ assert.equal(sessions.length,1);
 });

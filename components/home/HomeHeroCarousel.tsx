@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { MINIATURE_PRICE_LABEL } from "@/lib/miniature-product";
 import { useEffect, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import Autoplay from "embla-carousel-autoplay";
@@ -52,7 +53,7 @@ export default function HomeHeroCarousel({ campaignActive }: { campaignActive: b
                 <Link href="/boutique/creer-ta-voiture-en-miniature" className="group grid h-full grid-rows-[minmax(0,1fr)_auto] overflow-hidden bg-[#fbf4e9] text-ink sm:grid-cols-2 sm:grid-rows-1">
                   <div className="order-2 flex flex-col items-start justify-center gap-3 px-6 pb-5 sm:order-1 sm:py-5 sm:pl-[9vw]">
                     <h2 className="max-w-lg font-display text-3xl font-bold leading-tight sm:text-5xl">Votre voiture en miniature</h2>
-                    <p>Votre modèle imprimé en 3D à partir de votre photo · 70 €</p>
+                    <p>Votre modèle imprimé en 3D à partir de votre photo · {MINIATURE_PRICE_LABEL}</p>
                     <span className="rounded-full bg-ink px-5 py-2 text-sm font-bold text-white group-hover:underline">Créer ma miniature →</span>
                   </div>
                   <img src="/products/voiture-miniature/avant.webp" alt="Miniature rouge de trois quarts avant" width={1400} height={700} fetchPriority={index === 0 ? "high" : "auto"} className="order-1 h-full min-h-0 w-full object-contain mix-blend-multiply sm:order-2" />

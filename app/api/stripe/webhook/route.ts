@@ -91,6 +91,7 @@ export async function POST(req: Request) {
     if (existingOrder) {
       try {
         if (session.metadata?.holderCart === "1") await (await import("@/lib/holder-cart-fulfillment")).linkHolderCartOrder(existingOrder);
+        if (existingOrder.items.some(item=>item.productId==="voiture-miniature")) (await import("@/lib/miniature-requests")).linkPaidMiniatures(existingOrder);
         await fulfillOrderKeychains(existingOrder);
       }
       catch { return NextResponse.json({ error: "Fichier porte-clés à régénérer." }, { status: 500 }); }
@@ -122,6 +123,11 @@ export async function POST(req: Request) {
         } catch {
           return NextResponse.json({ error: "Lien de personnalisation à vérifier." }, { status: 500 });
         }
+        continue;
+      }
+      if (it.p === "voiture-miniature" && it.v && it.u !== undefined) {
+        const { miniatureCartItem } = await import("@/lib/miniature-product");
+        items.push({...miniatureCartItem(it.v,it.n || "Voiture personnalisée"),priceCents:it.u,quantity:it.q});
         continue;
       }
       if (it.p === "cadre-chien") {
@@ -238,9 +244,10 @@ export async function POST(req: Request) {
     });
 
     await decrementStock(
-      (sharedCart ? sharedLines.filter(line => line.p !== "shared-custom") : parsed.filter(it => it.p !== "cadre-chien" && it.p !== "coffrets-bijoux" && it.p !== "custom-holder"))
+      (sharedCart ? sharedLines.filter(line => line.p !== "shared-custom") : parsed.filter(it => it.p !== "voiture-miniature" && it.p !== "cadre-chien" && it.p !== "coffrets-bijoux" && it.p !== "custom-holder"))
         .map((it) => ({ productId: it.p, quantity: it.q, variantId: it.v }))
     );
+    if (order.items.some(item=>item.productId==="voiture-miniature")) (await import("@/lib/miniature-requests")).linkPaidMiniatures(order);
     if (mixedHolders) await (await import("@/lib/holder-cart-fulfillment")).linkHolderCartOrder(order);
 
     // E-mails non bloquants : un échec d'envoi ne doit pas faire

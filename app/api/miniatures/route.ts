@@ -1,3 +1,4 @@
+import { miniatureCartItem } from "@/lib/miniature-product";
 import sharp from "sharp";
 import { boundedFormData } from "@/lib/custom-holder-http";
 import { submitMiniature } from "@/lib/miniature-requests";
@@ -19,5 +20,6 @@ export async function POST(request: Request) {
     if (!["jpeg","png","webp"].includes((await source.metadata()).format || "")) throw Error();
     photo = await source.rotate().resize({width:2400,height:2400,fit:"inside",withoutEnlargement:true}).webp({quality:92}).toBuffer();
   } catch { return Response.json({error:"Choisissez une photo JPG, PNG ou WebP lisible."},{status:400}); }
-  return Response.json({token:submitMiniature(email,model,note,photo)},{status:201});
+  const { token, id } = submitMiniature(email,model,note,photo);
+  return Response.json({token,item:miniatureCartItem(id,model)},{status:201});
 }

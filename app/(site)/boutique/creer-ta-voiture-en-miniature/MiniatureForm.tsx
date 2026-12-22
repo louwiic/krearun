@@ -1,5 +1,7 @@
 "use client";
 import { useState, useEffect, type FormEvent } from "react";
+import { MINIATURE_PRICE_LABEL } from "@/lib/miniature-product";
+import { useCart } from "@/components/cart/CartContext";
 import {useRouter} from "next/navigation";
 
 const views = [{id:"avant",title:"Vue de trois quarts avant"},{id:"face",title:"Vue de face"},{id:"arriere",title:"Vue de trois quarts arrière"}];
@@ -13,6 +15,7 @@ export default function MiniatureForm(){
   const [error,setError]=useState("");
   const [busy,setBusy]=useState(false);
   const router=useRouter();
+  const { addItem, closeCart, hydrated } = useCart();
   useEffect(()=>{
     if(!file){setPreview("");return;}
     const url=URL.createObjectURL(file);setPreview(url);return ()=>URL.revokeObjectURL(url);
@@ -28,12 +31,14 @@ export default function MiniatureForm(){
     event.preventDefault();
     if(!file){setError("Ajoutez une photo de votre voiture.");return;}
     if(busy)return;
+    const buy = ((event.nativeEvent as SubmitEvent).submitter as HTMLButtonElement | null)?.value === "buy";
     const data=new FormData(event.currentTarget);data.set("photo",file);
     setBusy(true);setError("");
     try {
       const response=await fetch("/api/miniatures",{method:"POST",body:data});
       const result=await response.json();
       if(!response.ok||!result.token)throw Error(result.error||"Envoi impossible.");
+      if (buy) { addItem(result.item,1); closeCart(); router.push("/panier"); return; }
       router.push(`/suivi/miniature/${result.token}`);
     } catch(e){setError(e instanceof Error?e.message:"Réessayez dans un instant.");setBusy(false);}
   }
@@ -42,7 +47,7 @@ export default function MiniatureForm(){
       <div className="mt-3 flex gap-3">{views.map(v=><button key={v.id} aria-label={v.title} aria-pressed={v.id===view.id} onClick={()=>setView(v)} className={`overflow-hidden rounded-xl border-2 ${view.id===v.id?"border-ink":"border-transparent"}`}><img src={src(v.id)} alt="" className="h-16 w-24 object-cover"/></button>)}</div>
     </div>
     <div><h1 className="font-display text-4xl font-semibold leading-tight sm:text-5xl">Créer ta voiture en miniature</h1>
-      <p className="my-4 text-3xl font-bold text-terra-deep">70 €</p>
+      <p className="my-4 text-3xl font-bold text-terra-deep">{MINIATURE_PRICE_LABEL}</p>
       <p>Retrouvez la silhouette, la couleur et les petits détails de votre voiture dans une miniature imprimée en 3D à La Réunion.</p>
       <p className="mt-3 text-sm text-ink-soft">Jusqu’à 18 cm de long. Les dimensions finales dépendent des proportions de votre véhicule.</p>
       <form onSubmit={submit} className="mt-7 space-y-4 rounded-2xl border border-sand bg-cream p-5 sm:p-6">
@@ -55,9 +60,10 @@ export default function MiniatureForm(){
         <label className="block text-sm font-bold">Marque et modèle<input required maxLength={120} name="model" placeholder="Ex. SEAT Ibiza, 2006" className={field}/></label>
         <label className="block text-sm font-bold">Votre adresse e-mail<input required type="email" autoComplete="email" maxLength={254} name="email" className={field}/></label>
         <label className="block text-sm font-bold">Détails à reproduire (facultatif)<textarea name="note" maxLength={1000} rows={2} placeholder="Couleur, jantes, becquet…" className={field}/></label>
-        <p className="text-sm">L’atelier vérifie votre photo et la faisabilité du modèle avant la fabrication. Aucun paiement à cette étape.</p>
+        <p className="text-sm">L’atelier vérifie votre photo et la faisabilité du modèle avant la fabrication. Vous pouvez commander maintenant ou demander la validation de votre photo avant de payer.</p>
         {error && <p role="alert" className="text-sm font-bold text-terra-deep">{error}</p>}
-        <button disabled={busy} className="w-full rounded-full bg-ink px-5 py-3 font-bold text-white disabled:opacity-60">{busy?"Envoi en cours…":"Envoyer ma demande de validation"}</button>
+        <button value="buy" disabled={busy || !hydrated} className="w-full rounded-full bg-ink px-5 py-3 font-bold text-white disabled:opacity-60">Commander et payer · {MINIATURE_PRICE_LABEL}</button>
+        <button value="review" disabled={busy} className="w-full rounded-full border border-ink px-5 py-3 font-bold disabled:opacity-60">{busy?"Envoi en cours…":"Envoyer ma demande de validation"}</button>
       </form>
     </div>
   </div>;

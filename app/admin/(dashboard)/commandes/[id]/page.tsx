@@ -79,6 +79,7 @@ export default async function CommandeDetailPage({
                       </p>
                     )}
                     {item.color && <p className="text-xs text-ink-soft">Coloris : <OrderColorName name={item.color} item={item} catalog={colorCatalog} /></p>}
+                    {item.productId === "voiture-miniature" && item.variantId && <Link href={`/admin/personnalisations/voitures#${item.variantId}`} className="block text-sm font-bold text-terra underline">Voir la photo et la demande de miniature</Link>}
                     {item.productId === "cadre-chien" && item.variantId && <a className="block text-sm font-bold text-terra underline" href={`/api/admin/cadres/${item.variantId}`}>Télécharger les photos du chien</a>}
                     {nosLogoId(item.customName) && <a href={`/api/nos/logo/${nosLogoId(item.customName)}`} className="mt-2 inline-block text-sm font-semibold text-terra underline">Télécharger le logo NOS du client</a>}
                     {item.customName && (
