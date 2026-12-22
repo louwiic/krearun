@@ -287,6 +287,7 @@ export async function getLetterStats(): Promise<LetterStats | null> {
 // ─── Produits ───────────────────────────────────────────────
 
 interface PbProduct {
+  shippingPolicy?: string;
   id: string;
   name: string;
   slug: string;
@@ -328,6 +329,7 @@ function mapProduct(r: PbProduct): Product {
     category: r.category,
     images: r.images ?? [],
     videoUrl: r.videoUrl ?? "",
+    shippingPolicy: r.shippingPolicy === "free" || r.shippingPolicy === "standard" ? r.shippingPolicy : undefined,
     weightGrams: r.weightGrams ?? 0,
     colors: r.colors ?? [],
     stock: r.stock ?? 0,
@@ -367,10 +369,14 @@ export async function getProducts(opts?: {
   const filter = conditions.length
     ? `&filter=${encodeURIComponent(conditions.join(" && "))}`
     : "";
-  const res = await pb<ListResult<PbProduct>>(
-    `/collections/products/records?perPage=500&sort=-created${filter}`
-  );
-  const products = res.items.map(mapProduct);
+  const products: Product[] = [];
+  for (let page = 1; ; page++) {
+    const res = await pb<ListResult<PbProduct>>(
+      `/collections/products/records?perPage=500&page=${page}&sort=-created,id${filter}`
+    );
+    products.push(...res.items.map(mapProduct));
+    if (page >= res.totalPages || res.items.length < 500) break;
+  }
   return !opts?.includeInactive && !opts?.partnerSharedOnly ? [...products, KEYCHAIN_PRODUCT] : products;
 }
 
@@ -1529,4 +1535,12 @@ export async function getOrderByNumber(number: number): Promise<Order | null> {
   if (!Number.isSafeInteger(number) || number < 1) return null;
   const result = await pb<ListResult<PbOrder>>(`/collections/orders/records?perPage=1&filter=number%3D${number}`);
   return result.items[0] ? mapOrder(result.items[0]) : null;
+}
+
+export async function getCartShippingPolicies(ids: string[]) {
+  const filter = ids.map(id => `id='${escapeFilter(id)}'`).join(" || ");
+  const result = await pb<ListResult<Pick<PbProduct, "id" | "shippingPolicy">>>(
+    `/collections/products/records?fields=id,shippingPolicy&perPage=100&filter=${encodeURIComponent(filter)}`
+  );
+  return Object.fromEntries(result.items.map(row => [row.id, row.shippingPolicy || null]));
 }

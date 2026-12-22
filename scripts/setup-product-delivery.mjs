@@ -5,6 +5,7 @@ env.loadEnvConfig(process.cwd());
 const { request } = await client();
 const schema = await request("/collections/products");
 const fields = [
+  { name: "shippingPolicy", type: "select", maxSelect: 1, values: ["standard", "free"] },
   { name: "deliveryPriority", type: "select", maxSelect: 1, values: ["high", "low"] },
   { name: "deliveryDays", type: "number", onlyInt: true, min: 0 },
 ];

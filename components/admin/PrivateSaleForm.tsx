@@ -24,7 +24,13 @@ export function PrivateSaleForm() {
         <input name="weightGrams" type="number" min="1" max="30000" step="1" required className={input} />
       </label>
     </div>
-    <p className="text-sm text-ink-soft">Le prix est celui d’un exemplaire. La livraison sera calculée au panier selon le poids et la destination. Vous pourrez ajouter des photos et copier le lien à l’étape suivante.</p>
+    <label className="block text-sm font-semibold">Frais d’envoi
+      <select name="shippingPolicy" defaultValue="standard" className={input}>
+        <option value="standard">Tarif habituel du panier</option>
+        <option value="free">Livraison offerte pour cet article</option>
+      </select>
+    </label>
+    <p className="text-sm text-ink-soft">Le prix est celui d’un exemplaire. Vous pourrez ajouter des photos et copier le lien à l’étape suivante.</p>
     {state.error && <p role="alert" className="rounded-xl bg-red-50 p-4 text-sm text-red-800">{state.error}</p>}
     <button disabled={pending} className="rounded-full bg-ink px-7 py-3 font-semibold text-white disabled:opacity-50">{pending ? "Création en cours…" : "Créer l’offre et obtenir le lien"}</button>
   </form>;

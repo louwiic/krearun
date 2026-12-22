@@ -50,7 +50,7 @@ export default async function HomePage() {
   }
   const newArrivals = visible.filter(product => product.isNew && product.images.length).slice(0, 12).map(product => {
     const prices = product.variants.filter(variant => variant.active).map(variant => variant.priceCents || product.priceCents);
-    return { id: product.id, slug: product.slug, name: product.name, image: product.images[0], videoUrl: product.category === "mignonerie" ? product.videoUrl : undefined, priceCents: prices.length ? Math.min(...prices) : product.priceCents, fromPrice: prices.length > 1, freeShipping: hasFreeShipping(product.slug) };
+    return { id: product.id, slug: product.slug, name: product.name, image: product.images[0], videoUrl: product.category === "mignonerie" ? product.videoUrl : undefined, priceCents: prices.length ? Math.min(...prices) : product.priceCents, fromPrice: prices.length > 1, freeShipping: hasFreeShipping(product.slug, product.shippingPolicy) };
   });
   const whatsappNumber = "262692237412";
   const whatsappMessage = encodeURIComponent("Bonjour Kréarun, j’aimerais vous poser une question.");

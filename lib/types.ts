@@ -68,7 +68,10 @@ export interface InventoryColor extends ProductColor {
   updatedAt: string;
 }
 
+export type ShippingPolicy = "free" | "standard";
+
 export interface Product {
+  shippingPolicy?: ShippingPolicy;
   id: string;
   name: string;
   slug: string;
@@ -264,6 +267,7 @@ export interface Settings {
 }
 
 export interface CartItem {
+  shippingPolicy?: ShippingPolicy;
   holderShippingCents?: number;
   holderDemo?: boolean;
   coffretConfiguration?: import("./coffrets").CoffretConfiguration;

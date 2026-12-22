@@ -112,7 +112,7 @@ export default function CartDrawer({
         ) : (
           <>
             <div className="border-b border-sand/70 bg-cream px-4 py-3 text-center text-xs font-semibold text-ink-soft sm:px-6">
-              {freeShippingEnabled && remaining > 0 ? (
+              {shippingCents === 0 ? "La livraison est offerte pour vous ✿" : freeShippingEnabled && remaining > 0 ? (
                 <>
                   Plus que <span className="text-terra">{formatPrice(remaining)}</span>{" "}
                   pour la livraison offerte ✿

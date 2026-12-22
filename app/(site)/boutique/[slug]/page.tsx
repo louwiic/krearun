@@ -148,7 +148,7 @@ export default async function ProductPage({
                 Nouveau
               </span>
             )}
-            {hasFreeShipping(product.slug) && (
+            {hasFreeShipping(product.slug, product.shippingPolicy) && (
               <span className="inline-block rounded-full bg-cream px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-terra-deep">
                 Livraison offerte
               </span>
@@ -207,7 +207,7 @@ export default async function ProductPage({
                   ? product.category === "gta-6" ? "Fabrication sur commande à l’atelier" : "Pré-commande — fabrication au lancement du prochain lot"
                   : "Fabriqué à la commande — 2 à 4 jours de préparation",
               ],
-              ["🚚", hasFreeShipping(product.slug) ? "Livraison offerte sur ce produit" : "Préparé avec soin, suivi inclus"],
+              ["🚚", hasFreeShipping(product.slug, product.shippingPolicy) ? "Livraison offerte sur ce produit" : "Préparé avec soin, suivi inclus"],
               ...(product.category === "lunette" ? [] : [
                 ["⚖️", product.category === "gta-6" && product.weightGrams <= 0 ? "Poids colis à préciser" : `Poids colis estimé : ${formatWeight(product.weightGrams)}`],
                 ["💚", "Matière légère, emballage recyclé et recyclable"],

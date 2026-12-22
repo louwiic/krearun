@@ -25,7 +25,7 @@ export default function ProductCard({ product, className = "", showCta = false, 
     <div className="pt-4">
       <h3 className="editorial-product-title">{name}</h3>
       <div className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-xs sm:text-sm"><span>{personalized ? "Sur validation" : `${prices.length > 1 ? "À partir de " : ""}${formatPrice(price)}`}</span>{product.compareAtCents && <span className="text-ink-faint line-through">{formatPrice(product.compareAtCents)}</span>}</div>
-      {hasFreeShipping(product.slug) && <p className="mt-1 text-[10px] uppercase tracking-wide">Livraison offerte</p>}
+      {hasFreeShipping(product.slug, product.shippingPolicy) && <p className="mt-1 text-[10px] uppercase tracking-wide">Livraison offerte</p>}
       {(product.colors.length > 0 || usesInventoryPalette(product)) && <div className="mt-3 flex flex-wrap gap-1.5"><ProductColorDots colors={product.colors} ignoreInventory={product.category === "lunette"} fromInventory={usesInventoryPalette(product)} /></div>}
       {showCta && <span className="mt-4 inline-block text-xs underline underline-offset-4">{personalized ? "Créer le mien" : "Découvrir"} ↗</span>}
     </div>

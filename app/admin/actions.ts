@@ -247,6 +247,7 @@ export async function saveProductAction(formData: FormData) {
       : slugify(String(formData.get("slug") ?? "") || name),
     tagline: String(formData.get("tagline") ?? "").trim(),
     description: String(formData.get("description") ?? "").trim(),
+    ...(formData.has("shippingPolicy") ? { shippingPolicy: formData.get("shippingPolicy") === "free" ? "free" as const : "standard" as const } : {}),
     priceCents: validatedOffer?.priceCents ?? Math.round(parseFloat(priceRaw || "0") * 100),
     compareAtCents: compareAtRaw
       ? Math.round(parseFloat(compareAtRaw) * 100)

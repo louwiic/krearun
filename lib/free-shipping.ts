@@ -1,4 +1,4 @@
-import type { CartItem, Product } from "./types";
+import type { CartItem, Product, ShippingPolicy } from "./types";
 
 const FREE_SHIPPING_SLUGS = new Set([
   "porte-cles-prenom",
@@ -25,26 +25,26 @@ const FREE_SHIPPING_SLUGS = new Set([
   "lunettes-cristal-lagon",
 ]);
 
-export function hasFreeShipping(slug: string): boolean {
-  return FREE_SHIPPING_SLUGS.has(slug);
+export function hasFreeShipping(slug: string, policy?: ShippingPolicy): boolean {
+  return policy ? policy === "free" : FREE_SHIPPING_SLUGS.has(slug);
 }
 
 export function billableWeight(items: CartItem[]): number {
   return items.reduce(
     (total, item) =>
-      total + (hasFreeShipping(item.slug) ? 0 : item.weightGrams * item.quantity),
+      total + (hasFreeShipping(item.slug, item.shippingPolicy) ? 0 : item.weightGrams * item.quantity),
     0
   );
 }
 
 export function hasMissingBillableWeight(items: CartItem[]): boolean {
-  return items.some((item) => !hasFreeShipping(item.slug) && item.weightGrams <= 0);
+  return items.some((item) => !hasFreeShipping(item.slug, item.shippingPolicy) && item.weightGrams <= 0);
 }
 
 export function billableProductWeight(product: Product, quantity: number): number {
-  return hasFreeShipping(product.slug) ? 0 : (product.weightGrams || 0) * quantity;
+  return hasFreeShipping(product.slug, product.shippingPolicy) ? 0 : (product.weightGrams || 0) * quantity;
 }
 
 export function hasMissingProductWeight(product: Product): boolean {
-  return !hasFreeShipping(product.slug) && product.weightGrams <= 0;
+  return !hasFreeShipping(product.slug, product.shippingPolicy) && product.weightGrams <= 0;
 }

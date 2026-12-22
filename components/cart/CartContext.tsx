@@ -122,6 +122,31 @@ export function CartProvider({ children }: { children: ReactNode }) {
     }
   }, [items, hydrated, rewardCode]);
 
+  const shippingIds = [...new Set(items.map(item => item.productId).filter(id => /^[a-z0-9]{15}$/.test(id)))].sort().join(",");
+  useEffect(() => {
+    if (!shippingIds) return;
+    const controller = new AbortController();
+    async function refresh() {
+      const ids = shippingIds.split(",");
+      try {
+        for (let offset = 0; offset < ids.length; offset += 100) {
+          const params = new URLSearchParams(ids.slice(offset, offset + 100).map(id => ["id", id]));
+          const response = await fetch(`/api/panier/livraison?${params}`, { signal: controller.signal, cache: "no-store" });
+          if (!response.ok) return;
+          const rules = await response.json() as Record<string, CartItem["shippingPolicy"] | null>;
+          if (!controller.signal.aborted) setItems(current => current.map(item => {
+            if (!(item.productId in rules)) return item;
+            const shippingPolicy = rules[item.productId] ?? undefined;
+            return item.shippingPolicy === shippingPolicy ? item : { ...item, shippingPolicy };
+          }));
+        }
+      } catch { /* The checkout always reads the current product from the catalogue. */ }
+    }
+    void refresh();
+    window.addEventListener("focus", refresh);
+    return () => { controller.abort(); window.removeEventListener("focus", refresh); };
+  }, [shippingIds, isOpen]);
+
   const addItem = useCallback(
     (item: Omit<CartItem, "quantity">, quantity = 1) => {
       setItems((prev) => {

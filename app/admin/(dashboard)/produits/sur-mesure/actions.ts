@@ -14,7 +14,7 @@ export async function createPrivateSaleAction(_previous: { error: string }, form
   let product;
   try {
     product = await createProduct({
-      ...offer, slug: privateSaleSlug(offer.name), privateSale: true,
+      ...offer, shippingPolicy: form.get("shippingPolicy") === "free" ? "free" : "standard", slug: privateSaleSlug(offer.name), privateSale: true,
       tagline: "Une création préparée selon votre demande.", category: "deco",
       images: [], videoUrl: "", colors: [], variants: [], quantityDiscounts: [],
       active: true, featured: false, isNew: false, preorder: false, partnerShared: false,

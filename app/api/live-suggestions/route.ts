@@ -46,6 +46,7 @@ export async function GET(request: Request) {
         priceCents: product.priceCents,
         color: product.colors[0]?.name ?? "",
         stock: product.stock,
+        shippingPolicy: product.shippingPolicy,
         weightGrams: product.weightGrams,
         preorder: product.preorder,
         simple: isSimple(product),

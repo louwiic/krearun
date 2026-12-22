@@ -326,6 +326,7 @@ export default function AddToCart({ product }: { product: Product }) {
                 keychainChoice: product.slug === "porte-canette-monster" ? MONSTER_GIFT : undefined,
                 image: selectedImage,
                 stock: selectedStock,
+                shippingPolicy: product.shippingPolicy,
                 weightGrams: selectedWeight,
                 preorder: product.preorder,
                 personalizationPriceCents:personalizationPriceCents + multicolorPriceCents,

@@ -26,3 +26,13 @@ test("a mixed basket still charges for the other products and existing free prod
   assert.equal(hasFreeShipping("lunettes-inconnues"), false);
   assert.equal(hasMissingBillableWeight([glasses, { ...vase, weightGrams: 0 }]), true);
 });
+
+test("le réglage produit prévaut sur la liste historique et ne rend gratuit que l’article concerné", () => {
+  const skoda = {slug:"porte-cle-skoda-vrs-test", shippingPolicy:"free", quantity:2, weightGrams:100};
+  const charged = {slug:"decapsuleur-a-levier", shippingPolicy:"standard", quantity:1, weightGrams:45};
+  assert.equal(billableWeight([skoda]),0);
+  assert.equal(billableProductWeight(skoda,2),0);
+  assert.equal(billableWeight([skoda,charged]),45);
+  assert.equal(billableProductWeight(charged,1),45);
+  assert.equal(hasMissingBillableWeight([{...skoda,weightGrams:0}]),false);
+});

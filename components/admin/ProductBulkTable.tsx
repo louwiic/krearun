@@ -1,6 +1,7 @@
 "use client";
 
 import type { ProductCounts } from "@/lib/product-events";
+import { hasFreeShipping } from "@/lib/free-shipping";
 import Link from "next/link";
 import { adminSearchText } from "@/lib/admin-search";
 import { useEffect, useRef, useState } from "react";
@@ -10,18 +11,20 @@ import { CATEGORIES, type Product } from "@/lib/types";
 
 interface ProductBulkTableProps {
   products: Product[];
+  initialStatus?: string;
   audience?: Record<string,ProductCounts>|null;
 }
 
-export function ProductBulkTable({ products, audience }: ProductBulkTableProps) {
+export function ProductBulkTable({ products, audience, initialStatus = "" }: ProductBulkTableProps) {
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [bulkAction, setBulkAction] = useState("");
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("");
-  const [status, setStatus] = useState("");
+  const [status, setStatus] = useState(initialStatus);
   const visible = products.filter(product => {
     const text = adminSearchText(`${product.name} ${product.slug} ${product.id} ${CATEGORIES.find(item => item.value === product.category)?.label ?? product.category}`);
-    return adminSearchText(query).split(/\s+/).every(word => text.includes(word)) && (!category || product.category === category) && (!status || (status === "active" ? product.active : !product.active));
+    if (status === "private" && !product.privateSale) return false;
+    return adminSearchText(query).split(/\s+/).every(word => text.includes(word)) && (!category || product.category === category) && (!status || status === "private" || (status === "active" ? product.active : !product.active));
   });
   function resetSelection() { setSelectedIds(new Set()); }
   const selectAllRef = useRef<HTMLInputElement>(null);
@@ -56,7 +59,7 @@ export function ProductBulkTable({ products, audience }: ProductBulkTableProps) 
           <select value={category} onChange={event => {setCategory(event.target.value); resetSelection();}} className="mt-2 w-full rounded-xl border border-sand bg-white px-3 py-3 text-sm"><option value="">Toutes les catégories</option>{CATEGORIES.map(item => <option key={item.value} value={item.value}>{item.label}</option>)}</select>
         </label>
         <label className="text-xs font-semibold">Statut
-          <select value={status} onChange={event => {setStatus(event.target.value); resetSelection();}} className="mt-2 w-full rounded-xl border border-sand bg-white px-3 py-3 text-sm"><option value="">Tous les statuts</option><option value="active">En ligne</option><option value="hidden">Masqués</option></select>
+          <select value={status} onChange={event => {setStatus(event.target.value); resetSelection();}} className="mt-2 w-full rounded-xl border border-sand bg-white px-3 py-3 text-sm"><option value="">Tous les statuts</option><option value="active">En ligne</option><option value="hidden">Masqués</option><option value="private">Offres sur mesure</option></select>
         </label>
         <p role="status" className="text-xs text-ink-soft sm:col-span-3">{visible.length} résultat{visible.length > 1 ? "s" : ""} sur {products.length} produits{(query || category || status) && <button type="button" onClick={() => {setQuery("");setCategory("");setStatus("");resetSelection();}} className="ml-3 font-semibold underline">Effacer les filtres</button>}</p>
       </div>
@@ -172,6 +175,11 @@ export function ProductBulkTable({ products, audience }: ProductBulkTableProps) 
                         {product.videoUrl && <span className="ml-1 rounded-full bg-ink/10 px-2 py-0.5 text-[10px] font-bold text-ink-soft">VIDÉO</span>}
                       </span>
                     </Link>
+                    <div className="mt-1 flex flex-wrap gap-3 text-xs">
+                      <Link href={`/admin/produits/${product.id}`} className="font-bold underline">Modifier</Link>
+                      <Link href={`/admin/produits/${product.id}#supprimer`} className="text-terra-deep underline">Supprimer</Link>
+                      {hasFreeShipping(product.slug, product.shippingPolicy) && <span>Livraison offerte</span>}
+                    </div>
                   </td>
                   <td className="hidden px-5 py-3 text-ink-soft sm:table-cell">
                     {CATEGORIES.find((category) => category.value === product.category)?.label ?? product.category}

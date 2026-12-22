@@ -24,7 +24,7 @@ export type LiveVisitor = {
 
 type Suggestion = {
   id: string; slug: string; name: string; image: string; priceCents: number;
-  color: string; stock: number; weightGrams: number; preorder?: boolean; simple: boolean;
+  shippingPolicy?: import("@/lib/types").ShippingPolicy; color: string; stock: number; weightGrams: number; preorder?: boolean; simple: boolean;
 };
 
 type Step = "spectate" | "shop" | "checkout";
@@ -144,6 +144,7 @@ export default function LiveShop() {
       color: product.color,
       image: product.image,
       stock: product.stock,
+      shippingPolicy: product.shippingPolicy,
       weightGrams: product.weightGrams,
       preorder: product.preorder,
     });

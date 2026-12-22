@@ -1,4 +1,5 @@
 import { colorSwatchStyle } from "@/lib/color-swatches";
+import { hasFreeShipping } from "@/lib/free-shipping";
 import { saveProductAction } from "@/app/admin/actions";
 import { CATEGORIES, type InventoryColor, type Product } from "@/lib/types";
 import ProductVariantsEditor from "./ProductVariantsEditor";
@@ -121,6 +122,13 @@ export default function ProductForm({
               defaultValue={product?.stock ?? 10}
               className={field}
             />
+          </label>
+          <label>
+            <span className={label}>Frais d’envoi</span>
+            <select name="shippingPolicy" defaultValue={product && hasFreeShipping(product.slug, product.shippingPolicy) ? "free" : "standard"} className={field}>
+              <option value="standard">Tarif habituel du panier</option>
+              <option value="free">Livraison offerte pour cet article</option>
+            </select>
           </label>
           <label>
             <span className={label}>Poids emballé (g)</span>

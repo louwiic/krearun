@@ -43,7 +43,7 @@ export default async function EditProduitPage({
       <p className="mb-6"><Link className="underline" href={`/admin/produits/notices/${id}`}>Modifier les notices et les précautions</Link></p>
       <ProductPrintFiles productId={id} productName={product.name} productPhoto={product.images[0] || product.variants.find(variant => variant.image)?.image || ""} files={printFiles} noelKit={product.slug.startsWith("noel-thermoforme-")} />
       <ProductForm product={product} inventoryColors={inventoryColors} />
-      <div className="mt-10 border-t border-sand/70 pt-6">
+      <div id="supprimer" className="mt-10 border-t border-sand/70 pt-6">
         <DeleteProductButton id={product.id} name={product.name} />
       </div>
     </div>

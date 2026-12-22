@@ -56,7 +56,8 @@ test("creation requires admin and persists an unlisted offer with server validat
   admin = true;
   assert.match((await action({ error: "" }, form({ price: "-12" }))).error, /prix/);
   assert.equal(writes.length, 0);
-  await assert.rejects(action({ error: "" }, form()), /redirect/);
+  await assert.rejects(action({ error: "" }, form({shippingPolicy:"free"})), /redirect/);
+  assert.equal(writes[0].shippingPolicy,"free");
   assert.equal(writes[0].priceCents, 4590); assert.equal(writes[0].privateSale, true);
   assert.equal(writes[0].featured, false); assert.equal(writes[0].partnerShared, false);
   assert.equal(redirects.at(-1), "/admin/produits/offer");
@@ -67,7 +68,8 @@ test("unlisted offer pages use noindex even when their catalog category is hidde
     "@/lib/seo": load("../lib/seo.ts"),
       "@/lib/legal": { BUSINESS: {} },
       "next/link": () => null, "next/navigation": {},
-    ...Object.fromEntries(["Gallery", "AddToCart", "ProductCard", "ReviewForm"].map(name => [`@/components/product/${name}`, () => null])),
+    ...Object.fromEntries(["Gallery", "AddToCart", "ProductCard", "FidgetPackOffer", "ProductQuestion"].map(name => [`@/components/product/${name}`, () => null])),
+    "@/components/notices/VariantNotice": {}, "@/lib/solid-product-photos": {},
     "@/components/keychains/KeychainConfigurator": () => null,
     "@/lib/name-keychain": keychains,
     "@/components/custom-holder/CustomHolderProduct": () => null,

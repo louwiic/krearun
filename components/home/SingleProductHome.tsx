@@ -75,7 +75,7 @@ export default function SingleProductHome({
               <span>✓ Fabriqué péi</span>
               <span>✓ Paiement sécurisé</span>
               <span className="col-span-2 sm:col-span-1">
-                ✓ {hasFreeShipping(product.slug) ? "Livraison offerte" : "Suivi inclus"}
+                ✓ {hasFreeShipping(product.slug, product.shippingPolicy) ? "Livraison offerte" : "Suivi inclus"}
               </span>
             </div>
           </div>
