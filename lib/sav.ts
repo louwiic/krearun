@@ -26,7 +26,11 @@ function connect() {
 
 export function listSav(): SavRecord[] {
   const db = connect();
-  try { return db.prepare("SELECT * FROM cases ORDER BY updated DESC,id").all() as unknown as SavRecord[]; }
+  try {
+    const rows = db.prepare("SELECT * FROM cases ORDER BY updated DESC,id").all();
+    // React requires plain objects when passing records to the client-side form.
+    return rows.map(row => ({ ...row }) as unknown as SavRecord);
+  }
   finally { db.close(); }
 }
 

@@ -20,6 +20,7 @@ test("SAV : création, renvoi, protection contre un double envoi et une modifica
     saveSav("test",1,updated);
     assert.throws(()=>saveSav("test",1,entry),/changé/);
     const [saved]=listSav();
+    assert.equal(Object.getPrototypeOf(saved), Object.prototype);
     assert.equal(saved.replacementId,"produit-b");
     assert.equal(saved.orderNumber,1281);
     assert.equal(saved.status,"Renvoyé");
